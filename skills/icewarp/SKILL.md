@@ -1,6 +1,6 @@
 ---
 name: icewarp
-description: Complete working knowledge of IceWarp Server (Epos, 14.x, Linux and Windows) - architecture, daemons, file structure, ports, databases, tool.sh and its 1100+ properties, APIs, WebAdmin, WebClient/webmail, the Windows Remote Console, mail flow, anti-spam, GroupWare, TeamChat, clients, migration, install, upgrade, hardening and troubleshooting. Use it for ANY task that touches an IceWarp server or product, even when it is only hinted at - /opt/icewarp, tool.sh, icewarp-smtp/control/pop3/im/cal services, settings.cfg, c_/d_/u_ properties, a webmail or WebAdmin problem on an IceWarp host, scripting or auditing IceWarp settings, reading its logs, SELinux/CIS/firewall work on a mail server that runs IceWarp, or a mail server migration to or from it.
+description: Complete working knowledge of IceWarp Server (Epos, 14.x, Linux and Windows) - architecture, daemons, file structure, ports, databases, tool.sh and its 1100+ properties, APIs, WebAdmin, WebClient/webmail, the Windows Remote Console, mail flow, anti-spam, antivirus and attachment/archive blocking, GroupWare, TeamChat, clients, migration, install, upgrade, hardening and troubleshooting. Use it for ANY task that touches an IceWarp server or product, even when it is only hinted at - /opt/icewarp, tool.sh, icewarp-smtp/control/pop3/im/cal services, settings.cfg, c_/d_/u_ properties, a webmail or WebAdmin problem on an IceWarp host, scripting or auditing IceWarp settings, reading its logs, SELinux/CIS/firewall work on a mail server that runs IceWarp, or a mail server migration to or from it.
 ---
 
 # IceWarp
@@ -53,6 +53,7 @@ Files are large on purpose. Search them first (`grep -n -i '<term>' references/*
 | SMTP, routing, delivery, rules, archive, end-to-end mail flow | `mail-service.md` |
 | Services, storage, database, cluster, certificates, backup, tools | `system.md` |
 | Anti-spam, antivirus, quarantine, greylisting | `antispam-antivirus.md` |
+| **Playbook:** block file extensions or archive types, password-protected archives, mails too big to be scanned, test the antivirus (uses `scripts/av-test.py` and the filter `scripts/iw-archive-check.py`) | `antivirus-attachments.md` |
 | GroupWare, ActiveSync, WebDAV, WebDocuments | `groupware.md` |
 | Built-in web server, PHP, rewrite, proxy | `web-service.md` |
 | IM/XMPP, VoIP/SIP, SMS, FTP | `im-voip-sms-ftp.md` |

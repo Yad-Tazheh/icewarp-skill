@@ -147,6 +147,34 @@ Learn any WebAdmin action's call: browser dev tools > Network > filter `icewarpa
 ## Mail API (`/mailapi/`, JSON), 11 operations
 `POST` `/version`, `/uploads.list|add|delete`, `/groups.list`, `/folders.list|add|delete|rename|move|info`; body field `token` (all but `/version`). Token: see the TeamChat and token commands in `web-internals.md`; not confirmed for this API. Errors `{ok, error, error_details}`, 401/404. [src: KB guide 03]
 
+Servers in the specification: `http://localhost:32000/mailapi`, `https://localhost:32001/mailapi`. Every call is `POST` with a JSON body; all parameters are strings.
+
+| Path | Does | Required | Optional | Reply |
+|---|---|---|---|---|
+| `/version` | Show version of server | none | none | `version`, `ok` |
+| `/uploads.list` | Return the list of uploaded items | `token` | none | `list`, `ok` |
+| `/uploads.add` | Upload a new file | `token` | `file`, `content`, `filename`, `filetype` | `item`, `ok` |
+| `/uploads.delete` | Delete an uploaded file | `token`, `upload_id` | none | `ok` |
+| `/groups.list` | List group roots | `token` | none | `groups`, `ok` |
+| `/folders.list` | List folders | `token` | `folder`, `level` | `folders`, `ok` |
+| `/folders.add` | Create a new folder | `token`, `folder`, `name` | none | `folder`, `ok` |
+| `/folders.delete` | Delete a folder | `token`, `folder` | none | `ok` |
+| `/folders.rename` | Rename a folder | `token`, `folder`, `name` | none | `folder`, `ok` |
+| `/folders.move` | Move a folder | `token`, `folder`, `parent` | none | `folder`, `ok` |
+| `/folders.info` | Get folder information | `token`, `folder` | none | `folder`, `ok` |
+
+- `uploads.add`: send either `file` (multipart/form-data) or `content` (POST variable). `filename` = new name; without `filetype` the type comes from the extension.
+- `folders.list`: `folder` = root to list from; `level` = `one` (one level) or `*` (all levels).
+- Folder paths use `/`, for example `Group/Test`. `folders.add`: `folder` = the parent, `name` = the new folder. `folders.move`: `parent` = the new parent.
+- Upload item (from the example): `id`, `filename`, `mimetype`, `time` (Unix seconds), `size`. `id` is presumably the `upload_id` for `uploads.delete` [inf].
+- Not in the specification: the fields of the folder, folder info and group objects (empty placeholders), and how to get the token (examples start with `xoxp-`). Nothing here was tried on a live server.
+
+```json
+POST /mailapi/folders.rename
+{"token": "TOKEN", "folder": "Group/Test", "name": "NewName"}
+```
+[src: official OpenAPI specification `mail-api`, version 1.0.0]
+
 ## TeamChat API (`/teamchatapi/`), 193 operations
 - All `POST`, JSON; token is a **body** field `token`.
 - Login `POST .../iwauthentication.login.plain` `{"username":"john@example.com","password":"..."}` → `{authorized, token, host, ok}`; check `/auth.test`; end `/iwauthentication.logout` or `/auth.revoke`. Also `.login.external` (`email`, OTP `code`), `.login.digest`.

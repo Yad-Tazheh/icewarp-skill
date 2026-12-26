@@ -204,7 +204,7 @@ Reason codes: C content filter, I conn/min, M oversize, R RSET, D DNSBL, A tarpi
 | GroupWare | Enabled, extension filters, archives, external |
 
 ### Advanced tab
-- Reject password protected files (zip/rar/encrypted docx/xlsx; otherwise delivered unscanned).
+- Reject password protected files (zip/rar/encrypted docx/xlsx; otherwise delivered unscanned). CONFLICT: observed on 14.3.0.16, the option was on and password-protected zips were still delivered; see `antivirus-attachments.md`.
 - Disable internal engine; Thread pooling; Max message size to scan (larger skip AV - risk); AV bypass file (addresses, domains, IP ranges).
 - Stream (SOCKS/Proxy): bypass extensions (`.jpg;...`), memory/large-file threshold, percentage sent while scanning.
 - Quarantine infected message to email/directory (whole or attachments only). Separate from AS quarantine.
