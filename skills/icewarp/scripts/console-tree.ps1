@@ -99,6 +99,6 @@ if (-not $ProcessId) {
   $ProcessId = $p[0].Id
 }
 $lines = [ConsoleTree]::Run($ProcessId, $Rows, [bool]$Values, $Width)
-if ($Find) { $lines = $lines | Where-Object { $_ -like "*$Find*" } }
+if ($Find) { $lines = $lines | Where-Object { $_ -like "*$Find*" -or $_ -like "*MINIMIZED*" } }
 if (-not $lines) { 'nothing found'; exit 2 }
 $lines
