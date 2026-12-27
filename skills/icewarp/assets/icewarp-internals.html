@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نقشهٔ داخلی آیس‌وارپ</title>
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#17212b;--mut:#5b6875;--line:#8794a1;--rim:#cfd7df;--hot:#c2410c;--hotbg:#fff1e8;--in:#eaf2f8}
+@media(prefers-color-scheme:dark){:root{--bg:#10161c;--card:#1b242d;--ink:#e8edf2;--mut:#a0adba;--line:#6f7e8d;--rim:#35424e;--hot:#fb923c;--hotbg:#3a2415;--in:#151e27}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Segoe UI",Tahoma,sans-serif}
+main{max-width:1400px;margin:auto;padding:20px 16px 48px}
+h1{font-size:24px;margin:0}h2{font-size:18px;margin:28px 0 8px}p{margin:4px 0;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:inherit;font-size:15px;padding:5px 14px;border:1px solid var(--rim);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--hotbg);border-color:var(--hot);color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{overflow-x:auto;direction:ltr;border:1px solid var(--rim);border-radius:10px;background:var(--card)}
+svg{display:block;width:100%;min-width:1080px;height:auto}
+#info{background:var(--card);border:1px solid var(--rim);border-radius:10px;padding:12px 18px;margin-bottom:14px;min-height:92px}
+#info ol,#info ul{margin:4px 0;padding-inline-start:26px}
+.box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.zone{fill:var(--in);stroke:var(--rim);stroke-width:1.5}
+.n{cursor:pointer}.n text{fill:var(--ink);text-anchor:middle}
+.n .t{font:700 17px Consolas,monospace}.n .s{font-size:14px;fill:var(--mut)}.n .p{font:13px Consolas,"Segoe UI",monospace;fill:var(--mut)}
+.e path{fill:none;stroke:var(--line);stroke-width:1.7}
+.e.inf path{stroke-dasharray:6 5}
+.e text,.z{font:12.5px Consolas,"Segoe UI",monospace;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--in);stroke-width:6px;stroke-linejoin:round}
+.z{font:600 14px "Segoe UI",Tahoma,sans-serif;fill:var(--mut)}
+.dim .e:not(.on),.dim .n:not(.on){opacity:.16}
+.e.on path{stroke:var(--hot);stroke-width:3}.n.on .box{stroke:var(--hot);stroke-width:2.5;fill:var(--hotbg)}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--rim);padding:6px 10px;text-align:start;font-size:15px}
+td[dir=ltr]{font:14px Consolas,monospace;text-align:left}
+.tw{overflow-x:auto}
+</style>
+</head>
+<body><main>
+<h1>نقشهٔ داخلی آیس‌وارپ</h1>
+<p>روی یک جزء بزن تا اتصال‌هایش روشن شود، یا یک مسیر را انتخاب کن.</p>
+<p><a href="icewarp-config-map.html" style="color:var(--hot)">نقشهٔ تنظیم‌ها: هر تنظیم کدام جزء را عوض می‌کند</a></p>
+<div class="bar" id="bar"></div>
+<div id="info" aria-live="polite"></div>
+<div class="wrap"><svg id="map" viewBox="0 0 1340 800" role="group" aria-label="نقشهٔ اجزای داخلی آیس‌وارپ و اتصال‌های آن‌ها"></svg></div>
+<p>خط پر: اتصال روی سرور زنده دیده شده است. خط‌چین: از تنظیمات، فایل‌ها یا آزمایش نتیجه گرفته شده است.</p>
+<h2>همهٔ اتصال‌ها</h2>
+<div class="tw"><table><thead><tr><th>از</th><th>به</th><th>راه اتصال</th><th>برای چه</th><th>مدرک</th></tr></thead><tbody id="rows"></tbody></table></div>
+<h2>نصب شده ولی خاموش</h2>
+<p>این‌ها روی سرور بررسی‌شده کار نمی‌کنند و برای همین در نقشه نیستند.</p>
+<div class="tw"><table><tbody>
+<tr><td dir="ltr">slapd (LDAP)</td><td>دفترچهٔ نشانی و کاربران</td></tr>
+<tr><td dir="ltr">xmppbridge</td><td>گفتگو با برنامه‌های بیرونی</td></tr>
+<tr><td dir="ltr">yoda, yoda-scan, mundi</td><td>سرویس‌های کمکی؛ کارشان را بررسی نکرده‌ام</td></tr>
+<tr><td dir="ltr">ctasd, ctipd (Cyren)</td><td>ضد هرزنامهٔ ابری؛ موتور داخلی ضد هرزنامه روشن است</td></tr>
+<tr><td dir="ltr">FTP, SIP, SOCKS, SMS</td><td>انتقال فایل، تماس، واسطه و پیامک</td></tr>
+<tr><td dir="ltr">TeamChat, WebDocuments</td><td>گفتگوی گروهی و ویرایش آنلاین سند</td></tr>
+</tbody></table></div>
+</main>
+<script>
+// id: x, y, w, h, title, Persian subtitle, ports line, description
+const N={
+mta:[60,24,220,62,'Other mail servers','سرورهای ایمیل دیگر','','سرورهای ایمیل دیگر در اینترنت.'],
+app:[330,24,230,62,'Mail apps','برنامه‌های ایمیل','','برنامه‌هایی مثل اوت‌لوک یا ایمیل گوشی.'],
+web:[640,24,240,62,'Browser / mobile','مرورگر و گوشی','','وب‌میل، پنل مدیریت و همگام‌سازی گوشی.'],
+adm:[920,24,240,62,'Windows console','کنسول ویندوز','','کنسول مدیریت. از همان پورت وب وصل می‌شود. پورت‌های 32000 و 32001 در فایروال سرور بررسی‌شده بسته‌اند.'],
+smtp:[60,190,220,94,'smtp','گرفتن و فرستادن ایمیل','25  465  587','ایمیل را می‌گیرد، بررسی می‌کند، تحویل می‌دهد یا بیرون می‌فرستد. موتور داخلی ضد هرزنامه هم همین‌جا کار می‌کند.'],
+pop3:[380,190,240,94,'pop3','خواندن ایمیل','110 995 | 143 993','با وجود نامش، هر دو روش خواندن ایمیل را انجام می‌دهد.'],
+control:[800,190,320,94,'control','مرکز مدیریت و وب‌سرور','80 443 | 32000 32001 | udp 32002','وب‌سرور داخل همین برنامه است. درخواست‌های مدیریت هم به همین‌جا می‌رسند.'],
+savdid:[60,430,180,88,'savdid','ضد ویروس سوفوس','127.0.0.1:4010','فقط از داخل خود سرور در دسترس است.'],
+im:[300,430,180,88,'im','پیام و وضعیت حضور','فقط داخلی','روشن است، ولی هیچ پورتی به بیرون باز نکرده است.'],
+cal:[560,430,220,88,'cal','تقویم، مخاطب و فایل','فقط داخلی','گروه‌افزار است. پورت بیرونی ندارد و کاربر از راه وب به آن می‌رسد.'],
+php:[880,430,220,88,'php-fpm','اجرای برنامه‌های وب','var/php.socket','وب‌میل، همگام‌سازی گوشی و تقویم وب را اجرا می‌کند.'],
+mail:[60,660,240,66,'mail/','فایل ایمیل‌ها و صف ارسال','','ایمیل‌ها فایل هستند و روی دیسک خود سرور می‌مانند. صف ورودی و خروجی هم همین‌جاست.'],
+conf:[340,660,340,66,'config/','تنظیمات؛ همهٔ سرویس‌ها','','تنظیمات سرور و گواهی‌ها. فقط با ابزار یا کنسول تغییرش بده.'],
+logs:[720,660,380,66,'logs/','گزارش‌ها؛ همهٔ سرویس‌ها','','هر سرویس گزارش خودش را باز می‌کند، می‌نویسد و می‌بندد.'],
+net:[1180,190,140,94,'IceWarp','مجوز و به‌روزرسانی','','مجوز، به‌روزرسانی و گواهی از اینترنت.'],
+db:[1180,430,140,88,'MariaDB','پایگاه داده','3306','روی یک سرور جداست. حساب‌ها، تقویم، ضد هرزنامه، فهرست پوشه‌ها و همگام‌سازی گوشی در آن است.']};
+// id: from, to, path, label, lx, ly, both ways, seen live, channel, purpose
+const E={
+mta_smtp:['mta','smtp','M130 86V186','25',130,120,0,0,'TCP 25','ایمیل ورودی از بیرون'],
+smtp_mta:['smtp','mta','M190 190V90','25',190,120,0,0,'TCP 25','ایمیل خروجی به بیرون'],
+app_smtp:['app','smtp','M360 86V138H250V186','465 587',308,138,0,1,'TCP 465 / 587','فرستادن ایمیل کاربر'],
+app_pop3:['app','pop3','M480 86V186','143 993 110 995',480,120,0,0,'TCP 143 / 993 / 110 / 995','خواندن ایمیل'],
+web_control:['web','control','M850 86V186','80 443',850,120,0,1,'TCP 80 / 443','وب‌میل، پنل مدیریت و گوشی'],
+adm_control:['adm','control','M1020 86V186','443',1020,120,0,1,'TCP 443','مدیریت از کنسول ویندوز'],
+smtp_pop3:['smtp','pop3','M280 235H376','pipe',328,235,0,1,'.pipe.IceWarpPOP3','خبر دادن به بخش خواندن ایمیل (هدف: برداشت من)'],
+pop3_control:['pop3','control','M624 235H796','pipe',710,235,1,1,'.pipe.mtcpipeIceWarpControl\n.pipe.IceWarpPOP3','هماهنگی و مدیریت'],
+smtp_control:['smtp','control','M210 288V320H812V288','pipe',690,320,1,1,'.pipe.IceWarpControl\n.pipe.mtcpipeIceWarpControl\n.pipe.IceWarpSMTP','هماهنگی و مدیریت'],
+control_im:['control','im','M835 284V347H450V426','pipe',690,347,0,1,'.pipe.IceWarpIM','مدیریت و وضعیت حضور'],
+cal_control:['control','cal','M860 288V376H720V426','pipe',790,376,1,1,'.pipe.IceWarpCalendar\n.pipe.mtcpipeIceWarpControl','هماهنگی و مدیریت'],
+pop3_im:['pop3','im','M425 284V426','pipe',425,376,0,1,'.pipe.IceWarpIM','خبر و وضعیت حضور (هدف: برداشت من)'],
+pop3_cal:['pop3','cal','M600 284V426','pipe',600,400,0,1,'.pipe.IceWarpCalendar','پوشه‌های تقویم و مخاطب'],
+control_php:['control','php','M1050 284V426','php.socket',1050,360,0,0,'var/php.socket (FastCGI)','دادن درخواست وب به برنامهٔ وب'],
+php_control:['php','control','M940 430V288','pipe',940,360,0,1,'.pipe.IceWarpControl','خواندن حساب‌ها و تنظیمات'],
+php_cal:['php','cal','M880 474H784','pipe',832,474,0,1,'.pipe.IceWarpCalendar','تقویم، مخاطب و فایل در وب'],
+php_pop3:['php','pop3','M950 518V566H525V288','143',870,566,0,0,'TCP 127.0.0.1:143','خواندن ایمیل در وب‌میل'],
+php_smtp:['php','smtp','M1000 518V590H268V288','25',870,590,0,0,'TCP 127.0.0.1:25','فرستادن ایمیل از وب‌میل'],
+smtp_av:['smtp','savdid','M100 284V426','4010',100,360,0,0,'TCP 127.0.0.1:4010','بررسی ویروس در ایمیل'],
+pop3_av:['pop3','savdid','M400 284V400H180V426','4010',330,400,0,0,'TCP 127.0.0.1:4010','بررسی ایمیلی که کاربر در پوشه می‌گذارد'],
+cal_av:['cal','savdid','M640 518V544H150V522','4010',400,544,0,0,'TCP 127.0.0.1:4010','بررسی فایلی که کاربر بارگذاری می‌کند'],
+smtp_mail:['smtp','mail','M60 240H44V693H56','',0,0,0,0,'mail/','نوشتن ایمیل و صف ارسال'],
+pop3_mail:['pop3','mail','M502 284V614H200V656','files',350,614,0,0,'mail/','خواندن ایمیل‌ها از دیسک'],
+control_net:['control','net','M1120 235H1176','',0,0,0,0,'HTTPS','مجوز، به‌روزرسانی و گواهی'],
+smtp_db:['smtp','db','','',0,0,0,1,'TCP 3306','حساب‌ها و ضد هرزنامه'],
+pop3_db:['pop3','db','','',0,0,0,1,'TCP 3306','حساب‌ها و فهرست پوشه‌ها'],
+control_db:['control','db','','',0,0,0,1,'TCP 3306','حساب‌ها و نشست‌های مدیریت'],
+im_db:['im','db','','',0,0,0,1,'TCP 3306','حساب‌ها'],
+cal_db:['cal','db','','',0,0,0,1,'TCP 3306','تقویم، مخاطب و فایل'],
+php_db:['php','db','','',0,0,0,0,'TCP 3306','همگام‌سازی گوشی']};
+const S={
+'ایمیل ورودی':[['mta_smtp','سرور دیگر ایمیل را تحویل می‌دهد.'],['smtp_db','گیرنده در پایگاه داده پیدا می‌شود.'],['smtp_av','ضد ویروس ایمیل را بررسی می‌کند.'],['smtp_mail','ایمیل به شکل فایل ذخیره می‌شود.'],['pop3_mail','بخش خواندن، فایل را از دیسک برمی‌دارد.'],['app_pop3','کاربر ایمیل را می‌بیند.']],
+'ارسال ایمیل':[['app_smtp','برنامهٔ کاربر وارد حساب می‌شود و ایمیل را می‌دهد.'],['smtp_db','حساب کاربر بررسی می‌شود.'],['smtp_mail','ایمیل در صف ارسال می‌نشیند.'],['smtp_mta','ایمیل به سرور مقصد می‌رود.']],
+'وب‌میل':[['web_control','مرورگر به وب‌سرور وصل می‌شود.'],['control_php','درخواست به برنامهٔ وب داده می‌شود.'],['php_control','حساب و تنظیمات کاربر خوانده می‌شود.'],['php_pop3','فهرست ایمیل‌ها گرفته می‌شود.'],['php_cal','تقویم و مخاطب‌ها گرفته می‌شود.'],['php_smtp','ایمیل نوشته‌شده فرستاده می‌شود.']],
+'تقویم و فایل':[['web_control','گوشی یا مرورگر درخواست می‌دهد.'],['control_php','درخواست به برنامهٔ وب می‌رود.'],['php_cal','برنامهٔ وب از گروه‌افزار می‌پرسد.'],['cal_av','فایل بارگذاری‌شده بررسی می‌شود.'],['cal_db','اطلاعات در پایگاه داده ذخیره می‌شود.']],
+'مدیریت':[['adm_control','کنسول ویندوز به مرکز مدیریت وصل می‌شود.'],['web_control','پنل وب هم به همان مرکز می‌رسد.'],['smtp_control','مرکز با بخش ارسال حرف می‌زند.'],['pop3_control','با بخش خواندن حرف می‌زند.'],['cal_control','با تقویم حرف می‌زند.'],['control_im','با پیام‌رسان حرف می‌زند.'],['control_db','حساب‌ها در پایگاه داده تغییر می‌کنند.']]};
+for(const [k,s] of Object.entries(S))for(const [e] of s)console.assert(E[e],'bad edge',k,e);
+for(const [k,e] of Object.entries(E))console.assert(N[e[0]]&&N[e[1]],'bad node',k);
+
+const $=id=>document.getElementById(id),svg=$('map');
+let h=`<defs><marker id="a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs>
+<rect class="zone" x="30" y="156" width="1120" height="620" rx="12"/><text class="z" x="708" y="177">سرور آیس‌وارپ</text>`;
+const labels=[];
+for(const [k,e] of Object.entries(E)){ if(!e[2])continue;
+ h+=`<g class="e ${e[7]?'':'inf'}" data-e="${k}"><path d="${e[2]}" marker-end="url(#a)" ${e[6]?'marker-start="url(#a)"':''}/></g>`;
+ if(e[3])labels.push(`<g class="e" data-e="${k}"><text x="${e[4]}" y="${e[5]+4}">${e[3]}</text></g>`)}
+h+=`<g class="e" data-e="db"><path d="M1150 474H1176" marker-end="url(#a)"/></g>`+labels.join('')+
+ `<g class="e" data-e="db"><text x="1250" y="544">هر پنج سرویس</text><text x="1250" y="564">و برنامهٔ وب</text></g>`;
+for(const [k,n] of Object.entries(N)){const [x,y,w,H,t,s,p]=n,c=x+w/2;
+ h+=`<g class="n" data-n="${k}" tabindex="0" role="button" aria-label="${t}: ${s}"><rect class="box" x="${x}" y="${y}" width="${w}" height="${H}" rx="8"/><text class="t" x="${c}" y="${y+26}">${t}</text><text class="s" x="${c}" y="${y+49}">${s}</text>${p?`<text class="p" x="${c}" y="${y+73}">${p}</text>`:''}</g>`}
+svg.innerHTML=h;
+$('rows').innerHTML=Object.values(E).map(e=>`<tr><td dir="ltr">${N[e[0]][4]}</td><td dir="ltr">${N[e[1]][4]}</td><td dir="ltr">${e[8].replaceAll('\n','<br>')}</td><td>${e[9]}</td><td>${e[7]?'دیده شده':'نتیجه‌گیری'}</td></tr>`).join('');
+
+function light(edges,nodes){
+ svg.classList.toggle('dim',!!edges);
+ const on=new Set(edges||[]);if([...on].some(k=>k.endsWith('_db')))on.add('db');
+ const ns=new Set(nodes||[]);(edges||[]).forEach(k=>{ns.add(E[k][0]);ns.add(E[k][1])});
+ svg.querySelectorAll('[data-e]').forEach(g=>g.classList.toggle('on',on.has(g.dataset.e)));
+ svg.querySelectorAll('[data-n]').forEach(g=>g.classList.toggle('on',ns.has(g.dataset.n)))}
+function press(b){document.querySelectorAll('#bar button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+function all(){light();$('info').innerHTML='<b>کل نقشه</b><p>پنج سرویس اصلی با لوله‌های داخلی به هم وصل‌اند. حساب‌ها و تقویم در پایگاه دادهٔ جدا هستند و خود ایمیل‌ها روی دیسک سرور.</p>'}
+function path(k){light(S[k].map(s=>s[0]));$('info').innerHTML=`<b>${k}</b><ol>${S[k].map(s=>`<li>${s[1]}</li>`).join('')}</ol>`}
+function node(k){press();const es=Object.keys(E).filter(e=>E[e][0]===k||E[e][1]===k);light(es,[k]);
+ $('info').innerHTML=`<b dir="ltr">${N[k][4]}</b><p>${N[k][7]}</p>`+(es.length?`<ul>${es.map(e=>`<li><bdi dir="ltr">${N[E[e][0]][4]} ${E[e][6]?'↔':'→'} ${N[E[e][1]][4]}</bdi>: ${E[e][9]}</li>`).join('')}</ul>`:'')}
+const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{press(b);f()};$('bar').append(b);return b};
+const first=add('کل نقشه',all);Object.keys(S).forEach(k=>add(k,()=>path(k)));press(first);all();
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(g)node(g.dataset.n)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-n]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();node(g.dataset.n)}});
+if(location.hash)document.querySelectorAll('#bar button')[+location.hash.slice(1)]?.click();
+</script>
+</body></html>

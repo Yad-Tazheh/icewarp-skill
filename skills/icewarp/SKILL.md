@@ -33,19 +33,26 @@ The daemons talk over unix sockets in `/opt/icewarp/var`. Settings live in `conf
 
 ## Which reference to open
 
-Files are large on purpose. Search them first (`grep -n -i '<term>' references/*.md`), then read the section around the hit.
+The references are about 1 MB together, so never read a file from the top. Work in this order:
+
+1. `python <this skill folder>/scripts/find.py <one to three words>` lists matching settings with the component each one changes, and the best sections with their line range.
+2. Read only that line range (offset and limit).
+3. Nothing useful: try one shorter word, then pick the file from the table. Without Python: `grep -n -i '<term>' references/*.md | cut -c1-200`.
+
+The user wants to see it: open `assets/icewarp-internals.html` (how the components connect) or `assets/icewarp-config-map.html` (each setting and its component) in a browser. Both are in Persian. Do not read these two files yourself.
 
 | Task | File |
 |---|---|
 | How the pieces fit, processes, sockets, ports, network diagrams | `architecture.md` |
 | Inside the daemons, start/stop order, PHP path | `core-daemons.md` |
 | Where a file lives, owners, units, cron, sudoers | `file-structure.md` |
+| Which component a config file changes, and how to edit it | `config-file-map.md` |
 | Syntax of `*.dat` and other config files | `config-files.md` |
 | Defaults, overrides, precedence, WebClient settings XML | `config-internals.md` |
 | Tables and schema of each database | `databases.md` |
 | Command line: verified behaviour on a live server | `tool-sh.md` |
 | Command line: recipes, export/import, filters, remote | `tool-sh-recipes.md` |
-| Does a property exist, its type and one-line meaning (authority, live list) | `property-catalog.txt` (grep it) |
+| Does a property exist, its type, one-line meaning and the component it changes (authority, live list) | `property-catalog.txt` (through `scripts/find.py`) |
 | Longer explanation of a property, defaults from the docs | `properties.md` |
 | COM/PHP API, XML admin API with a full example, REST/OpenAPI, choosing an API | `api.md` |
 | Login methods of `/icewarpapi/`, WebClient IQ protocol, `/teamchatapi/`, web app structure | `web-internals.md` |

@@ -23,12 +23,12 @@ PHP talks back to the server over `var/.pipe.IceWarpControl` and `var/.pipe.IceW
 ## Internal channels (unix sockets in `var/`, observed with `ss -xp`)
 | Socket | Owner | Observed clients |
 |---|---|---|
-| `.pipe.IceWarpControl` | control | php-fpm |
-| `.pipe.mtcpipeIceWarpControl` | control | smtp, pop3 |
-| `.pipe.IceWarpCalendar` | cal | php-fpm, pop3 |
-| `.pipe.IceWarpPOP3` | pop3 | smtp |
+| `.pipe.IceWarpControl` | control | php-fpm, smtp, control |
+| `.pipe.mtcpipeIceWarpControl` | control | smtp, pop3, cal |
+| `.pipe.IceWarpCalendar` | cal | php-fpm, pop3, control |
+| `.pipe.IceWarpPOP3` | pop3 | smtp, control |
 | `.pipe.IceWarpIM` | im | pop3, control |
-| `.pipe.IceWarpSMTP` | smtp | none at the time |
+| `.pipe.IceWarpSMTP` | smtp | control |
 | `php.socket` | php-fpm | none at the time |
 | `ctipd.stats` (dgram) | ctipd | |
 No local TCP connections between processes were open at sampling time.
