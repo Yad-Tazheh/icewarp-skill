@@ -158,4 +158,78 @@ Needs FileSync signed in with the same account. IWDC: Menu > Settings > Mail > A
 - Chat: XMPP only; transports depend on the server. [src: Chat/Chat.htm]
 - Conferences: New > Online Meeting; join via link, opens in browser with name + email. [src: Conferences/*]
 - Reminders fire only while the client runs. [src: Calendar/Event reminders.htm]
-- End-user UI topics (calendar views, tasks, tags, sidebar, shortcuts) are not reproduced; see Desktop_Client/.
+
+### Settings tabs, all of them (Menu > Settings)
+| Tab | What is there |
+|---|---|
+| General > General | Minimize application to tray; Close application to tray; Run on system startup; Empty trash on exit; Delete spam on exit older than N days; which special folders show (Inboxes, Favorites, Search folders, Tag folders for Mail / Notes, Local folders); Show on startup; Operations Window (on send/receive, on error); Default Email Application > Make default |
+| General > Language, Notifications | language changes at once; notifications per account: popup, sound, tray icon, or Use system notifications |
+| General > Confirmations | which actions ask first; also the stored Move to Junk Action (Always ask / junk / junk + blacklist email / junk + blacklist domain) |
+| General > Reminders | own window or system notification; on top of other windows; past events dismissed by default; default is No Reminder |
+| General > Print, Spell-Checker, Shortcuts, Swipe | the spell checker is off by default; shortcuts can be changed; swipe works on touch screens only, not touch pads |
+| Appearance | Layout (message panel bottom / right / off; sidebar expanded / minimized / hidden), Themes (Theme Editor, Import), Lists (fonts, row size, column width where the list turns two-line), Toolbars |
+| Mail | Read, Send, Compose, Replies and Forwards, Templates and Signatures, QuickText, Privacy, Receipts, Attachments, Automatic Archiving, Translation, Conversations, Categories, Artificial Intelligence |
+| Signing and Encryption | General, Account Policies (all accounts or one by one), Certificates and Keys, Key Lookup Services |
+| Calendar | General (time grid, first day of week, work hours), Weather (city, unit) |
+| Contacts | name order (`File new contacts as`), Update Contacts applies it to old ones |
+| Tasks, Notes | task groups, date autofill, Invitations (Always Ask / Always Send / Never Send); note autosave every N minutes |
+| Chat, Online Meetings, Widgets, Advanced | folder for received files; meeting providers; RSS or Web widgets; logs |
+
+[src: Desktop_Client/Settings/*.htm; IceWarp Desktop Client Wizard/Welcome to IceWarp Desktop Client.htm]
+
+### Mail
+- Refresh menu: Operations, Send and Receive All, Receive All, Send all, or one account only. [src: Email/Send and Receive.htm]
+- Message list looks wrong or mail seems missing: check Menu > View > Conversations (Show Conversations in All Views / in Message Details Only / Disable Conversations). In "all views" older mails sit inside the thread, not as own rows. [src: Email/Reading Email.htm; Wizard page]
+- Category tabs (Primary, Promotions, Social, Other) only sort the Inbox view; the mail stays in Inbox. Dragging a mail to a tab also makes a rule; Shift = all mail of that contact, Alt (macOS: Control) = this mail only, no rule. Turn off: Settings > Mail > Categories. [src: Wizard page]
+- Red folder number = new mail since the last sync, not all unread: `Show counter for recent messages instead of unread` (Settings > Mail > Read). [src: Wizard page]
+- Send menu: Send as mass mail (one mail per recipient, can use variables), Send later. More button: Read receipt, Delivery receipt, Reply to address, Flag, Tags, Format (HTML / plain). [src: Email/How to - Email/How to create a new email.htm]
+- CONFLICT: that page explains the `Watch for reply` button with the text of the digital signature button. Do not rely on it.
+- Rules: Menu > Rules. Pick Local Rules in the drop-down to see client-side ones. Context menu also has Create a Meeting from Message, Create Task from Message, Export list (CSV, HTML), Download Selected (offline copy with attachments).
+- Distribution List: New > Distribution List; type its name as recipient. [src: Email/Distribution List.htm]
+- Archived mail (User Archive) is skipped by search; drag it back to restore.
+
+### Mail privacy and encryption
+- External Images and Other Content: Block external content, with exceptions (safe senders, people in contacts, when tracking is / is not detected), or Display unsafe content in all messages (least safe). Manage Safe Senders edits the list. [src: Security/External Images and Other Content.htm]
+- Tracked mail gets a target icon in the list and a quick filter. [src: Security/Email Tracking.htm]
+- PGP: Settings > Signing and Encryption > Certificates and Keys > Create PGP Keypair or import; back up the private key (`.asc`); send the public key from the certificate details and compare the Fingerprint by phone. Message format: Menu > Message > Format of PGP. PGP/MIME covers text and attachments, Inline PGP plain text only. No valid key for a recipient = warning before sending. Signing alone does not encrypt. [src: Security/Email Encryption and Digital Signature.htm]
+
+### Calendar and tasks
+- Views: Day, Work week, Week, Upcoming, Month, Agenda. Agenda hides past events and lists a recurring event once. Events of several calendars show only when their boxes are ticked. [src: Calendar/Calendar Views.htm; Calendar/Using More Than One Calendar.htm]
+- Double-click a free slot > Standard event or Online meeting. Fields: Show as (busy, free, tentative, out of office), Private event, Recurrence (No end date / End after X occurrences / End by), Tag, Reminder. Changing or deleting it notifies the attendees. [src: Calendar/Working with Events.htm]
+- Scheduling: attendee = Required, Optional or Resource; Pick Previous / Pick Next jump to a slot free for all; needs the contact's Freebusy URL.
+- Calendar Preferences (right-click empty space): Granularity (events snap to this grid), Show range (visible hours), color source with several calendars (Category then calendar / Calendar then category / Calendar only), default length and reminder. [src: Calendar/Calendar Preferences.htm]
+- Calendar Properties: color, Default reminder time, Default meeting duration, Show reminders, Show in Agenda. Task folders have the same plus Show in Calendar tasks: look here when reminders or tasks do not appear. [src: Calendar/Calendar Properties.htm; Tasks/How to - Tasks/Displaying Tasks in Agenda.htm]
+- Tasks tabs: All, Upcoming, Completed, On hold. Task fields: Status, Complete (%), Due, Recurrence, Assign to (sends an invitation), Private task. [src: Tasks/Creating and Editing Tasks.htm]
+
+### Contacts, chat, sidebar
+- Contacts views: People, Business Cards, List. Context menu: Send Contact, Communication History, Attachment history, Show as vCard, Export List. Pair a chat contact: open the card > Add Contact Information > IM, or drag the chat contact onto it. [src: Contacts/*]
+- Chat account by hand: Menu > Accounts > Add account > Chat > XMPP/Jabber. A new colleague is not visible: Chat options > Authorization Requests. File Transfers shows sent and received files. [src: Chat/Working with Chat.htm; Chat/How to - Chat/Setting up an IM account.htm]
+- Messages of one person do not arrive: right-click > Privacy: Ignore User's Status Changes, Ignore Messages, Become Invisible for the User, Ignore Everything (Ban User); Ignore Nothing resets. [src: Chat/Chat Context menu.htm]
+- Sidebar: Contact Details (History, Attachments, Include Entire Domain), Agenda, Invitations, Chat (can be undocked), Calendar. [src: Sidebar/*]
+- Tags: Menu > Tags (color, shortcut, which item types). Search folder: search, then the arrow next to the search field > Create Search Folder. Toolbar: right-click > Customize; Set Defaults restores it. [src: Miscellaneous/Miscellaneous.htm; Calendar/How to - Calendar/*]
+
+### Shortcuts (Windows; can be changed in Settings > General > Shortcuts)
+| Keys | Action |
+|---|---|
+| F1; F5 | help; send and receive |
+| Ctrl + N or Alt + N | new item of the open section |
+| Ctrl + P; Ctrl + S | print; save as |
+| Ctrl + X, Ctrl + C, Ctrl + V, Ctrl + A | cut, copy, paste, select all |
+| Ctrl + Shift + F | find |
+| Ctrl + Shift + V; Ctrl + Shift + C | move to folder; copy to folder |
+| Delete or Ctrl + D; Shift + Delete | to Trash; delete for good |
+| Ctrl + R; Ctrl + Shift + R | reply; reply all |
+| Ctrl + F; Ctrl + Alt + F | forward; forward as attachment |
+| Ctrl + Q; Ctrl + U | mark read; mark unread |
+| Ctrl + J; Insert | to spam; follow up |
+| Ctrl + <; Ctrl + > | previous; next message |
+| Ctrl + B; Alt + R | choose contact; rules |
+| Alt + S | send, in the new message window |
+| Alt + D | search for updates |
+| Tab; Shift + Tab | next; previous section |
+| Alt or Alt + M | main menu |
+| Alt + F; Alt + E; Alt + V; Alt + T; Alt + H | menus: File; Edit; View; Options; Help |
+| Calendar: Home; Page Up; Page Down | today; previous week; next week |
+| Calendar: Alt + Y; Alt + W; Alt + O; Alt + M; Alt + G | day; week; work week; month; agenda |
+
+The official page gives Alt + M twice: main menu, and month view inside the calendar. [src: Settings/Shortcuts.htm]
