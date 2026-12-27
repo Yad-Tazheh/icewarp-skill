@@ -32,6 +32,15 @@ Headings without a KB symptom article say so instead of guessing.
 
 [src: https://support.icewarp.com/hc/en-us/articles/12115124344721-Troubleshooting-guide-for-SMTP-in-IceWarp]
 
+#### Reading one SMTP session in the log
+- Lines share a thread number in brackets, `[00007F...]`: filter by it to get one session. `<<<` = received by this server, `>>>` = sent by it.
+- Order of a good session: connect > EHLO > STARTTLS, `220 2.0.0 Ready to start TLS` > EHLO again > AUTH, `Authentication [SMTP] - Result=...` (0 = failed) > MAIL FROM, `250 2.1.0` > RCPT TO, `250 2.1.5 ... Recipient ok` > DATA, `250 2.6.0` > QUIT, `221 2.0.0`.
+- Summary line `*** <from> <to> 1 <bytes> <time> OK <id>` = accepted; `INCOMPLETE-SESSION` = ended before a mail was accepted. Take the `<id>` to the antispam log.
+- "OK" in the session does not mean delivered: the MDA line later can still say `not delivered. Reasons:[...]`.
+- After `AUTH LOGIN` the user name and password stand in the log as Base64, which is readable. Cut those lines before you share a log; change the password if you already did.
+- 550-559 answers mostly concern the recipient address or a rejection by policy.
+[src: https://support.icewarp.com/hc/en-us/articles/12115124344721-Troubleshooting-guide-for-SMTP-in-IceWarp , https://support.icewarp.com/hc/en-us/articles/115000725307]
+
 #### Outbound routing / relay
 - Mail > General > Delivery: "Use DNS Lookup" (DNS servers from System > Internet connection); "Use relay server" + "Deliver messages via relay server when direct delivery fails" as fallback; relay with auth `user:pwd@relay.example.com`, full-mail login `user%example.com:pwd@relay.example.com` (try `@` if `%` fails).
 - Mail > General > Routing (Edit file): `example.com=%%alias%%@example.com;;relay.example.net` or `;;user:pwd@relay...`. Relay must trust your IP (Mail > Security > Trusted IPs & Hosts) if it is IceWarp. Restart SMTP, check logs.
@@ -126,6 +135,17 @@ Headings without a KB symptom article say so instead of guessing.
 - Legit mail flagged by SPF: fix sender SPF, or bypass via Mail > Security > General > "B" next to "reject if originator's domain is local and not authorized".
 - Spam getting through: lower "Score required to classify" (Anti-Spam > Action); word list Anti-Spam > Black&White List; content filter "message body matches words" -> reject/spam/quarantine; SpamAssassin "Configuration File"; RBL tab; WebClient Options > Mail > General: disable auto external images. Outgoing: General > Other "Process with full Anti-Spam" / "Do not process" (external gateway). Extensions: Anti-Virus > Extension Filters.
 [src: https://support.icewarp.com/hc/en-us/articles/26354511067537 , https://support.icewarp.com/hc/en-us/articles/25601624816657 , https://support.icewarp.com/hc/en-us/articles/12458258204561]
+
+#### Reading an antispam line, three examples
+| Line (shortened) | Meaning | Do |
+|---|---|---|
+| `score 5.60 reason [SpamAssassin=4.10:(MIME_HTML_ONLY=0.10,SPF_FAIL=4.00,SPF_HELO_FAIL=0.00,HTML_MESSAGE=0.00),Other=1.50:Sender,Bypass=H] action SPAM` | SPF gave nearly all points: the sending IP is not in the sender's SPF | the sender repairs SPF; bypass only if you are sure |
+| `score 9.10 reason [SpamAssassin=-1.90:(BAYES_00=-1.90,SPF_PASS=0.00,SPF_HELO_PASS=0.00),Other=11.00:Body=R,Live=Y] action SPAM` | SPF and Bayes were fine; the Live service and the body check gave the 11 points | look up Body=R in the reason codes; false alarm: whitelist or report |
+| `score 6.00 reason [SPF=6.00,Live=N,ContentFilter=<name>,Bypass=B] action NONE` | it was spam, but a content filter of yours let it through | narrow that filter |
+
+- A number after a name is points; 0.00 = seen, no effect. Refused mail: the SMTP log only shows `Permission denied` and `INCOMPLETE-SESSION`; the reason is in the antispam log at the same time.
+- Update check in the same log: `Checking for a new update...`, `Applying new update done [1]` = success.
+[src: https://support.icewarp.com/hc/en-us/articles/12458258204561-Antispam-log-troubleshooting-guide]
 
 ## Antivirus
 

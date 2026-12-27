@@ -1,6 +1,6 @@
 # G — Installation, upgrade, operations (from support KB)
 
-Contents: Supported systems and sizing | Install Linux | Install Windows | Preinstalled VM image (Hyper-V/VMware) | Docker | Service control (Linux) | Upgrade | Downgrade | EPOS vs Deep Castle (what moved) | Backup / restore | Misc operations | SNMP monitoring | Ports (official guide, updated 2026-12-01) | DB engine | Databases | Full-text search (YODA / yoda-scan / Mundi) | Relay server | Admin how-tos | tool.sh / tool.exe (in install dir) | API | High availability / load balancing | Domains | Server migration | Accounts DB migration | GroupWare DB migration | Hybrid with M365 / Google Workspace (mail only) | Licensing | Support | Lifecycle and client-side basics
+Contents: Supported systems and sizing | Install Linux | Install Windows | Preinstalled VM image (Hyper-V/VMware) | Docker | Service control (Linux) | Upgrade | Downgrade | EPOS vs Deep Castle (what moved) | Backup / restore | Misc operations | SNMP monitoring | Ports (official guide, updated 2026-12-01) | DB engine | Databases | Full-text search (YODA / yoda-scan / Mundi) | Relay server | Admin how-tos | tool.sh / tool.exe (in install dir) | API | High availability / load balancing | Mailing list or group? | Domains | Server migration | Accounts DB migration | GroupWare DB migration | Hybrid with M365 / Google Workspace (mail only) | Licensing | Support | Lifecycle and client-side basics
 
 ## Supported systems and sizing
 - OS: Windows Server 2019+ (install guides say 2016+; CONFLICT), RHEL 8/9, Rocky 8/9, CentOS Stream 9. RHEL 9 recommended, RHEL 8 "last supported". CentOS 7 EOL (support requires migration to Rocky); Windows Server 2012 unsupported since 2023-10. Deep Castle EOL: no updates for pre-EPOS from 2027-01-01.
@@ -46,6 +46,9 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - Update: `docker compose pull && docker compose up -d`.
 [src: https://support.icewarp.com/hc/en-us/articles/12647046914833-How-to-install-and-update-IceWarp-EPOS-in-Docker]
 
+- Compose details: folders `./iwserver-data` (all IceWarp data), `./iwserver-mariadb` (`/var/lib/mysql`), `./iwserver-redis` (redis runs with `--appendonly yes`): back these up. Image tags in `.env`: `ICEWARP_IMAGE` (pin it, e.g. 14.3, or an update can jump a version), `LAFORGE_IMAGE`, `MARIADB_IMAGE`, `REDIS_IMAGE`. `restart: unless-stopped`. Without a key a 30-day trial starts. The article's file lists `ICEWARP_ADMIN_USER` as required but its sample `.env` leaves it out: set it.
+[src: https://support.icewarp.com/hc/en-us/articles/12647046914833-How-to-install-and-update-IceWarp-EPOS-in-Docker]
+
 ## Service control (Linux)
 - `/opt/icewarp/icewarpd.sh --restart control|SMTP|all`, `--stop control`. Remote Console: the KB says it cannot restart modules, the console manual says only the Control module is impossible (it carries the console's own connection). Safe choice on Linux: use the command line; on Windows: System > Services > right-click > Restart Module / Restart All Modules.
 - Windows service: `net stop "IceWarpControl" & net start "IceWarpControl"`.
@@ -76,7 +79,7 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 [src: https://support.icewarp.com/hc/en-us/articles/12793261856529-How-to-downgrade-IceWarp-to-its-previous-version]
 
 ## EPOS vs Deep Castle (what moved)
-- Accounts in Accounts DB (SQLite default), Conferences.xml and teamchatpush.dat into GroupWare DB, tarpit.dat into Antispam DB; new TeamChat tables TeamChatOwnerChannel/Thread/OwnerThread.
+- Accounts in Accounts DB (SQLite default), Conferences.xml and teamchatpush.dat into GroupWare DB, plan.dat (was in the mail folder) into the database, tarpit.dat into Antispam DB; new TeamChat tables TeamChatOwnerChannel/Thread/OwnerThread.
 - Dirs split: LDAP/PURPLE config in `config/`, calendar binaries in `Groupware`, `Cyren/` (ctasd/ctipd), spam DBs in `spam/`.
 - ctasd runs twice (ctasdconf inbound, ctasdoutconf outbound). VoIP (echo, voicemail, IVR) removed. WebClient Indexing Service on by default (log tag `WCIndexingService` in IMAP/SQL logs).
 [src: https://support.icewarp.com/hc/en-us/articles/14122661686929-Explore-the-latest-features-in-the-IceWarp-Epos]
@@ -89,6 +92,19 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - The article's sample bash script reads `/etc/icewarp/icewarp.conf` (`IWS_INSTALL_DIR`); it has bugs (dbpass regex quoted, `config/_webmail/server.xml` cat-pipe): review before use.
 - Restore mail: copy `.imap` files back (e.g. `rsync -av --include="*/" --include="*.imap" --exclude="*" <snap>/ <maildir>/`), `chown -R icewarp:icewarp`, `/opt/icewarp/tool.sh set account "user@example.com" u_directorycache_refreshnow 1`; if not enough reset WebClient cache `https://<domain>/wccm/main.php` (or `/webmail/wccm/main.php`), then restart IMAP and repeat. Find a lost mail: `grep -Rl "text" <snap>/<maildir>`.
 [src: https://support.icewarp.com/hc/en-us/articles/16578110038161-IceWarp-Basic-Backup-Configuration]
+
+### What a full backup set holds
+| Part | How |
+|---|---|
+| 7 databases (accounts, groupware, antispam, asreports, webclient, dircache, eas) | `mysqldump --single-transaction` each. dircache, webclient, eas can be rebuilt; the first four cannot |
+| settings | `config/` and `calendar/` as archive, plus the two CSV exports (`u_backup`, `d_backup`) |
+| mail, archive | snapshot or file copy, not the built-in zip |
+
+- Traps in the sample scripts: the Linux one writes into a `backup` folder next to the mail folder, on the same disk, so copy it off the server; it logs "Finished DB backup" while the dumps still run and then waits only for the last one, so check that each file is complete; it uses one password for five databases; it installs packages by itself. It keeps 3 days. The RHEL 9 MariaDB sample dumps only 4 databases. asreports is in neither Linux script. All of them put the password on the command line: use a `--defaults-extra-file` readable by root only.
+- Windows sample (`.bat`): loops over the folders of the MariaDB data directory, `mysqldump.exe` + `7z.exe`, `tool.exe export`, and meant to remove old ones with `ROBOCOPY /mov /minage:3`, but that line has no `/S` or `/E` while the backups sit in dated subfolders: expect them to stay and fill the disk. The date parsing depends on the Windows language.
+- One lost mail: find it in the snapshot (`grep -Rl`), copy the `.imap` file back, `chown`, refresh the directory cache of that account; still missing: restart IMAP, refresh again, then the WebClient cache.
+- Know the RPO (one backup a day = up to 24 h lost) and RTO (how long a restore takes), and monitor that the backup ran and that space is left.
+[src: https://support.icewarp.com/hc/en-us/articles/16578110038161-IceWarp-Basic-Backup-Configuration , https://support.icewarp.com/hc/en-us/articles/40718557294097]
 
 ## Misc operations
 - Remote console download: https://www.icewarp.com/downloads/download/?tab=admin ; cloud blocks it by default (ask support). [src: https://support.icewarp.com/hc/en-us/articles/24696897502993]
@@ -125,7 +141,8 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 | Dashboard (client PC) | 80/443 login.icewarp.com, webui.icewarp.com, api.icewarp.com | client out |
 | Videoconference client | 10000/udp | client out |
 | Cluster cache invalidation (between nodes) | UDP 25,110,80,5222,5229,32002 | inter-node |
-- OS updates: dnf mirrors 443/80.
+- OS updates: dnf mirrors 443/80 (Rocky: mirrors.rockylinux.org, dl.rockylinux.org; EPEL: mirrors.fedoraproject.org; RHEL: cdn.redhat.com). Let's Encrypt also needs 443 out. AV, AS and license checks can use the HTTP proxy.
+- 25 = STARTTLS or plain; 465, 993, 995, 5223 = TLS from the start; 587, 143, 110, 5222 = STARTTLS.
 [src: https://support.icewarp.com/hc/en-us/articles/6808711405585-Network-ports-guide-in-IceWarp]
 
 ## DB engine
@@ -142,6 +159,31 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 [src: https://support.icewarp.com/hc/en-us/articles/40718557294097 , https://support.icewarp.com/hc/en-us/articles/360018895417 , https://support.icewarp.com/hc/en-us/articles/360016806578 , https://support.icewarp.com/hc/en-us/articles/12101188608529 , https://support.icewarp.com/hc/en-us/articles/12955995409041]
 - Change to case-insensitive: disable watchdogs (`/opt/icewarp/tool.sh set system C_System_Tools_WatchDog_SMTP 0`, `..._WatchDog_POP3`, `..._WatchDog_IM`, `..._Watchdog_GW`, `..._Watchdog_Control`), stop IW, `mysqldump --skip-set-charset --default-character-set=utf8mb4 --single-transaction`, add `lower_case_table_names = 1`, import into NEW utf8mb4 DBs, start, test every DB connection. [src: https://support.icewarp.com/hc/en-us/articles/360014065658]
 
+### MariaDB from zero, in order
+1. `dnf install mariadb-server`, `systemctl enable --now mariadb`, `mysql_secure_installation` (`/usr/bin/mysql_secure_installation`).
+2. Settings in `/etc/my.cnf.d/mariadb-server.cnf` (older guide: `/etc/my.cnf`) under `[mysqld]`. Defaults to know: data `/var/lib/mysql`, socket `/var/lib/mysql/mysql.sock`, log `/var/log/mariadb/mariadb.log`, pid `/run/mariadb/mariadb.pid`.
+3. Per database: `CREATE DATABASE accounts DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci;` The same for groupware, webclient, dircache, eas, antispam, asreports (the older guide has no asreports and uses the prefix `iw_`).
+4. `CREATE USER 'icewarp'@'<IceWarp IP or localhost>' IDENTIFIED BY '...';` then `GRANT ALL PRIVILEGES ON <db>.* TO ...` for each one, `FLUSH PRIVILEGES;`
+5. Separate DB server: allow 3306 only from the IceWarp IP: `firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="<IP>" port protocol="tcp" port="3306" accept'`, then `--reload`. Do not use the open `--add-port=3306/tcp` line the guide shows first.
+6. Test the login as `icewarp`, then Test Connection > Create Tables > Migrate in the console.
+
+| Tuning | RHEL 9 guide | older guide (500 users) |
+|---|---|---|
+| innodb_buffer_pool_size | 4G (70-80% of RAM on a DB-only server) | 6G (up to 85%) |
+| innodb_log_file_size / innodb_log_buffer_size | 512M / 128M | same |
+| innodb_read_io_threads, innodb_write_io_threads | number of CPU cores | same |
+| innodb_buffer_pool_instances | pool size in GB | same |
+| innodb_flush_method, innodb_file_per_table | O_DIRECT, 1 | same |
+| query_cache_size | 64M | 64M |
+| open-files-limit, wait_timeout, table_open_cache | not set | 331072, 93600, 512 |
+
+- DANGER: both guides delete `ibdata1`, `ib_logfile0`, `ib_logfile1`, `ib_buffer_pool` in `/var/lib/mysql` after changing settings. That is for an empty, brand-new server only; on a server with data it destroys the databases.
+- `innodb_flush_log_at_trx_commit` 0 or 2 is faster but can lose about the last second of data on a crash; 1 is the safe value.
+- Minimum for up to 1000 users: 2 cores, 8 GB, 60 GB; 1000-5000: 4 cores, 16-32 GB, 100 GB SSD; above 5000: 8 cores, 32 GB, 200 GB SSD. On one machine with IceWarp add IceWarp's own need (4 cores, 8 GB).
+- Look at load: `SHOW ENGINE INNODB STATUS\G`, MySQLTuner after some days of use.
+- MySQL 8 on CentOS Stream 8: package `mysql-community-server`, log `/var/log/mysqld.log`.
+[src: https://support.icewarp.com/hc/en-us/articles/40718557294097 , https://support.icewarp.com/hc/en-us/articles/360018895417 , https://support.icewarp.com/hc/en-us/articles/12101188608529]
+
 ## Full-text search (YODA / yoda-scan / Mundi)
 - IceWarp: System > Storage > Fulltext Search; remote mode: "Connect to remote Database service" and "...Document conversion service" URLs (scanner stays local). Index by Directory Cache refresh (System > Advanced > Directory cache > Refresh now). Status: `tool.sh get system C_System_Services_Fulltext_Scanner_Status`.
 - Ports: yoda 25793, mundi 25797 (`curl http://127.0.0.1:25793/version`).
@@ -149,6 +191,16 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - yoda-scan needs read access to mail+archive at `/mnt/data/{mail,archive}` (container `/var/data/server_storage`); different path on IW host: map/rewrite in yoda-scan.xml (source = IW path, dest `/var/data/server_storage`).
 - Tuning (local: files in `yoda` folder of IceWarp dir; 0 = unlimited): yoda.xml `max_cpus` 4; yoda-scan.xml `max_cpus` 4, `max_jobs` 4, `max_indexed_items_per_sec` 0, `listed_files_batch_size` 25; mundi.xml `max_cpus` 4, `max_jobs` 4, `max_ooconverters` 2, `max_ocrs` 4.
 [src: https://support.icewarp.com/hc/en-us/articles/15027592395665 , https://support.icewarp.com/hc/en-us/articles/13550552703633 , https://support.icewarp.com/hc/en-us/articles/12063916325521 , https://support.icewarp.com/hc/en-us/articles/11773967861905]
+
+### Full-text server: updates and paths
+- Old CentOS 7 image: `yum-config-manager --add-repo https://rpm.icewarp.com/icewarp.repo`, `yum install yoda`, `yum install mundi` (about 500 MB), accept the GPG key; check with `docker ps` and the two `/version` addresses; remove the old Mundi image once (`docker rmi gitlab.icewarp.com:4567/go/mundi:2.21.0`). Later: only `yum update yoda` and `yum update mundi`.
+- Own index path: copy `/etc/yoda/docker.args.default` to `/etc/yoda/docker.args`, change the bind mount of the container's index folder, `yum reinstall yoda`, check with `docker inspect yoda`. CONFLICT: the article calls that folder `/var/data/_yodaidx` in one step and `/var/data/_yodaindex` in the next: take the name from `docker.args.default`.
+- yoda-scan sees three file systems: IceWarp's own path (sent through the API), the path on the full-text machine (mounted by NFS or Samba, read-only is enough), and the container path `/var/data/server_storage/mail` and `/var/data/server_storage/archive`.
+  - IceWarp path differs from `/mnt/data`: mount the storage at `/mnt/data`, set `source` of map/rewrite in `/etc/yoda-scan/config/yoda-scan.xml` to IceWarp's path, leave `dest`.
+  - Mount point differs: copy `/etc/yoda-scan/docker.args.default` to `/etc/yoda-scan/docker.args`, change `--volume`.
+  - Then `yum reinstall yoda-scan`, read its log.
+- Search finds nothing on a separate server: first suspect these paths, then `<document_api>` pointing at a Mundi that is not there.
+[src: https://support.icewarp.com/hc/en-us/articles/13550552703633 , https://support.icewarp.com/hc/en-us/articles/15027592395665]
 
 ## Relay server
 - Mail > General > Use relay server: `user:pwd@relay.example.net[:port]` (default 25; example uses :465); primary (all mail) or fallback ("Deliver messages via relay server when direct delivery fails"). [src: https://support.icewarp.com/hc/en-us/articles/37240932753297]
@@ -182,6 +234,29 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - Backend reference: MySQL primary+2 replicas (GTID, `read_only=1` default) + Orchestrator + ProxySQL pair VIP (read_only selects writer); KeyDB 2-node multi-master + VIP; ZFS replication + NFS active/passive (RPO = snapshot interval).
 [src: https://support.icewarp.com/hc/en-us/articles/12958387661073-IceWarp-High-Availability-HA-and-Load-Balancing-Clustering-Options]
 
+### HA build order and tests
+- What must be shared by all nodes: config, mail and archive folders at the same path, the SQL databases, the session store. What must stay local: `license.key`, `path.dat`, usually the outgoing queue.
+- `path.dat` counts lines, so keep the empty ones. CONFLICT: the article's two sample files are one empty line short near the top (node ID on line 3, license file on 11), while its numbered list puts them on 4 and 12. Build the file from the list and count the lines. Node ID differs per node (IWSV1, IWSV2) and prefixes message and log files; exactly one master.
+- Load balancer (Keepalived + LVS): one VIP for IPv4 and one for IPv6, moved together. Each port gets a firewall mark equal to the port number (`iptables -t mangle -A PREROUTING -d <VIP> -p tcp --dport 25 -j MARK --set-xmark 0x19/0xffffffff`, hex of the port: 587 = 0x24b, 465 = 0x1d1, 443 = 0x1bb), and a block `virtual_server fwmark <port>` with `lb_kind NAT`, `lb_algo wrr`, `delay_loop 20`, and `TCP_CHECK` with `connect_timeout 5`.
+- Nodes use the balancer's inner address as default route. SNAT only for traffic that starts inside; if it also catches incoming mail, all clients show the balancer's IP and antispam, intrusion prevention and logs become useless. Test: `tcpdump -ni any 'tcp port 25'` on a node must show the real client IP.
+- Storage (ZFS + NFS, active/passive): snapshot copy every 1-5 minutes (that is the data you can lose), only one node exports at a time, Keepalived `notify_master` / `notify_backup` / `notify_fault` scripts start and stop NFS. After a failover check the copy direction by hand. Clients see a short stall.
+- Database: 3 servers start with `read_only=1` (better also `super_read_only=1`), GTID replication, Orchestrator promotes, ProxySQL sends writes to the one with `read_only=0`; a Keepalived `track_script` holds the VIP only on a healthy ProxySQL.
+- Sessions: two KeyDB servers copying each other, VIP in front; losing them logs users out, no mail is lost.
+- Before going live, stop in turn: one slave, the master, the active balancer, the VIP holder of ProxySQL and KeyDB, the primary database, the active storage. Log in, send and read mail after each.
+[src: https://support.icewarp.com/hc/en-us/articles/12958387661073-IceWarp-High-Availability-HA-and-Load-Balancing-Clustering-Options]
+
+## Mailing list or group?
+| | Mailing list | Group |
+|---|---|---|
+| For | news to many people, also external | a team working on the same mail |
+| Members | local and external | local users only |
+| Mail goes to | each member | each member, or one shared folder ("Deliver mail to shared folder") |
+| Reply as the address | not described | yes: WebClient Administrator Options > Mail > Groups > Add (all members at once), or each user adds the alias |
+
+- The group starts with an Inbox only. Add `Sent` under Public, then choose it as Sent Folder, else sent mail stays in the personal folder. Cannot add a folder: rights must be Full, Modify or Administer.
+- Desktop Client: alias under Menu > Accounts > account > General > Aliases; copy to the shared Sent with Rules > Local Rules > "Apply custom rule on message I send" > from people (Exact match) > copy to folder. Each user does it. Public folders sit under "More...".
+[src: https://support.icewarp.com/hc/en-us/articles/26341321399441 , https://support.icewarp.com/hc/en-us/articles/49754712755345]
+
 ## Domains
 - Distributed domain: same name, type Distributed on each server, MX per server, other servers' IPs (`;`), Verification = RCPT TO. Unreachable peer => 4xx (backup domain queues instead). Antispam skipped for external recipients: API `C_AS_BypassDistributedDomain`=0. [src: https://support.icewarp.com/hc/en-us/articles/9576855724433]
 - Translations/folders: GroupWare > General > Rename Folders (check WebClient default folders after). Notification templates: copy `Examples/strings.dat` to `config/`; server language `c_system_server_language`. [src: https://support.icewarp.com/hc/en-us/articles/11753348632465]
@@ -213,11 +288,29 @@ SQLite `calendar/groupware.db` (ok <400 users). GroupWare > General > DB Setting
 ## Support
 - On-prem license-only: free chat for severity 3/4, paid emergency for 1/2; SLA response 1-5 h for sev 1. Support may access logs, emails, DB in remote sessions. [src: https://support.icewarp.com/hc/en-us/articles/30393973239569 , https://support.icewarp.com/hc/en-us/articles/6037393041041 , https://support.icewarp.com/hc/en-us/articles/10435570992273]
 
+| Severity | Meaning |
+|---|---|
+| 1 Urgent | service or a key part is down |
+| 2 High | many users cannot work normally |
+| 3 Normal | several users affected, work goes on |
+| 4 Low | small faults, how-to questions, wishes |
+
+| Customer | Sev 1-2 answer | Sev 3-4 answer |
+|---|---|---|
+| Cloud | 2 h | 48 h |
+| SLA Platinum plan / SLA Gold plan / SLA Silver plan | 1 h / 2 h / 4 h | 48 h |
+| SLA Bronze plan | 5 business hours | 48 h |
+| No SLA, own server | paid emergency support, 2 business hours | 40 business hours |
+
+Time to the first answer, not to the solution. The page merges severity 1 with 2 and 3 with 4; that is how this table reads it. [src: https://support.icewarp.com/hc/en-us/articles/6037393041041]
+
 ## Lifecycle and client-side basics
 - Deep Castle and older: no updates/patches from 2027-01-01. [src: https://support.icewarp.com/hc/en-us/articles/43185859494417]
 - Windows Server 2012 unsupported since 2023-10-10; move to 2016+ (W-W migration). [src: https://support.icewarp.com/hc/en-us/articles/19244025305745]
 - Microservices (EPOS): Dashboard/Notes UI and API transform run in IceWarp's cloud and request data from your server, so it must be reachable from outside. [src: https://support.icewarp.com/hc/en-us/articles/35818993145617]
-- Auto-responder (WebClient) accepts variables `%%From_Email%% %%To_Email%% %%Sender_Email%% %%Recipient_Email%% %%Subject%% %%Message-ID%% %%Date%%` and `$$...$$` commands. [src: https://support.icewarp.com/hc/en-us/articles/115001316987]
+- Auto-responder (WebClient) accepts variables `%%From_Email%% %%To_Email%% %%Sender_Email%% %%Recipient_Email%% %%Subject%% %%Message-ID%% %%Date%% %%Time%% %%Size%% %%IP%% %%Header%% %%Body%%` (each address also as `_Alias`, `_Domain`, From/To also `_Name`; one header: `%%Header HeaderItem%%`) and commands `$$SetSubject ...$$`, `$$SetSender ...$$`, `$$SetRecipient ...$$`, `$$SetActualFrom ...$$`, `$$SetActualTo ...$$`, `$$SetReplyTo ...$$`, `$$SetMessageID ...$$`, `$$SetHeader ...$$`. [src: https://support.icewarp.com/hc/en-us/articles/115001316987]
 - Sharing: right-click folder > Share Folder > address + rights; recipient subscribes, item appears under "Shared". [src: https://support.icewarp.com/hc/en-us/articles/25700965772817]
 - Holidays: avatar > Options > Calendar > Holidays, or import `.ics`. [src: https://support.icewarp.com/hc/en-us/articles/25860729804561]
+- Which way to connect: Outlook on Windows with calendar, tasks, notes, shared folders = Outlook Sync; mail only = IMAP + SMTP; macOS = IMAP + CalDAV + CardDAV; phones = ActiveSync; everything in one program = Desktop Client. Desktop programs cannot use ActiveSync. [src: https://support.icewarp.com/hc/en-us/articles/46410555968145]
+- "Upload" folder in Files: where files from drag and drop, TeamChat, SmartAttach and Direct Attach land. No path setting for it; from 14.1.0.1 a shared account can have its own Draft and Upload folder. Emptying it can break links already sent. [src: https://support.icewarp.com/hc/en-us/articles/43590740738705]
 - Desktop: Windows = Desktop Client + office suite; macOS = client only. [src: https://support.icewarp.com/hc/en-us/articles/25699931813649]
