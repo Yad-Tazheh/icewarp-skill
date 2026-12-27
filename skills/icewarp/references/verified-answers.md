@@ -25,7 +25,7 @@ Every official page (1199) and support article (164) was used as a source. Measu
 | Migrators | 88% |
 | Support articles | 72% of table labels; the rest is covered in other words, or is an example value or a heading. All 164 articles are indexed in `kb-index.md` |
 | WebClient | 99% |
-| Outlook Sync | 79% |
+| Outlook Sync | 93%, the rest is table headings and the protocol list, which is covered as a port table |
 | Desktop Client | 100% of the shortcuts table, the only table in its pages; its settings and screens were added from the official text, not measured by this number |
 | Office editors | 16% |
 | All together | 88% (server administration and reference: 97%) |

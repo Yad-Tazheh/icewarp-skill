@@ -12,7 +12,7 @@ Base URL for sources: https://docs.icewarp.com/Content/ (paths below are relativ
 - Never let the same profile also hold other account types (POP3/IMAP) pointing at the same address. [src: OutlookSync/What_is_OutlookSync/Outlook_Sync_Profile_Scenarios.htm]
 
 ### Requirements / licence
-- Outlook 2016+; Windows 10/11, 32/64-bit (installer aborts below Windows 7 SP1). [src: OutlookSync/Installation_steps/Required_software.htm]
+- Outlook 2016+ (CONFLICT: the newer support article says only classic Outlook 2021/2024 since 2025-10-14, another adds 365; plan for those); Windows 10/11, 32/64-bit (installer aborts below Windows 7 SP1). [src: OutlookSync/Installation_steps/Required_software.htm]
 - Needs VSTO 4.0 runtime (bitness of Outlook) and Outlook 2010 Primary Interop Assemblies (for 2016+); auto-installed if the installer runs as admin. [src: .../Step3_Required_packages.htm]
 - No separate activation: active server licence + properly configured server activates it. "Open license dialog" is disabled. [src: OutlookSync/Outlook_Settings/License and Updates.htm]
 
@@ -30,7 +30,7 @@ Check ports in System > Services > General (double-click a service).
 - WebDAV link comes from the server's "WebDAV & SmartAttach" setting; set it to HTTPS. Wrong WebDAV link = events with attachments do not sync. [src: OutlookSync/Installation_steps/Protocols_and_ports.htm; OutlookSync_Controls/Items Synchronization/Synchronization_delays.htm]
 - SmartDiscover: always HTTPS; tries four addresses built from domain, MX and SRV records; SRV records must point to the secured port. Delivers ports, security and licence. If it fails the installer falls back to manual setup. [src: .../Step4_Automatic_configuration.htm]
 - Proxies/antivirus may not recognise the IMAP extension and block it. [src: OutlookSync/Outlook_Settings/Login credentials.htm]
-- Settings can be pushed to users per domain from Remote Console (pushed ones are greyed out for users). The option names are in the IceWarp Server "Outlook Sync" docs, not in these bundles. [src: OutlookSync/Advanced_Pushing_settings.htm]
+- Settings can be pushed to users per domain from Remote Console (pushed ones are greyed out for users). Where: GroupWare > Outlook Sync > Policies (server), or the domain's or user's Policies. Force settings = locked, Set as default = the user may change it; the list of settings is in `groupware.md`, section Outlook Sync. [src: OutlookSync/Advanced_Pushing_settings.htm]
 - Update distribution: clients are offered `outlook-sync.exe` from the server's `Install` folder (Windows: `C:\Program Files (x86)\IceWarp\Install\outlook-sync.exe`); **restart the control service** after replacing it. Linux path not given. [src: OutlookSync/How_to_guides/How_to_set_automatic_updates.htm]
 - Free/busy URL for Outlook (File > Options > Calendar > Free/Busy): `https://server.example.com/freebusy/?user@example.com`. [src: .../How_to_plan_meeting.htm]
 
@@ -100,6 +100,47 @@ Some settings (folder-structure and priority intervals, Use Outlook Settings) ca
 [src: OutlookSync_Controls/Items Synchronization/Synchronization_delays.htm; Maintenance.htm; How_to_guides/How_to_deal_with_pending_messages.htm; How_to_manage_connection_certificates.htm; How_to_add_contact_folder.htm]
 
 Rules conditions/actions (same engine as server rules): conditions on headers (From/To/Subject/Cc/Reply-To/Date/custom `Header:a;b`/any), body, attachment, size, priority, spam flag/score, sender/recipient local-remote-exists-member, sender IP, rDNS, trusted IP, SMTP AUTH, time, All. String tests: list `;`, RegEx, starts/ends/equals, from file. Actions: stop processing, forward (`sms:<number>`, `xmpp:<jid>`), move/copy to folder (`%%Extension%%` with address `user:folder@example.com`), encrypt (needs `cert.pem` in mailbox folder), send message, edit header, set priority/flags. [src: OutlookSync/Advanced_Rules_Conditions.htm; Rules_Actions.htm]
+
+### Outlook Sync: exact labels and what they really do
+| Label | Meaning, trap |
+|---|---|
+| Regular profile / Groupware only profile | regular = mail and groupware; groupware only = calendar, contacts and so on, while Outlook fetches mail itself over POP3 |
+| Folders for automatic synchronization | ticked folder = standard; right-click > Priority sync = priority (shown red); "Select folder and subfolders" because subfolders do not follow the parent |
+| Synchronize Global Address Books automatically | with the standard interval, never faster than 60 minutes |
+| Synchronize content of the selected folders immediately after local change is detected | upload at once, not at the next interval |
+| Automatically revert changes in read only folders | silently undoes a user's edit in a read-only shared folder: "my change disappeared" |
+| Sync email items for last N days | only items changed in that period are synced: a cause of "old mail is missing" |
+| Folder synchronization threshold (messages in folder) | at or below: every mail is compared; above: only what Outlook reports, so some changes can be missed |
+| Threshold for full download (MB) | works only in Custom mode; bigger mail comes as header until opened. "Synchronize files in full-threshold mode" cancels this limit |
+| SMTP port (auxiliary local server); POP3 port (auxiliary local server); Start/Stop buttons | local ports on 127.0.0.1, needed for Single sign-on |
+| Disable TNEF (requires Outlook restart) | stops winmail.dat; can leave read receipts stuck, see "pending" in Troubleshooting above |
+| Show desktop notification; Hide notification after (seconds); Play sound when new message arrives; Select sound file; Default sound; Test sound | Appearance tab |
+| Content of the read receipt | first set Outlook Options > Mail > Tracking to Never send a read receipt, then tick Handle read receipts here; Edit changes the text, Default restores it; Handling = Ask me before / Always send / Never send a response |
+| Manual handling (turned off) | default for Address Book names: Outlook decides. A change here shows only after the next folder structure sync |
+| Used mailbox quota (MB) | the guide says it shows FREE space, the label says used: compare with the server before you rely on it |
+| Open license dialog button | disabled, no action needed; Check for updates button = check now |
+| Clear logs; Delete after specified days | Clear empties only today's file; packages made with "Prepare logs from last two days" are never deleted automatically |
+
+[src: OutlookSync/Outlook_Settings/*.htm; Installation_steps/Step4_Automatic_configuration.htm; OutlookSync_Controls/Items Synchronization/Items synchronization.htm]
+
+### Outlook Sync: sharing, rules, updates
+- Invitation to a shared folder: Subscribe folder (greyed out when a whole account was shared) or Subscribe account; Decline deletes the invitation; the window's X keeps it for later. Stop following: right-click > Remove Shared Folder / Remove Shared Account. Stop sharing: Folder Access Rights > select > Remove. [src: How_to_guides/How_to_share/*]
+- Picker lists in Folder Access Rights: Suggested contacts (they share with you), Subscribed contacts (you accepted), Select From Address Book. The guide's text for "Write" is about creating new items: check single rights under Custom if editing or deleting matters.
+- Rule dialog: conditions, actions, Exceptions; Match case, Whole word; order by Up/down arrows; a rule runs only when its checkbox is ticked. These are server rules, so they also work when Outlook is closed. Outlook's own rules are separate and are lost by Clean Mailbox unless exported.
+- Forwarder without "Keep emails in mailbox" leaves no copy in the original mailbox. Responder: "Respond to messages sent to user's email address only" stops answers to lists and groups; "Respond only if between" sets the dates; "Respond again after (Days)" the pause per sender.
+- Update dialog: Download, Dismiss (skips this version until you check by hand), Remind later; then Install closes Outlook. The Updates section is visible only for a per-user install or a Windows admin, so on "all users" machines roll out updates centrally. [src: How_to_guides/How_to_set_automatic_updates.htm]
+- Notification center: Downloaded X/Y = waiting on the server, Uploaded X/Y = waiting to go up, Internal X/Y = already here, waiting for import into Outlook. Only Internal is moving slowly = the PC or the .pst is the bottleneck, not the server.
+
+### Outlook Sync: first checks for a complaint
+1. First start: wait until folder structure and priority folders are done; opening many folders at once causes sync errors.
+2. Notification center > Current situation and Session log.
+3. Login or connection error hidden? Untick "Do not show login errors" and "Do not show connection errors". After a password change the new one must be typed in by hand.
+4. Ports open from the PC (143 or 993, 25 or 465, 443, 5229); no proxy or antivirus in the IMAP path.
+5. One folder wrong: Resynchronize that folder. Everything wrong: Clean Mailbox, after exporting Outlook rules, and only after checking in WebClient that unsent changes are on the server.
+6. Still wrong: Logs > Debug, repeat it, Prepare logs from last two days; set the level back.
+- Turning off mail scanning in the desktop antivirus is the vendor's advice for slow sync. It removes one layer of protection: try the .pst folder exception first and make sure the server's antivirus works.
+
+[src: OutlookSync_Controls/*; Outlook_Settings/Login credentials.htm; Logs.htm]
 
 ## 2. IceWarp Mobile (Android, iOS)
 - Features: Rooms (TeamChat), Conferences, Files & Documents, account settings. Not described as a mail client on these pages. [src: IceWarp_Mobile/IceWarp_Mobile.htm]

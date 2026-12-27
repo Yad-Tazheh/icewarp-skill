@@ -1,6 +1,6 @@
 # GroupWare, ActiveSync, SyncML, WebDAV/CalDAV, WebClient, WebDocuments, sharing
 
-Contents: 1. Basics, database, ports | 2. GroupWare > General | 3. ActiveSync (EAS) | 4. SyncML, WebDAV, CalDAV, WebFolders, calendars | 5. Public folders, sharing, GAL | 6. SmartAttach (attachments become download links) | 7. Outlook Sync (windows only client, legacy versions 2007/2010) | 8. Calendar services (holidays) | 9. WebClient (GroupWare > WebClient) | 10. WebDocuments, TeamChat, not present | 11. Scheduling and resources
+Contents: 1. Basics, database, ports | 2. GroupWare > General | 3. ActiveSync (EAS) | 4. SyncML, WebDAV, CalDAV, WebFolders, calendars | 5. Public folders, sharing, GAL | 6. SmartAttach (attachments become download links) | 7. Outlook Sync (windows only client) | 8. Calendar services (holidays) | 9. WebClient (GroupWare > WebClient) | 10. WebDocuments, TeamChat, not present | 11. Scheduling and resources
 
 Parts of these pages are legacy (Outlook 2007/2010, XP, Windows Mobile, SyncML).
 
@@ -92,7 +92,8 @@ Global Policies (all devices unless overridden per device), filters, Manage Devi
 
 [src: https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/GroupWare/Sharing Concepts/SmartAttach.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/GroupWare/Sharing Concepts/SmartAttach Customization.htm]
 
-## 7. Outlook Sync (windows only client, legacy versions 2007/2010)
+## 7. Outlook Sync (windows only client)
+This official server page still names Outlook 2007/2010; that is outdated, see `clients.md` for supported versions.
 
 Server tab "Policies": Force settings vs Set as default (users can change only defaults); Apply Higher Level Policies. Line security (Plain / Start TLS / SSL 993), auth (CRAM-MD5/Plain), IMAP port 143; folder sync threshold (don't go much above 1024 messages), full-download threshold MB (Custom/Headers/Full); sync intervals (priority default 1 min, GAL min 60); address book naming; update check; log level and retention.
 
