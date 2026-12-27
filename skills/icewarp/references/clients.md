@@ -185,6 +185,9 @@ Needs FileSync signed in with the same account. IWDC: Menu > Settings > Mail > A
 - Send menu: Send as mass mail (one mail per recipient, can use variables), Send later. More button: Read receipt, Delivery receipt, Reply to address, Flag, Tags, Format (HTML / plain). [src: Email/How to - Email/How to create a new email.htm]
 - CONFLICT: that page explains the `Watch for reply` button with the text of the digital signature button. Do not rely on it.
 - Rules: Menu > Rules. Pick Local Rules in the drop-down to see client-side ones. Context menu also has Create a Meeting from Message, Create Task from Message, Export list (CSV, HTML), Download Selected (offline copy with attachments).
+- Editor toolbar and More button: Attachment, Important, Signature, QuickText, Paint Format, Font Style, lists, Align, Emoticons, Check Spelling, Remove Format, Undo / Redo, Outdent / Indent, Insert link / image / table / symbol, Left to right / right to left (text direction). Right-click the toolbar > Customize adds or removes buttons.
+- Mark button: Flag, Mark as read / Mark as unread, Move to Junk (plus and blacklist email, or and blacklist domain), Move to archive, Junk / NotJunk.
+- Menu > Check for Update looks for a new version; Menu > Backup starts a backup of the whole database.
 - Distribution List: New > Distribution List; type its name as recipient. [src: Email/Distribution List.htm]
 - Archived mail (User Archive) is skipped by search; drag it back to restore.
 
@@ -197,14 +200,16 @@ Needs FileSync signed in with the same account. IWDC: Menu > Settings > Mail > A
 - Views: Day, Work week, Week, Upcoming, Month, Agenda. Agenda hides past events and lists a recurring event once. Events of several calendars show only when their boxes are ticked. [src: Calendar/Calendar Views.htm; Calendar/Using More Than One Calendar.htm]
 - Double-click a free slot > Standard event or Online meeting. Fields: Show as (busy, free, tentative, out of office), Private event, Recurrence (No end date / End after X occurrences / End by), Tag, Reminder. Changing or deleting it notifies the attendees. [src: Calendar/Working with Events.htm]
 - Scheduling: attendee = Required, Optional or Resource; Pick Previous / Pick Next jump to a slot free for all; needs the contact's Freebusy URL.
-- Calendar Preferences (right-click empty space): Granularity (events snap to this grid), Show range (visible hours), color source with several calendars (Category then calendar / Calendar then category / Calendar only), default length and reminder. [src: Calendar/Calendar Preferences.htm]
+- Calendar Preferences (right-click empty space): Granularity (events snap to this grid), Show range (visible hours), Show week numbers (month view), color source with several calendars (Category then calendar / Calendar then category / Calendar only), default length and reminder. [src: Calendar/Calendar Preferences.htm]
 - Calendar Properties: color, Default reminder time, Default meeting duration, Show reminders, Show in Agenda. Task folders have the same plus Show in Calendar tasks: look here when reminders or tasks do not appear. [src: Calendar/Calendar Properties.htm; Tasks/How to - Tasks/Displaying Tasks in Agenda.htm]
 - Tasks tabs: All, Upcoming, Completed, On hold. Task fields: Status, Complete (%), Due, Recurrence, Assign to (sends an invitation), Private task. [src: Tasks/Creating and Editing Tasks.htm]
+
+### Desktop Client chat: ignore messages, block or ban a user
+- Messages of one person do not arrive: right-click > Privacy: Ignore User's Status Changes, Ignore Messages, Become Invisible for the User, Ignore Everything (Ban User); Ignore Nothing resets. [src: Chat/Chat Context menu.htm]
 
 ### Contacts, chat, sidebar
 - Contacts views: People, Business Cards, List. Context menu: Send Contact, Communication History, Attachment history, Show as vCard, Export List. Pair a chat contact: open the card > Add Contact Information > IM, or drag the chat contact onto it. [src: Contacts/*]
 - Chat account by hand: Menu > Accounts > Add account > Chat > XMPP/Jabber. A new colleague is not visible: Chat options > Authorization Requests. File Transfers shows sent and received files. [src: Chat/Working with Chat.htm; Chat/How to - Chat/Setting up an IM account.htm]
-- Messages of one person do not arrive: right-click > Privacy: Ignore User's Status Changes, Ignore Messages, Become Invisible for the User, Ignore Everything (Ban User); Ignore Nothing resets. [src: Chat/Chat Context menu.htm]
 - Sidebar: Contact Details (History, Attachments, Include Entire Domain), Agenda, Invitations, Chat (can be undocked), Calendar. [src: Sidebar/*]
 - Tags: Menu > Tags (color, shortcut, which item types). Search folder: search, then the arrow next to the search field > Create Search Folder. Toolbar: right-click > Customize; Set Defaults restores it. [src: Miscellaneous/Miscellaneous.htm; Calendar/How to - Calendar/*]
 
@@ -224,7 +229,7 @@ Needs FileSync signed in with the same account. IWDC: Menu > Settings > Mail > A
 | Ctrl + J; Insert | to spam; follow up |
 | Ctrl + <; Ctrl + > | previous; next message |
 | Ctrl + B; Alt + R | choose contact; rules |
-| Alt + S | send, in the new message window |
+| Alt + S | Settings dialog; in the new message window: Send Mail |
 | Alt + D | search for updates |
 | Tab; Shift + Tab | next; previous section |
 | Alt or Alt + M | main menu |

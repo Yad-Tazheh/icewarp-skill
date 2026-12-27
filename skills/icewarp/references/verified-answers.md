@@ -26,7 +26,7 @@ Every official page (1199) and support article (164) was used as a source. Measu
 | Support articles | 69% |
 | WebClient | 99% |
 | Outlook Sync | 79% |
-| Desktop Client | 100% |
+| Desktop Client | 100% of the shortcuts table, the only table in its pages; its settings and screens were added from the official text, not measured by this number |
 | Office editors | 16% |
 | All together | 87% (server administration and reference: 97%) |
 What is left for the server and WebClient is examples, table headings and misspelled lines of the official pages.

@@ -36,7 +36,7 @@ Ask about IceWarp in plain words, for example "outgoing mail is stuck on my IceW
 
 ## Coverage
 
-Share of the option names in the official pages that can be found in this skill: server administration 97%, WebAdmin 100%, WebClient 99%, Desktop Client 100%, everything together 87%. The Office editors (16%) are thin. All 1816 settings of 14.3.0.16 are listed with the component they change. Being listed is not the same as tested: most facts come from the documentation.
+Share of the option names in the official pages that can be found in this skill: server administration 97%, WebAdmin 100%, WebClient 99%, everything together 87%. Desktop Client pages have only one table (shortcuts, 100%); its settings and screens were added from the page text and are not measured. The Office editors (16%) are thin. All 1816 settings of 14.3.0.16 are listed with the component they change. Being listed is not the same as tested: most facts come from the documentation.
 
 ## Limits
 
