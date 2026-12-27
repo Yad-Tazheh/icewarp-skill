@@ -1,6 +1,6 @@
 # E - WebClient (end-user side)
 
-Contents: 1. Admin levers named in these pages (what can be enabled / disabled / forced) | 1b. Delete and recover | 2. Login and session | 3. Layout and navigation | 4. Mail | 5. Calendar | 6. Contacts, Tasks, Notes | 7. Files & Documents | 8. Sharing and permissions | 9. Chat and TeamChat | 10. Conferences and webinars | 11. AI (ChatGPT) | 12. Options dialog (avatar > Options) | 13. Keyboard shortcuts (message list must have focus)
+Contents: 1. Admin levers named in these pages (what can be enabled / disabled / forced) | 1b. Delete and recover | 2. Login and session | 3. Layout and navigation | 4. Mail | 5. Calendar | 6. Contacts, Tasks, Notes | 7. Files & Documents | 8. Sharing and permissions | 9. Chat and TeamChat | 10. Conferences and webinars | 11. AI (ChatGPT) | 12. Options dialog (avatar > Options) | 13. Keyboard shortcuts (message list must have focus) | 14. Names and steps in the user's own words
 
 Scope: official end-user pages "WebClient Topics". They give UI paths, not server property names.
 
@@ -144,3 +144,52 @@ CONFLICT: the calendar how-to defines Author as read + write + delete of folder 
 
 ## 13. Keyboard shortcuts (message list must have focus)
 Enter open; Ctrl+Enter new window; Ctrl+A all; Shift/Ctrl(Cmd)+click select; Home/End; `+`/`-` flag on/off; keypad 0-5 color flag; r reply; R reply all; f forward; F forward as attachment; e read; u unread; c copy; m move; n new; Delete; Esc close. macOS delete: fn+Delete. [src: https://docs.icewarp.com/Content/WebClient Topics/WebClient/Keyboard Shortcuts.htm]
+
+## 14. Names and steps in the user's own words
+Labels exactly as WebClient or its guide writes them, for "where is ...?" questions.
+
+### Calendar and Appointment Booking
+- Collapse menu (hides the left panel), Create appointment, Open Booking, Add to favorites. `All day` box in an appointment.
+- Private calendar: others cannot see the details of its items. [src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/Calendar - How to Guides/How to display multiple calendars.htm]
+- Print: Calendar print = the grid as on screen; List print = entries only. [src: https://docs.icewarp.com/Content/WebClient Topics/Search/Printing options.htm]
+- Booking pages: Manage bookings (create, edit, remove types), Booking list (upcoming and past), My working hours (default availability). Path: Calendar > Booking > Create new booking.
+
+| Booking option | Meaning |
+|---|---|
+| Meeting duration; Available days and times | length; weekly hours, several ranges per day |
+| Automatically accept bookings | goes straight into the calendar |
+| Booking lead time (Advanced settings); Booking date range (Advanced settings) | how early and how far ahead people can book |
+| Booking intervals (Advanced settings); Time between bookings (Advanced settings) | how often a slot starts; pause between meetings |
+| Booking availability period (Advanced settings) | how long the link works: No end date, or Date range |
+| Unavailable dates (Advanced settings); Custom available hours (Advanced settings) | days off; special hours that beat the weekly ones |
+| Landing page background | ready picture or own upload |
+| Sharing contact details | shows phone and e-mail to anyone who has the link |
+[src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/Appointment Booking.htm]
+
+### Mail
+- Click on an address in a mail: Call / Mail / Chat, Copy Email Address, Show Contact Card, Add to existing contact, Invite to new event. Right-click a mail > More options > Add Sender to Address Book.
+- Signature: avatar > Options > Mail > Signature > Add. Attachment sources: From Computer, Files & Documents, TeamChat.
+- Rules can test an empty body ("Message body is blank"). Autoresponder also answers spam, which confirms the address exists.
+
+### Chat and TeamChat
+- Chat panel: New Conference, Show Contact Info, Show Offline Contacts, Add / Share Menu (file, conference, location, code block), Formatting Toolbar, Emoji Menu, GIF Selector.
+- New message signs: Browser Tab Alerts (tab title), Chats List Highlights, Collapsed Chat Notification (lower left).
+- TeamChat list tabs: All, Recent, Archive. Public Room = anyone in the group; Private Room = invited people only.
+- Plus menu in a room: Create new Document, Share File or Document, Insert Code block, Create new Conference, Create new Event, Create new Email.
+- A guest who is already in another room gets `JOIN THE TEAM` instead of `Create TeamChat account`. What a guest enters under My details appears in the GAL. [src: https://docs.icewarp.com/Content/WebClient Topics/TeamChat/Guest Account Invitation Process.htm]
+- Options > Chat: Send message with Enter, Use emoticons, Show GIF picker, Editor type. The same settings apply to IM and TeamChat. [src: https://docs.icewarp.com/Content/WebClient Topics/Options/WebClient options/Chat.htm]
+- No notification mails: check Options of that room first. [src: https://docs.icewarp.com/Content/WebClient Topics/TeamChat/TeamChat Notifications.htm]
+
+### Conferences and webinars
+- Schedule options: Password protection, Auto enable recording, Turn on Lobby. `Show more options` opens the full calendar entry.
+- Controls: Add (+), Microphone, Camera, Screen Sharing, More options, End Call; corner buttons: Fullscreen, Copy link, Manage attendees, Hide thumbnails.
+- People are listed as in room, not joined, waiting room. For everyone the moderator can mute or block audio, and switch off or block video.
+- Webinar Mode: Moderator speaks and shares, Attendee watches. Enable Chat and Polls (chat goes to all, Private Message to one person) or Enable Q&A.
+- History: right-click a past conference to join again or plan a follow-up; recordings can be queued. [src: https://docs.icewarp.com/Content/WebClient Topics/Conferences/Webinars.htm, Conference History.htm]
+
+### Files, notes, dashboard, shortcuts
+- Share an item: by e-mail, by link through chat, or to a TeamChat room. Pin a file or a note to show it on the Dashboard; pinned notes have a red icon. [src: https://docs.icewarp.com/Content/WebClient Topics/Dashboard/How to guides/How to share.htm]
+- New folder: menu of the parent folder > Add Folder, or Create Folder and pick the Parent Folder. Remove a tag: click it > Remove Tag.
+- User avatar: online status, opens the user settings. Weather (Options > Calendar): four-day forecast in the views.
+- More keys: Shift+Up, Shift+Down and Shift+click select a range; Ctrl+click / Cmd+click picks single mails; Home / Fn+Left Arrow first, End / Fn+Right Arrow last; 0..5 (keypad) color flag.
+- ChatGPT key steps: Integrations > Enable ChatGPT; the secret key is shown only once on the OpenAI site; Integrations > ChatGPT Settings > Language model change, or Deactivate.

@@ -19,16 +19,17 @@
 Every official page (1199) and support article (164) was used as a source. Measure: option names in the first column of the official tables that can be found in the references, exact wording. Found does not mean fully explained or tested.
 | Area | Found |
 |---|---|
-| Server administration pages | 86% |
-| Other server pages (API, reference) | 97% |
-| WebAdmin | 88% |
+| Server administration pages | 97% |
+| Other server pages (API, reference) | 98% |
+| WebAdmin | 100% |
 | Migrators | 88% |
-| Support articles | 68% |
-| WebClient | 62% |
-| Outlook Sync | 61% |
+| Support articles | 69% |
+| WebClient | 99% |
+| Outlook Sync | 79% |
 | Desktop Client | 24% |
 | Office editors | 16% |
-| All together | 79% (server administration and reference: 91%) |
+| All together | 86% (server administration and reference: 97%) |
+What is left for the server and WebClient is examples, table headings and misspelled lines of the official pages.
 Settings: all 1816 names, component certain for 1206, inferred for 610, effect tested for 9. No option table to measure: IceWarp Mobile. Never seen running: clustering, TeamChat, WebDocuments, meetings, LDAP, SIP, FTP, SMS, full-text search.
 
 ## Documented property names that do not exist on 14.3.0.16

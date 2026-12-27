@@ -59,6 +59,7 @@ The user wants to see it: open `assets/icewarp-internals.html` (how the componen
 | Domains, users, groups, lists, policies, directory sync, 2FA | `domains-accounts.md` |
 | SMTP, routing, delivery, rules, archive, end-to-end mail flow | `mail-service.md` |
 | Services, storage, database, cluster, certificates, backup, tools | `system.md` |
+| A label quoted from the console or the docs, exact wording | `option-names.md` |
 | Anti-spam, antivirus, quarantine, greylisting | `antispam-antivirus.md` |
 | **Playbook:** block file extensions or archive types, password-protected archives, mails too big to be scanned, test the antivirus (uses `scripts/av-test.py` and the filter `scripts/iw-archive-check.py`) | `antivirus-attachments.md` |
 | GroupWare, ActiveSync, WebDAV, WebDocuments | `groupware.md` |
