@@ -5,7 +5,7 @@ description: Complete working knowledge of IceWarp Server (Epos, 14.x, Linux and
 
 # IceWarp
 
-Built from the official documentation (all 1199 pages; the Office editor pages only skimmed), the 164 support articles (15 are only listed in the index), the product site, the manual shipped with 14.3.0.16, and a read-only study of a live 14.3.0.16 server on Rocky Linux 9. The web and console UIs were sampled live; the two label maps come from the program files. The details are in `references/`; this page tells you which file to open and what must not go wrong.
+Built from the official documentation (all 1199 pages; of the Office editor pages, those on formatting, slides, plugins, drawing, charts and equations only skimmed for limits), the 164 support articles (15 are only listed in the index), the product site, the manual shipped with 14.3.0.16, and a read-only study of a live 14.3.0.16 server on Rocky Linux 9. The web and console UIs were sampled live; the two label maps come from the program files. The details are in `references/`; this page tells you which file to open and what must not go wrong.
 
 ## Mental model
 
@@ -69,7 +69,8 @@ The user wants to see it: open `assets/icewarp-internals.html` (how the componen
 | What WebAdmin, WebClient and the console look like today | `ui-live.md` |
 | WebAdmin pages, roles, admin rights | `webadmin.md` |
 | Find the WebAdmin screen and the properties behind a label | `webadmin-map.md` (grep the label) |
-| WebClient features and user options | `webclient.md`, `office.md` |
+| WebClient features and user options | `webclient.md` |
+| Office editors (documents, spreadsheets, presentations): user complaints, online or desktop, macros, shortcuts | `office.md` |
 | Force or lock WebClient settings for domains and users, and what overrides what | `webadmin.md` section 5, `config-internals.md` section 2 |
 | Windows Remote Console: use and connection | `console.md` |
 | **Operate the open console:** read its live accessibility tree with click positions (`scripts/console-tree.ps1`), working loop, traps | `console-ui.md` |
