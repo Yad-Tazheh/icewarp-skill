@@ -29,6 +29,15 @@ Download the ZIP (Code > Download ZIP) and copy `skills/icewarp` to:
 
 Ask about IceWarp in plain words, for example "outgoing mail is stuck on my IceWarp server". Claude opens the skill by itself. To call it directly, type `/icewarp:icewarp` (plugin) or `/icewarp` (installed by hand).
 
+## Requirements
+
+- Windows x64: nothing. A small Python for the search script is included (`runtime/win-x64`, copied from CPython, licence in `LICENSE.txt`; the files are not signed).
+- Linux, macOS: `python3` 3.7 or newer. Without it the skill still works, with plain `grep`.
+
+## Coverage
+
+Share of the option names in the official pages that can be found in this skill: server administration 91%, everything together 79%. The Office editors (16%) and Desktop Client screens (24%) are thin. All 1816 settings of 14.3.0.16 are listed with the component they change. Being listed is not the same as tested: most facts come from the documentation.
+
 ## Limits
 
 - Studied on 14.3.0.16 on Rocky Linux 9. Other versions can differ.

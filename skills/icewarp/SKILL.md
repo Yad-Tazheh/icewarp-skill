@@ -35,9 +35,9 @@ The daemons talk over unix sockets in `/opt/icewarp/var`. Settings live in `conf
 
 The references are about 1 MB together, so never read a file from the top. Work in this order:
 
-1. `python <this skill folder>/scripts/find.py <one to three words>` lists matching settings with the component each one changes, and the best sections with their line range.
+1. Run `scripts/find.py <one to three words>` of this skill folder. Windows x64: with the bundled `runtime/win-x64/python.exe` (nothing to install). Linux and macOS: with `python3`. It lists matching settings with the component each one changes, and the best sections with their line range.
 2. Read only that line range (offset and limit).
-3. Nothing useful: try one shorter word, then pick the file from the table. Without Python: `grep -n -i '<term>' references/*.md | cut -c1-200`.
+3. Nothing useful: try one shorter word, then pick the file from the table. If Python is missing or blocked: `grep -n -i '<term>' references/*.md | cut -c1-200`.
 
 The user wants to see it: open `assets/icewarp-internals.html` (how the components connect) or `assets/icewarp-config-map.html` (each setting and its component) in a browser. Both are in Persian. Do not read these two files yourself.
 

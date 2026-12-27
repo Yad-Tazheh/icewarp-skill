@@ -15,5 +15,21 @@
 - `xmppbridge`, `yoda`, `yoda-scan`, `mundi` unit files exist and are disabled.
 - `config/_webmail/server.xml` holds `dbpass`/SMTP credentials keys and `accounts.db` is mode 644: protect by directory modes only; treat both as secrets.
 
+## How much of IceWarp this skill covers (measured 2026-12-27)
+Every official page (1199) and support article (164) was used as a source. Measure: option names in the first column of the official tables that can be found in the references, exact wording. Found does not mean fully explained or tested.
+| Area | Found |
+|---|---|
+| Server administration pages | 86% |
+| Other server pages (API, reference) | 97% |
+| WebAdmin | 88% |
+| Migrators | 88% |
+| Support articles | 68% |
+| WebClient | 62% |
+| Outlook Sync | 61% |
+| Desktop Client | 24% |
+| Office editors | 16% |
+| All together | 79% (server administration and reference: 91%) |
+Settings: all 1816 names, component certain for 1206, inferred for 610, effect tested for 9. No option table to measure: IceWarp Mobile. Never seen running: clustering, TeamChat, WebDocuments, meetings, LDAP, SIP, FTP, SMS, full-text search.
+
 ## Documented property names that do not exist on 14.3.0.16
 Checked with `tool.sh get system <name>` (all return `not found`): c_accounts_policies_login_revealpasswords, c_accounts_policies_pass_allowadminpass, c_accounts_policies_pass_denyexport, c_as_challenge_processingmode, c_as_general_processingmode, c_as_info_bayesgenuinemessages, c_as_info_bayesspammessages, c_as_info_bayeswords, c_as_spambayesmaxwords, c_as_spammaxtextbyte, c_av_action_scanallparts, c_av_general_processingmode, c_av_kaspersky, c_config_services_pop3_port, c_gw_processingmode, c_im_archive_deleteafter, c_im_archive_enable, c_im_emailtransportnode, c_im_general_accountregistration, c_im_general_anonymous, c_im_general_filetransfer, c_im_general_redirectunknown, c_im_general_serverosreport, c_im_presence_history, c_im_presence_historydelete, c_im_processingmode, c_license_xmlfile, c_mail_etrn_config, c_mail_etrn_count, c_mail_smtp_general_parallelipcconnectionslimit, c_syncml_push_active, c_syncml_push_port, c_system_adv_ext_socksport, c_system_adv_ext_socksserver, c_system_log_services_syncmlpush, c_system_services_sip_awayprefix, c_system_services_sip_disablertpproxy, c_system_services_sip_redialprefix, c_system_services_sip_resetprefix, c_system_services_sip_rtpdumpflags, c_system_services_syncml_accessgroup, c_system_services_syncml_accessmode, c_system_storage_accounts_storagemode, c_system_tools_autoarchive_backup_domains
