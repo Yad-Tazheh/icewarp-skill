@@ -64,6 +64,7 @@ Files are large on purpose. Search them first (`grep -n -i '<term>' references/*
 | WebClient features and user options | `webclient.md`, `office.md` |
 | Force or lock WebClient settings for domains and users, and what overrides what | `webadmin.md` section 5, `config-internals.md` section 2 |
 | Windows Remote Console: use and connection | `console.md` |
+| **Operate the open console:** read its live accessibility tree with click positions (`scripts/console-tree.ps1`), working loop, traps | `console-ui.md` |
 | Find the console dialog/tab that holds an option | `console-map.md` (grep the label) |
 | Desktop Client, Mobile, Outlook Sync, FileSync | `clients.md` |
 | Migrating from Kerio, Exchange, M365, other servers | `migration.md` |

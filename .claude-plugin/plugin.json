@@ -1,6 +1,6 @@
 {
   "name": "icewarp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Unofficial IceWarp Server knowledge skill (14.x): architecture, tool.sh, APIs, WebAdmin, WebClient, mail flow, upgrade, hardening, troubleshooting.",
   "author": {
     "name": "Yad-Tazheh"
