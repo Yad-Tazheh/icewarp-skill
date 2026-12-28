@@ -17,7 +17,7 @@ Service pages below mostly describe the **Administration Console** (Remote Conso
 | SOCKS (IM file transfer) | 1080 | | System > Services | |
 | SMS | no own port: HTTP API on the web server `/sms/` | | COM port for GSM modem | |
 
-- **CONFLICT:** the Service Ports page says "port 5223 is obsolete and is not to be used"; the API reference and network ports guide still list 5223 as XMPPS.
+- **CONFLICT:** the Service Ports page says "port 5223 is obsolete and is not to be used"; the API reference and network ports guide still list 5223 as XMPPS. On 14.3.0.16 `xmppbridge.xml` has 5222 and 5269 but no 5223, so do not use 5223.
 - **UNCLEAR (important):** the ports guide says client XMPP 5222/5223 (user PC rows) are "available up to version 14.2". Another table in the same guide lists XMPP with no version limit. RESOLVED on 14.3.0.16: the `im` daemon does not open these ports itself; they belong to the separate `xmppbridge` service (`:5222,:5269` in `xmppbridge/xmppbridge.xml`), which is installed but was disabled. Check `systemctl status xmppbridge` and `ss -lntp`; enabling it was not tried.
 - **Access mode:** every service (IM, VoIP, SMS, FTP) is enabled/denied per **domain** and per **user** on the Policies tab (console: Domains and Accounts > Management > domain/user > Policies).
 

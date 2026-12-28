@@ -37,7 +37,7 @@ Docs examples use lower case (`u_name`), tables mixed case. Types: S string, B b
 - Read-only: `U_*Support`, version/install values, mailbox size.
 - Remote COM (TokenObject) returns only a listed subset remotely; see api.md.
 - KB-only names (not below) are listed in tool-sh-recipes.md.
-- CONFLICT names: COM doc examples use `ra_pop3server` and `st_smtp_messagesout`; variable tables have `RA_Server` and `ST_SMTP_MessageOut`. Confirm with `tool search` before scripting. [src: API-COM-Object pages; API Variables pages]
+- Names, RESOLVED on 14.3.0.16: `ra_server` and `st_smtp_messageout` exist; `ra_pop3server` and `st_smtp_messagesout` from the COM examples do not. [src: API-COM-Object pages; API Variables pages]
 - Doc defects: `C_Mail_SMTP_Delivery_MaxMsgSize` is listed twice; `E_INVALID` and `E_CONFLICT` share one description; date fields (`U_AccountValidTill`, `D_ExpiresOn` ...) give no epoch/format. `C_GW_ACLNotifications=1` e-mails users on every share change. [src: API Variables pages; KB guide 06]
 
 ## Properties by documentation group

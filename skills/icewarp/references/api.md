@@ -76,7 +76,7 @@ if (!$d->Open('example.com')) { $d->New_('example.com'); $d->SetProperty('D_Admi
 <!-- reply = instance id, e.g. 123456 -->
 <methodCall><methodName>123456->GetProperty</methodName><params><param><value>c_version</value></param></params></methodCall>
 ```
-- Authentication, headers, instance disposal: UNCLEAR (not documented; see `<InstallDir>\api\readme.txt` on a server). Secure or firewall this endpoint. [src: D RPC.htm]
+- Authentication, headers, instance disposal: UNCLEAR (not documented; `api/readme.txt` of 14.3.0.16 lists the classes and methods but says nothing about logging in to RPC). Secure or firewall this endpoint. [src: D RPC.htm]
 
 ## XML admin API (`/icewarpapi/`), 174 operations
 No prose docs; spec + [probe] + support article.

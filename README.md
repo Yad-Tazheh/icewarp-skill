@@ -8,7 +8,7 @@
 
 **Unofficial community project, not made or supported by IceWarp.**
 
-![Version](https://img.shields.io/badge/version-1.11.0-blue)
+![Version](https://img.shields.io/badge/version-1.12.0-blue)
 ![IceWarp](https://img.shields.io/badge/IceWarp-14.x-orange)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-purple)
 ![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen)
@@ -29,12 +29,21 @@ Run these two commands in Claude Code:
 /plugin install icewarp@icewarp-skill
 ```
 
-**Update later:**
+**Update later:** one command, then load the new version.
+
+```
+/icewarp:update
+/reload-plugins
+```
+
+On version 1.11.0 or older this command is not there yet. Get it once with:
 
 ```
 /plugin marketplace update icewarp-skill
 /plugin update icewarp@icewarp-skill
 ```
+
+Prefer automatic updates? Type `/plugin`, open **Marketplaces**, choose `icewarp-skill` and turn auto-update on.
 
 Want to install by hand? See [More details](#-more-details).
 
@@ -96,11 +105,13 @@ flowchart LR
   - `icewarp-internals.html`: how the components connect.
   - `icewarp-config-map.html`: which setting or file changes which component.
 - 🛠️ **Scripts** in `scripts/`:
-  - `find.py`: search the references.
+  - `find.py`: search the references. It knows common everyday words and shows the warnings about a setting next to it.
   - `av-test.py`: test the attachment policy with a test mailbox. It sends real test mails.
   - `iw-archive-check.py`: an antivirus filter that refuses archives that cannot be scanned.
   - `console-tree.ps1`: read what is on the Windows Remote Console screen (read only).
 - 🐍 **A small Python** for Windows x64, bundled so the search script runs without installing anything.
+
+- 🔄 **`/icewarp:update`** (`skills/update/`): updates the plugin. Runs only when you type it.
 
 File tree (inside `skills/icewarp/`):
 

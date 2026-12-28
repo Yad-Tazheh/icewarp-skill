@@ -149,7 +149,7 @@ Per service also `_IPList` + `_AccessMode` (0 deny list, 1 grant list), `_Traffi
 ## 13. SMTP processing, filters, database
 - MDA queue (Mail Service > General/Advanced): accepts then filters; max threads ~8 for a normal server; uses `mail/_incoming`; set bounce-back to "local senders only" (back-scatter). A very large queue (~13000+) can stall SMTP.
 - "Dedupe email messages": do NOT combine with catch-all forwarding to a static route (mail loss); cannot be used together with WebClient "Bounce back for failed recipients" (users would get duplicates).
-- Per-domain throttles: max messages/min to and from a domain, with exception lists. Enforcing TLS on the secondary port 587 can break PHP mailers that lack STARTTLS. CONFLICT: this page calls 587 the secondary SMTP port, the variable list gives SMTP `_AltPort` 366.
+- Per-domain throttles: max messages/min to and from a domain, with exception lists. Enforcing TLS on the secondary port 587 can break PHP mailers that lack STARTTLS. The secondary SMTP port (`c_system_services_smtp_altport`) is 587 on the studied 14.3.0.16 server; the old variable list says 366. Check yours with `get`.
 - Filter bypass: `config/cfbypass.dat` (syntax `examples/bypass.dat.html`). Content filters export/import as XML.
 - Header/footer and top-reply files per direction (local/remote combinations); HTML files hold BODY content only.
 - Database: primary + backup connection string (writes go to one DB only; replication is yours to set up); UTF8 and case-insensitive for WebClient/GroupWare; MySQL via native driver (manual only lists old versions); 32-bit server needs 32-bit ODBC DSN. SQLite account DB: `D_IP` column is not widened on v10->v11 upgrade (convert storage away and back).

@@ -35,7 +35,7 @@ The daemons talk over unix sockets in `/opt/icewarp/var`. Settings live in `conf
 
 The references are about 1 MB together, so never read a file from the top. Work in this order:
 
-1. Run `scripts/find.py <one to three words>` of this skill folder. Windows x64: with the bundled `runtime/win-x64/python.exe` (nothing to install). Linux and macOS: with `python3`. It lists matching settings with the component each one changes, and the best sections with their line range.
+1. Run `scripts/find.py <one to three words>` of this skill folder. Windows x64: with the bundled `runtime/win-x64/python.exe` (nothing to install). Linux and macOS: with `python3`. Use the product's words, not the user's ("mail arrives late" = `greylisting delay`, "team address" = `mailing list members`); the script knows the most common everyday words. It lists matching settings with the component each one changes, and the best sections with their line range.
 2. Read only that line range (offset and limit).
 3. Nothing useful: try one shorter word, then pick the file from the table. If Python is missing or blocked: `grep -n -i '<term>' references/*.md | cut -c1-200`.
 
@@ -84,6 +84,14 @@ The user wants to see it: open `assets/icewarp-internals.html` (how the componen
 | Editions, licensing, requirements, sizing, releases | `product.md` |
 | V9-V12 topics missing from the current docs | `legacy-manual.md`, `related-topics.md` |
 | Points checked on the live server, and what is still unknown | `verified-answers.md` |
+
+## Answer with evidence
+
+- Say for each key claim where it comes from: tested on 14.3.0.16, documentation only, or unclear.
+- Give names, paths, ports, menus and defaults only as you read them in these files. Read the lines before you answer; a search hit alone is not an answer.
+- `find.py` prints `CAUTIONS` next to a setting: pass on the ones that matter for the task.
+- `NO SETTING contains ...`, or nothing after two or three different searches: say that it was not found, and how to check on the server (`tool.sh search <word>`). Never fill the gap with a likely name.
+- The question rests on something false (a setting that does not exist, a downgrade over a newer version): say that first.
 
 ## How to trust what you read
 

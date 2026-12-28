@@ -34,7 +34,7 @@ Filtering is disabled for: Instant Messaging Archive, IM Presence, VoIP (SIP), L
 | 501 5.0.0 Authentication canceled | | restart AUTH |
 | 501 5.7.1 Message is too long | size limit | server/domain/user limits |
 | 501 5.7.1 Permission denied | AUTH user differs from MAIL FROM; submission active and a **local** sender not using the submission port, or unauthenticated access to it; milter error at envfrom | "Reject if SMTP AUTH different from sender"; local senders use the submission port, or disable `C_Mail_SMTP_Delivery_MessageSubmission`; check filter |
-| 501 5.7.1 Sender domain must exist | no MX for sender domain (CONFLICT: Security > DNS page says it checks the **A** record) | "Reject if originator's domain does not exist" / `C_Mail_Security_Protection_RejectMX` |
+| 501 5.7.1 Sender domain must exist | no MX for sender domain (the property text on 14.3.0.16 says MX too; the Security > DNS page says A record) | "Reject if originator's domain does not exist" / `C_Mail_Security_Protection_RejectMX` |
 | 501 5.7.1 Sender IP must resolve | no rDNS | `C_Mail_Security_Protection_RejectrDNS` |
 | 501 5.7.1 Sender refused by the DNSBL | listed | Security > DNS > Use DNSBL / `C_Mail_Security_Protection_DNSBL` |
 | 501 5.7.1 Soft quota applied | over quota: receives but cannot send | |
@@ -42,7 +42,7 @@ Filtering is disabled for: Instant Messaging Archive, IM Presence, VoIP (SIP), L
 | 503 5.5.1 Incorrect command sequence / Authentication already done / HELO/EHLO command required / already specified | protocol order | HELO requirement can be disabled or bypassed (Security > Advanced) |
 | 504 5.7.6 Unrecognized authentication type | | |
 | 530 5.7.1 Authentication required [AUTH] | | authenticate, or disable requirement |
-| 535 5.7.1 Authentication credentials invalid | wrong user/password; milter auth action | |
+| 535 5.7.1 Authentication credentials invalid (14.3.0.16 sends 535 5.7.8) | wrong user/password; milter auth action | |
 | 550 5.1.1 User unknown; rejecting | domain rejects unknown accounts; not found on other distributed-domain servers | Domain > Options > Unknown accounts > Action |
 | 550 5.1.1 User %s has invalid forward set and no mailbox | NULL mailbox, no valid forward | |
 | 550 5.7.1 Access to recipient not allowed [SPF-SRS] | SRS hash failed on NDR | "Use SRS NDR Validation" / `C_Mail_SMTP_Other_SPFSRSNDRVerify` |

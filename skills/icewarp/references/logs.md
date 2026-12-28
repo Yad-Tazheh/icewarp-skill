@@ -43,7 +43,7 @@ First column = source/peer (IP or keyword), bracket = thread/session id, then ti
 | `c_system_log_{api,dns,mailqueue,performance}` | 0 |
 | `c_accounts_global_accounts_maintenancelog` / `authlog` | 2 / 0 |
 | `c_system_sqllogtype` | 1 |
-| `c_system_log_maxlogsize` | 512000 (unit UNCLEAR) |
+| `c_system_log_maxlogsize` | 512000; the property text says bytes, 0 = unlimited |
 | `c_system_logging_general_deleteolder` | 7 (days, inferred; rotation is internal) |
 | `c_system_logging_general_appendfiles` / `archive` / `archiveto` | 1 / 0 / empty |
 | `c_system_logging_general_logrotation` / `logcache` / `logtimeformat` | 0 / 0 / 0 |

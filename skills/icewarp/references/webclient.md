@@ -31,7 +31,7 @@ Scope: official end-user pages "WebClient Topics". They give UI paths, not serve
 
 ## 1b. Delete and recover
 - Del (macOS fn+Delete) or drag to Trash. Trash exists in Mail, Calendar, Contacts, Files & Documents, Tasks. Recover: Mail = right-click > Move to Folder; others = right-click > Recover, or double-click. [src: https://docs.icewarp.com/Content/WebClient Topics/Recovery.htm]
-- CONFLICT: the mail context menu says `Delete Folder` permanently deletes the folder (https://docs.icewarp.com/Content/WebClient Topics/Email/Context Menu.htm), while the recovery page lists folders among items that go to Trash (https://docs.icewarp.com/Content/WebClient Topics/Recovery.htm).
+- Folder deletion: the WebClient of 14.3.0.16 asks "Are you sure you want to delete the folder? (All subfolders will be permanently deleted too)", so treat it as permanent and have a backup. CONFLICT in the docs: the mail context menu says `Delete Folder` permanently deletes the folder (https://docs.icewarp.com/Content/WebClient Topics/Email/Context Menu.htm), while the recovery page lists folders among items that go to Trash (https://docs.icewarp.com/Content/WebClient Topics/Recovery.htm).
 
 ## 2. Login and session
 - Login page: Username, Password, `Keep me signed in`, language drop-down (per user), `Choose different account`, `Forgot?`, `Create an account`, `Contact administrator`. [src: https://docs.icewarp.com/Content/WebClient Topics/WebClient/Logging into WebClient.htm]
@@ -56,6 +56,14 @@ Scope: official end-user pages "WebClient Topics". They give UI paths, not serve
 - Also: Redirect (Forward > Redirect, keeps original), Resend, Copy to TeamChat, edit office attachments in browser and send back. [src: https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to redirect emails.htm, https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to copy your email to TeamChat.htm, https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to reply to a received email.htm]
 - Secondary/external accounts: Options > Accounts > Other Accounts > Add; choose From in the composer. WebClient fetches their mail. [src: https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to work with multiple accounts.htm]
 - Shared (department) account: create a group on the server, then Options > Mail > Aliases > Add new Alias > confirm by e-mail; then right-click account > Add Shared Account > pick alias > restart WebClient; folder appears under Public. [src: https://docs.icewarp.com/Content/WebClient Topics/WebClient/How to Guides/How to add shared account.htm]
+
+### Send from another address (From: alias, group, shared account)
+- Own alias: the administrator adds the alias to the user (User tab > Alias); the user then finds it under Options > Mail > Aliases, with its own full name and signature.
+- Group or department address, for all members at once: Administrator Options > Mail > Groups > Add > the group's address. It then shows in the From: field of the group members only. One member alone: Options > Mail > Aliases > add the group address (delegated alias). Creating the group: `webadmin.md` section 6.
+- Copies go to the sender's own Sent folder until each member picks the group's Sent folder under Options > Mail > Aliases. The group has only an Inbox at first: add a folder called Sent to it (needs the right to modify the group).
+- Another mailbox elsewhere: Options > Accounts > Other Accounts > Add, then choose From in the composer.
+- Refused by the server (`501 5.7.1 Permission denied`): "Reject if SMTP AUTH different from sender" (Mail > Security > Advanced, `c_mail_security_protection_rejectsmtpauthsender`) turns sending on behalf of others off. It also stops forged senders, so do not switch it off without the owner's yes.
+[src: https://support.icewarp.com EPOS email and messaging, "How to email on behalf of the group"; https://docs.icewarp.com/Content/WebAdmin Topics/How to Guides/How to Email on behalf of.htm]
 
 ### SmartAttach
 - Sends a download link to a file stored in Files & Documents instead of the attachment; up to 2 GB; deleting or moving the file breaks the link; disabling SmartAttach sends direct attachments. Toggle also in Options > Mail > Mail compose. No server-side settings in these pages. [src: https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to send a message with attachment.htm]
@@ -140,7 +148,7 @@ CONFLICT: the calendar how-to defines Author as read + write + delete of folder 
 | Import/Export | contacts and groupware data (backup/migration by user) | Import-Export.htm |
 | Licenses | Outlook Sync / Desktop Client keys | Licenses.htm |
 
-- Mobile Devices: lists every ActiveSync device; Properties > Folders, Synchronization, Device (rename, reset, Remote wipe; wipe runs when the device next contacts the server). [src: https://docs.icewarp.com/Content/WebClient Topics/Options/Mobile Devices/Device options dialog.htm]
+- Mobile Devices: lists every ActiveSync device; Properties > Folders, Synchronization, Device (rename, reset, Remote wipe). **Remote wipe deletes everything on the device, not only the mail**; it runs when the device next contacts the server, so a user who only wants the mail gone should remove the account on the phone instead (general advice, not from the page). [src: https://docs.icewarp.com/Content/WebClient Topics/Options/Mobile Devices/Device options dialog.htm]
 
 ## 13. Keyboard shortcuts (message list must have focus)
 Enter open; Ctrl+Enter new window; Ctrl+A all; hold Shift+left click select series in list; hold Ctrl(Cmd)+left click (un)select multiple messages; Home/End; `+`/`-` flag on/off; keypad 0-5 color flag; r reply; R reply all; f forward; F forward as attachment; e read; u unread; c copy; m move; n new; Delete; Esc close. macOS delete: fn+Delete. [src: https://docs.icewarp.com/Content/WebClient Topics/WebClient/Keyboard Shortcuts.htm]

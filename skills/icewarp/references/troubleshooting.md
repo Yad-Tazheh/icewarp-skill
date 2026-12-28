@@ -110,6 +110,15 @@ Headings without a KB symptom article say so instead of guessing.
 
 ## Outlook Sync
 
+### Outlook keeps asking for the password (or login fails again and again)
+No official article covers this symptom; the order below is put together from the settings the official pages describe, not tested in Outlook.
+1. Password changed lately? Outlook Sync does not take over the new one: IceWarp Sync > Settings > Login credentials, type it again and tick Remember password. "Do not show login errors" on that page hides the reason.
+2. Same login in WebClient. Fails there too: wrong or expired password, account disabled or expired (User > Options), or blocked by Login Policy after failed attempts (Unblock on the User tab; an old password saved in a phone or a second Outlook blocks it again). SMTP log line: `535 5.7.8` (`535 5.7.1` in the docs).
+3. Username form: name only or full address depends on the login setting in Domains & Accounts > Policies > Login Policy.
+4. Host and ports on the same page: IMAP 143 with STARTTLS or 993 with SSL; SMTP as set on the server. Certificate name must match the host name.
+5. SSO in use: check `security.md`, "SSO: checks in order, and traps".
+6. Still unclear: Logs > level Debug, repeat once, "Prepare logs from last two days".
+
 ### Outlook Sync (windows only)
 | Symptom | Fix |
 |---|---|

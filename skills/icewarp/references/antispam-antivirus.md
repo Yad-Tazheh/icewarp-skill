@@ -146,7 +146,7 @@ Report FP (only Confirmed/Bulk, Virus/High) to `aslive-genuine@icewarp.<lang>`, 
 | Active | |
 | Allow new authorization after (Seconds) | retries earlier are rejected |
 | Expire pending sessions after (Hours); Delete authorized sessions after (Days, 0 = never) | |
-| Greylisting mode | Sender (recommended) / IP / Sender&IP |
+| Greylisting mode | Sender (recommended) / IP / Sender&IP. Why not the IP modes: big senders such as Gmail retry from another IP address, which is then greylisted again |
 | Owner mode | Email / Domain |
 | SMTP Response | blank = default |
 | Adaptive Mode | greylists senders only after they sent spam |

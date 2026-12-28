@@ -15,6 +15,70 @@ PART = 40  # lines
 WEIGHT = {"properties.md": .6, "legacy-manual.md": .5, "related-topics.md": .6, "kb-index.md": .6, "console-map.md": .6, "webadmin-map.md": .7}
 
 
+# Everyday words -> the words the references use. All words of a key must be in the question; the longest key wins.
+SAME = {tuple(k.split()): v for k, v in (l.split(" = ") for l in """
+mail late = greylisting delay
+email late = greylisting delay
+emails late = greylisting delay
+arrive late = greylisting delay
+take hours = greylisting delay
+mail hours = greylisting delay
+mail stuck = outgoing queue
+messages stuck = outgoing queue
+mail waiting = outgoing queue
+good junk = false positive
+junk mail = spam whitelist
+marked spam = false positive
+real spam = false positive
+too spam = spam score
+out office = autoresponder
+vacation = autoresponder
+away message = autoresponder
+phone sync = activesync
+phone mail = activesync
+iphone = activesync
+android = activesync
+mailbox full = mailbox quota
+no space = disk space
+not secure = certificate
+padlock = certificate
+webmail slow = webclient slow
+webmail long = webclient slow
+guessing = login policy attempts
+wrong password = login policy attempts
+locked = login policy block
+hacker = intrusion prevention
+fake = SPF DMARC
+pretends = SPF DMARC
+as us = SPF DMARC
+logo = login logo
+two step = 2-step authentication
+sms code = 2-step authentication
+won't start = service not start
+crashing = watchdog
+crash = watchdog
+new server = server migration
+new machine = server migration
+new hardware = server migration
+only internal = local domain only
+team address = mailing list members
+group address = group email delivery
+logged in = login log
+send another = send from another address
+limit sending = daily send limit
+mass mailing = daily send limit
+outlook password = outlook keeps asking password
+banned = blacklisted RBL
+""".strip().split("\n"))}
+
+
+def product_words(terms):
+    """The question in the references' own words, or None."""
+    low = {t.lower() for t in terms}
+    keys = [k for k in SAME if low.issuperset(k)]
+    return SAME[max(keys, key=len)].split() if keys else None
+
+
 def sections(path):
     """(first line, last line, heading path, text) for each heading of a file."""
     lines = path.read_text("utf8").split("\n")
@@ -65,11 +129,26 @@ def settings(terms, limit):
     rows = [l for l in (REFS / "property-catalog.txt").read_text("utf8").split("\n") if l and not l.startswith("#")]
     hits = [l for l in rows if all(t.lower() in l.lower() for t in terms)]
     if not hits:  # wording differs ("deny", not "disable"): try the rarest word alone
-        each = [h for h in ([l for l in rows if t.lower() in l.lower()] for t in terms) if h]
+        each = [h for h in ([l for l in rows if re.search(r"(?<![a-z])" + re.escape(t), l, re.I)] for t in terms) if h]
         hits = min(each, key=len, default=[])
         hits = hits if len(hits) <= 40 else []
     hits.sort(key=lambda l: (l.split("  ")[0].lower() != terms[0].lower(), not l.startswith(("c_", "d_", "u_"))))
     return hits[:limit], len(hits)
+
+
+WARN = re.compile(r"CONFLICT|UNCLEAR|NOT in 14|data loss|DANGER|SAFETY|never|do not|only works|warning|recommended|delete", re.I)
+
+
+def cautions(names, limit=4):
+    """Lines of the references that name one of these settings and hold a warning."""
+    pat = re.compile(r"(?<![\w*])(" + "|".join(map(re.escape, names)) + r")(?![\w*])", re.I)
+    found = []
+    for path in sorted(REFS.glob("*.md")):
+        for i, line in enumerate(path.read_text("utf8").split("\n"), 1):
+            m = pat.search(line)
+            w = m and next((w for w in WARN.finditer(line) if abs(w.start() - m.start()) < 300), None)
+            if w: found.append(f"  references/{path.name}:{i}: {cut(line, [m[0]], 260)}")
+    return found[:limit]
 
 
 def cut(text, terms, width=170):
@@ -92,7 +171,20 @@ def main():
         print(f"SETTINGS ({len(props)} of {np}; the component is in brackets, ? = inferred)")
         for l in props:
             print("  " + (l if len(l) < 230 else l[:200] + "... " + l[l.rfind("["):]))
+        names = [l.split("  ")[0].split(" ")[0] for l in props]
+        if np <= 3 and all("_" in n for n in names):
+            notes = cautions(names)
+            if notes: print("CAUTIONS about these settings", *notes, sep="\n")
+    for name in [t for t in terms if re.fullmatch(r"(?:c|d|u|g|m|ra|st)_\w{4,}", t, re.I)]:
+        if not settings([name], 1)[1]: print(f"NO SETTING contains {name} in the 14.3.0.16 list (1816 names): it does not exist there under this name.")
     found, nf = search(terms, o.n)
+    other = product_words(terms)
+    if other:  # half from the product's words first, then the user's own words
+        first = search(other, (o.n + 1) // 2)[0]
+        seen = {s[1:4] for s in first}
+        found = (first + [s for s in found if s[1:4] not in seen])[:o.n]
+        print(f"ALSO SEARCHED: {' '.join(other)}")
+        terms = terms + other
     if found:
         print(f"SECTIONS ({len(found)} of {nf}; read only the given lines)")
         for _, name, a, b, head, line, text in found:

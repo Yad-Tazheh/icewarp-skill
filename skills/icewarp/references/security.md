@@ -92,7 +92,7 @@ Contents: Vulnerabilities and patches (newest first) | Passwords / LDAP | SSO (K
 
 ## Certificates
 - System > Certificates (RC) / WebAdmin > Server settings > Certificates. Add: Free Let's Encrypt (host, add `autodiscover.<domain>` hostname), Add existing (one .txt with certificate + private key + CA chain in that order), Request Authority/IceWarp certificate (CSR export).
-- PFX is not supported; convert to PEM. UNCLEAR: article's `openssl pkcs12 -export -out certificate.pfx -in certfile.pem -inkey keyfile.pem` creates a PFX (wrong direction for PFX->PEM).
+- PFX is not supported; convert to PEM. The article's `openssl pkcs12 -export ...` does the reverse (it creates a PFX). PFX to PEM is `openssl pkcs12 -in certificate.pfx -out server.pem -nodes` (general OpenSSL use, not from IceWarp; the key in the result is unencrypted, so protect the file).
 - Let's Encrypt needs ports 80/443 and correct DNS. Green check = valid, red cross = failed. Debug: Web log level Extended (System > Services > General), retry, Status > Logs > Web, Certification section; https://letsdebug.net ("Let's Debug").
 [src: https://support.icewarp.com/hc/en-us/articles/16499781329041-How-to-install-an-SSL-certificate ; https://support.icewarp.com/hc/en-us/articles/16288796581393 ; https://support.icewarp.com/hc/en-us/articles/39146963712657]
 - S/MIME in WebClient: upload personal cert (+passphrase) in Settings; recipient public key on contact's Certificate tab (encryption needs both sides); force encrypt/sign in Settings > Mail > Mail compose. Keep expired certs, else old mail unreadable. [src: https://support.icewarp.com/hc/en-us/articles/360018979158 , https://support.icewarp.com/hc/en-us/articles/360018587237]

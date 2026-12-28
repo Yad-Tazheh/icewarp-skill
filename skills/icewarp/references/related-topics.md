@@ -163,7 +163,7 @@ Covered in `tool-sh-recipes.md`. Extra from this page: large `tool` batches can 
 
 Distributed domain, Minger (IWKB-010, read from vendor docs, nothing tested):
 - `D_Type` 4: same domain on each server, each holds only its users; value = other hosts `;`-separated. Unknown local recipient is looked up on the others (VRFY/RCPT or Minger, Minger in parallel); not found = 5xx, a server unreachable and not found = 4xx.
-- Minger ports 4069/UDP, 4070/TCP (SSL), UNCLEAR: the server page mentions UDP only. Service ships stopped. Verification "Minger with password" (domain shared secret, same everywhere) is needed for Remote GAL.
+- Minger ports 4069/UDP, 4070/TCP (SSL, from the ports page only); on 14.3.0.16 the port property is called "Basic Minger port (UDP)", 4069, service off by default. Service ships stopped. Verification "Minger with password" (domain shared secret, same everywhere) is needed for Remote GAL.
 - Antispam is not run for external recipients of distributed domains unless `C_AS_BypassDistributedDomain` = 0. Lookup cache: `c_accounts_global_distributed_accounts_cacheexpire` (s, default 3600).
 - Backup domain (`D_Type` 3) hosts are tried in order; ETRN/ATRN is `D_Type` 1.
 - Cluster = 1 master + slaves, shared config/datadir/archive/SQL/PHP-session store. IceWarp does no replication or storage/DB failover; a distributed domain is not failover.

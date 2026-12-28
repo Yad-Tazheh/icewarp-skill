@@ -76,7 +76,7 @@ Menu paths are Admin console / WebAdmin "System > ...". `<install>` = IceWarp in
 | Ports | 389 / 636 (SSL uses the server certificates); pick another if AD holds 389 |
 | Access | since 11.2.0 only authenticated users may read; remove the `access` directive to allow anonymous |
 
-- CONFLICT: the sample file on the same page shows `suffix ""` and `rootdn "cn=admin"`, text says default `dc=root`. Read the live slapd.conf.
+- RESOLVED: `suffix ""` and `rootdn "cn=admin"` in `config/ldap/etc/slapd.conf` on 14.3.0.16, like the sample on the page; its text says default `dc=root`.
 - Enable: tick Active, Save; check System > Services. Changing suffix means recreating records.
 - Recovery after `bdb_db_open: ... unclean shutdown detected attempting recovery` + start failure: stop LDAP, delete contents of `ldap/data` (all LDAP records lost; re-sync), start.
 - Rebuild flow (page titled "Linux" but uses Windows paths): stop Control, rename `ldap\data` to `data.bak`, new `data`, edit slapd.conf, start Control, `ldapadd -f file.ldif -D "cn=manager,<suffix>" -w <pw>`, verify `ldapsearch -b "<suffix>" objectclass=*`, then Domains & Accounts > Global Settings > Advanced (LDAP server ip:port, Base DN, User DN, password) > Synchronize All Users.

@@ -136,7 +136,7 @@ Unauthenticated WebClient operations (login screen, reports): add `<smtp_user>` 
 | Close connections for DNSBL sessions | Drop listed IPs immediately |
 | Host | DNSBL server list (each adds latency) |
 | Reject if originator's IP has no rDNS | Needs PTR; `rdnsbypass.dat` |
-| Reject if originator's domain does not exist | Sender domain must have an A record; `mxbypass.dat`. CONFLICT: the 5xx errors page says the **MX** record was not found |
+| Reject if originator's domain does not exist | Sender domain must have an A record; `mxbypass.dat`. The property behind it, `c_mail_security_protection_rejectmx`, reads "Reject if orig's domain has no MX rec" on 14.3.0.16, and the 5xx page also says MX; only this page says A. Make sure the sender domain has an MX record |
 | Enable SRS | Rewrites MAIL FROM for forwarded mail (SPF). Uses the **primary domain**; to avoid that, also enable "Use domain IP address for outgoing connection" (Domains and Accounts > Global Settings > Domains > Other) or `C_Accounts_Global_Domains_IPAddress` = 1 |
 | Use SRS NDR Validation | Drop incoming bounces without a valid SRS hash |
 | SRS secret key | Any passphrase; must not be blank |
@@ -309,7 +309,7 @@ Compatibility: old archive kept; POP3 `.tmp` files are not in the new IMAP archi
 | 503 | `Incorrect command sequence` / `Authentication already done` / `HELO/EHLO command required` / `HELO/EHLO already specified` |5.5.1 |
 | 504 | `Unrecognized authentication type` |5.7.6 |
 | 530 | `Authentication required [AUTH]` |5.7.1 |
-| 535 | `Authentication credentials invalid` |CONFLICT: 5.7.8 (this page) vs 5.7.1 (5xx page) |
+| 535 | `Authentication credentials invalid` | `535 5.7.8` in the 14.3.0.16 SMTP program; the 5xx page prints 5.7.1 |
 | 550 | we do not relay (`%s...%s`, optionally `, account limits apply`) / `You have rights to send mail to local domains only` / unknown local user / `%s User unknown; rejecting` / `No replies to %s are accepted; rejecting` / `Access to %s not allowed` (+`[SPF-SRS]`, `by rules`, `by rule %s`) / permission denied |5.7.1 / 5.1.1 |
 | 551 | `No such user found` / `No such mailing list found` |5.1.1 |
 | 552 | `message size exceeds` (the 5xx log page also lists `Mailbox has exceeded the limit` as 552 when `C_Mail_SMTP_Other_FullMailboxPermanentError` is set) |(none in string; 5xx page 5.2.2) |
