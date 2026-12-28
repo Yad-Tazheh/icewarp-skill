@@ -15,7 +15,7 @@
 - `xmppbridge`, `yoda`, `yoda-scan`, `mundi` unit files exist and are disabled.
 - `config/_webmail/server.xml` holds `dbpass`/SMTP credentials keys and `accounts.db` is mode 644: protect by directory modes only; treat both as secrets.
 
-## How much of IceWarp this skill covers (measured 2026-12-27)
+## How much of IceWarp this skill covers (measured 2026-12-28)
 Every official page (1199) and support article (164) was used as a source. Measure: option names in the first column of the official tables that can be found in the references, exact wording. Found does not mean fully explained or tested.
 | Area | Found |
 |---|---|
@@ -23,12 +23,12 @@ Every official page (1199) and support article (164) was used as a source. Measu
 | Other server pages (API, reference) | 98% |
 | WebAdmin | 100% |
 | Migrators | 88% |
-| Support articles | 72% of table labels; the rest is covered in other words, or is an example value or a heading. All 164 articles are indexed in `kb-index.md` |
+| Support articles | 93% of table labels; the rest is example values, notes and the PHP package table, which `security.md` has in its own form. All 164 articles are indexed in `kb-index.md` |
 | WebClient | 99% |
 | Outlook Sync | 93%, the rest is table headings and the protocol list, which is covered as a port table |
 | Desktop Client | 100% of the shortcuts table, the only table in its pages; its settings and screens were added from the official text, not measured by this number |
 | Office editors | 91%, mostly shortcuts and table names; pages on formatting, slides, plugins, drawing, charts and equations were read only for notes and limits |
-| All together | 95% (server administration and reference: 97%) |
+| All together | 96% (server administration and reference: 97%) |
 What is left for the server and WebClient is examples, table headings and misspelled lines of the official pages.
 Settings: all 1816 names, component certain for 1206, inferred for 610, effect tested for 9. No option table to measure: IceWarp Mobile. Never seen running: clustering, TeamChat, WebDocuments, meetings, LDAP, SIP, FTP, SMS, full-text search.
 

@@ -1,6 +1,6 @@
 # F - Clients: Outlook Sync, Mobile app, FileSync, Desktop Client
 
-Contents: 1. Outlook Sync (Outlook add-in, windows only) | 2. IceWarp Mobile (Android, iOS) | 3. FileSync (Windows, macOS, Linux) | 4. IceWarp Desktop Client (IWDC)
+Contents: 1. Outlook Sync (Outlook add-in, windows only) | 2. IceWarp Mobile (Android, iOS) | 3. FileSync (Windows, macOS, Linux) | 4. IceWarp Desktop Client (IWDC) | 5. Which connection for which program: IMAP, POP3, ActiveSync, Outlook Sync or Desktop Client
 
 Base URL for sources: https://docs.icewarp.com/Content/ (paths below are relative).
 
@@ -279,3 +279,29 @@ Needs FileSync signed in with the same account. IWDC: Menu > Settings > Mail > A
 | Calendar: Alt + Y; Alt + W; Alt + O; Alt + M; Alt + G | day; week; work week; month; agenda |
 
 The official page gives Alt + M twice: main menu, and month view inside the calendar. [src: Settings/Shortcuts.htm]
+
+## 5. Which connection for which program: IMAP, POP3, ActiveSync, Outlook Sync or Desktop Client
+
+| Protocol | Windows programs | macOS programs | Use |
+|---|---|---|---|
+| IMAP + SMTP | yes | yes | normal mail, same state on several devices (multi-device synchronization) |
+| POP3 | yes | yes | download only; not for several devices |
+| CalDAV, CardDAV | limited | yes, built in | calendar and contacts on Apple |
+| Exchange ActiveSync (EAS) | no | no | phones and tablets only |
+| Outlook Sync | yes | no | Outlook on Windows with everything |
+
+| Feature | IMAP in Outlook | Outlook Sync | Desktop Client |
+|---|---|---|---|
+| Email | yes | yes | yes |
+| Calendar, contacts | limited | yes | yes |
+| Tasks | no | yes | yes |
+| Notes | no | yes | not listed |
+| Shared folders | limited | yes | not listed |
+| Offline cache | limited | yes | not listed |
+| TeamChat, document preview, conference integration | no | not listed | yes |
+
+- By goal: basic email access = IMAP + SMTP; Outlook collaboration on Windows = Outlook Sync; macOS native integration = IMAP + CalDAV + CardDAV; everything in one program without Outlook = Desktop Client (needs no Outlook Sync and no manual ports, only address, password and, if SmartDiscover fails, the host name).
+- Values for a program set up by hand: IMAP 993 SSL/TLS; SMTP 465 SSL/TLS or 587 STARTTLS, sign-in required, user name = the form your server accepts (full address in most setups).
+- Outlook, IMAP: File > Add Account > address > Advanced Options > "Let me set up my account manually" > IMAP. Apple Mail: Mail > Add Account > Other Mail Account. Apple calendar and contacts: System Settings > Internet Accounts > Add Other Account > CalDAV Account, then again CardDAV Account.
+- Fails to sign in: user name form, password, sign-in for sending switched on. Certificate warning: host name typed in the program must be on the certificate. No sync: IMAP running, port open, antivirus on the PC.
+[src: https://support.icewarp.com/hc/en-us/articles/46410555968145-How-to-configure-IceWarp-email-accounts-on-Windows-and-macOS]

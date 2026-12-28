@@ -8,10 +8,10 @@
 
 **Unofficial community project, not made or supported by IceWarp.**
 
-![Version](https://img.shields.io/badge/version-1.9.0-blue)
+![Version](https://img.shields.io/badge/version-1.10.0-blue)
 ![IceWarp](https://img.shields.io/badge/IceWarp-14.x-orange)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-purple)
-![Coverage](https://img.shields.io/badge/coverage-95%25-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)
 ![Unofficial](https://img.shields.io/badge/unofficial-community%20project-lightgrey)
 
 [Install](#-quick-install) · [Features](#-what-it-can-do) · [Examples](#-ask-it-things-like) · [How it works](#-how-it-works) · [Inside](#-what-is-inside) · [Safety](#-safety-built-in) · [Coverage](#-coverage) · [Limits](#-limits)
@@ -139,7 +139,8 @@ Coverage means the share of option names in the official IceWarp pages that can 
 | 💻 WebClient | 99% |
 | 📱 Outlook Sync | 93% |
 | 📝 Office editors (mostly shortcuts and table names) | 91% |
-| 🏁 Everything together | 95% |
+| 🆘 Support articles | 93% |
+| 🏁 Everything together | 96% |
 
 - Desktop Client pages have only one table (shortcuts, 100%). Its other settings and screens were added from the page text and are not measured.
 - All 1816 settings of 14.3.0.16 are listed with the component they change.

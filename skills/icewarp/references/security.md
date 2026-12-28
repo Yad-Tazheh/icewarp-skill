@@ -76,6 +76,16 @@ Contents: Vulnerabilities and patches (newest first) | Passwords / LDAP | SSO (K
 - Windows Server 2019 DC error `gss_accept_sec_context() failed ... Encryption type not permitted` -> enable AES256 on the SSO accounts.
 [src: https://support.icewarp.com/hc/en-us/articles/27466639992081-How-to-set-up-SSO-Single-Sign-On-in-IceWarp]
 
+### SSO: checks in order, and traps
+1. The host name in the browser, the name in the keytab, the service name in the domain's Directory Service tab and the certificate must all be the same name. The AD domain is in capitals; `HTTP` in capitals, `imap`, `smtp`, `xmpp` in small letters.
+2. One AD user per keytab, four in all. HTTP and XMPP are enough for webmail; Outlook Sync and Desktop Client need all four.
+3. Files lie in `config/_keytabs/` and belong to the account that runs the services. A keytab works like a password: no copy in mail or tickets, delete it from the domain controller after copying.
+4. The user must have been synchronized once, so that sign-in is "LDAP/Active Directory". The AD mail address does not matter; the domain the user is logged in to does.
+5. Test from a PC in the domain as a synchronized user. The domain administrator is normally not synchronized, so a test as administrator fails although all is well. On the controller: `runas /u:user@domain cmd`, start the browser from that window so errors stay visible, open `https://<host>/webmail/sso`. Leave the article's `/p:<password>` out: Windows `runas` asks for it itself.
+6. After every change on keytabs or names: `klist purge` on the PC, else the old ticket is used.
+- Using one keytab for several domains works but lets users of one into the other: avoid it. Several service names on one account are not needed.
+[src: https://support.icewarp.com/hc/en-us/articles/27466639992081-How-to-set-up-SSO-Single-Sign-On-in-IceWarp]
+
 ## TLS protocol versions
 - Default: TLS 1.2+. API console variables `C_System_Adv_Ext_SSLServerMethod` (inbound) and `C_System_Adv_Ext_SSLClientMethod` (outbound): 0 default (=6), 1/2 deprecated (=3), 3 SSL3+, 4 TLS1+, 5 TLS1.1+, 6 TLS1.2+, 7 as 6 but TLS1.3 disabled (needed for HTTP client renegotiation / require client cert). Lowering below 1.2 not recommended.
 [src: https://support.icewarp.com/hc/en-us/articles/360008492358-TLS-variables-in-IceWarp]

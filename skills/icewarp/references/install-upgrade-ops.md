@@ -61,6 +61,26 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - CentOS 7 upgrade fails on missing repos: `sed -i 's/#baseurl=http:\/\/mirror/baseurl=http:\/\/vault/g' /etc/yum.repos.d/CentOS-Base.repo` (temporary only).
 [src: https://support.icewarp.com/hc/en-us/articles/14132678631185-Upgrade-to-IceWarp-EPOS-from-previous-version-Linux ; https://support.icewarp.com/hc/en-us/articles/12793070493329-Upgrade-to-IceWarp-EPOS-from-previous-version-Windows ; https://support.icewarp.com/hc/en-us/articles/26821942387729-How-to-add-missing-repositories]
 
+### Upgrade steps by system
+One row at a time; "-" = no build for that system.
+
+| Your current version | RHEL 7 | RHEL 8 | RHEL 9 |
+|---|---|---|---|
+| 11.x | 11.4.6 | - | - |
+| 11.4.6 | 12.0.0 | - | - |
+| 12.0.0 | 12.2.0 | - | - |
+| 12.2.0 | 12.3.0 | 12.3.0 | - |
+| 12.3.0 | 13.0.0 | 13.0.0 | - |
+| 13.0.0 | 13.0.3 | 13.0.3 | - |
+| 13.0.3 | 14.0.0.17 | 14.0.0.17 | 14.0.0.17 |
+| 14.0.0.17 | 14.1.0 | 14.1.0 | 14.1.0 |
+| 14.1.0 | - | 14.2.0 | 14.2.0 |
+| 14.2.0 | - | 14.3.0 | 14.3.0 |
+
+- So a server on RHEL 7 stops at 14.1.0: move it to a new RHEL 9 machine with the same IceWarp version first (see "Server migration"), then go on. Destination version = the last build of that line.
+- The installer asks in this order: license agreement, upgrade yes/no, install folder and user, API check, start at boot, ffmpeg (video thumbnails), start and upgrade now. Services stop after the API check.
+[src: https://support.icewarp.com/hc/en-us/articles/14132678631185-Upgrade-to-IceWarp-EPOS-from-previous-version-Linux]
+
 ### 32-bit -> 64-bit (legacy, windows only)
 - Set all web script handlers to FastCGI (Web > Default > Scripting). MySQL: 64-bit libmysql.dll in System32 (no 32-bit there), 32-bit one in SysWOW64 (and IceWarp\PHP if WebClient login fails). MSSQL: identical System DSN in both 32/64 odbcad32. Test all DB connections.
 [src: https://support.icewarp.com/hc/en-us/articles/360019959358-How-to-upgrade-IceWarp-32-bit-to-64-bit]
@@ -82,6 +102,15 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - Accounts in Accounts DB (SQLite default), Conferences.xml and teamchatpush.dat into GroupWare DB, plan.dat (was in the mail folder) into the database, tarpit.dat into Antispam DB; new TeamChat tables TeamChatOwnerChannel/Thread/OwnerThread.
 - Dirs split: LDAP/PURPLE config in `config/`, calendar binaries in `Groupware`, `Cyren/` (ctasd/ctipd), spam DBs in `spam/`.
 - ctasd runs twice (ctasdconf inbound, ctasdoutconf outbound). VoIP (echo, voicemail, IVR) removed. WebClient Indexing Service on by default (log tag `WCIndexingService` in IMAP/SQL logs).
+[src: https://support.icewarp.com/hc/en-us/articles/14122661686929-Explore-the-latest-features-in-the-IceWarp-Epos]
+
+### Smaller EPOS changes
+- WebClient Indexing Service: takes the data SMTP already parsed, so WebClient knows a new mail before IMAP has given it a UID.
+- GroupWare "Getlasterror" is kept per session, no longer one value for the whole server: errors in the log belong to the session they stand in.
+- TeamChat room owners (moderators) can make others moderators and can leave the room themselves. The old GroupChatUnread table became TeamChatOwnerChannel: one reason a downgrade fails.
+- Presence cache of XMPP, full-text search and the thumbnail generator can run outside the IceWarp machine, so they are no longer tied to the master node.
+- SmartAttach and shareable links are one thing now: password, expiry, short URL by default, extra "Document reference" header in the mail.
+- Weather comes from OpenWeatherMap through IceWarp's cloud. WebAdmin exports account statistics to CSV. The mobile app is "IceWarp" (replaces the TeamChat app, EPOS only, pairs by QR code).
 [src: https://support.icewarp.com/hc/en-us/articles/14122661686929-Explore-the-latest-features-in-the-IceWarp-Epos]
 
 ## Backup / restore
@@ -116,6 +145,25 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - Root `1.3.6.1.4.1.23736.1.2.1.<PROD>.1.<SysID>` (PROD 1=server). Service `...1.2.1.1.2.<SvcID>.<SVC>`; SVC 1 SMTP,2 POP3,3 IMAP,4 IM,5 GW,6 FTP,7 Control; SvcID 2 running, 3 uptime, 12 server connections, 16-26 SMTP counters (in/out/failed/virus/CF/DNSBL/tarpit/spam).
 [src: https://support.icewarp.com/hc/en-us/articles/115001343547-How-to-use-SNMP-in-Icewarp]
 
+### SNMP numbers in full
+System node `1.3.6.1.4.1.23736.1.2.1.1.1.<SysID>`; service node `1.3.6.1.4.1.23736.1.2.1.1.2.<SvcID>.<SVC>`.
+
+| SysID | | SvcID | | SvcID | |
+|---|---|---|---|---|---|
+| 1 | sysDesc | 1 | svcName | 14 | svcPageFileUsage |
+| 2 | sysObjectId | 2 | svcRunning | 15 | svcWorkingSetSize |
+| 3 | sysUpTime | 3 | svcUpTime | 16 | svcSMTPMessageOut |
+| 4 | sysContact | 4 / 5 | svcServerOutData / svcServerInData | 17 | svcSMTPMessageIn |
+| 5 | sysName | 6 / 7 | svcClientOutData / svcClientInData | 18 | svcSMTPMessageFailed |
+| 6 | sysLocation | 8 / 9 | svcServer / svcServerPeak | 19 | svcSMTPFailedTooData |
+| 7 | sysServices | 10 / 11 | svcClient / svcClientPeak | 20 / 21 | svcSMTPFailedVirus / svcSMTPFailedCF |
+| 8 | sysVersion | 12 | svcServerConns | 22 / 23 | svcSMTPFailedStaticFilter / svcSMTPFailedBWFilter |
+| | | 13 | svcPeakWorkingSetSize | 24 / 25 / 26 | svcSMTPFailedDNSBL / svcSMTPFailedTarpit / svcSMTPFailedSpam |
+
+- Useful alarms: SvcID 2 = 0 for SMTP, IMAP or Control; fast growth of 18, 24 or 26; 9 close to the connection limit.
+- `-c private` in the article is the default community name and SNMP v1 has no encryption: allow port 1161 only from the monitoring server.
+[src: https://support.icewarp.com/hc/en-us/articles/115001343547-How-to-use-SNMP-in-Icewarp]
+
 ## Ports (official guide, updated 2026-12-01)
 | Use | Port/proto | Direction |
 |---|---|---|
@@ -144,6 +192,49 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - OS updates: dnf mirrors 443/80 (Rocky: mirrors.rockylinux.org, dl.rockylinux.org; EPEL: mirrors.fedoraproject.org; RHEL: cdn.redhat.com). Let's Encrypt also needs 443 out. AV, AS and license checks can use the HTTP proxy.
 - 25 = STARTTLS or plain; 465, 993, 995, 5223 = TLS from the start; 587, 143, 110, 5222 = STARTTLS.
 [src: https://support.icewarp.com/hc/en-us/articles/6808711405585-Network-ports-guide-in-IceWarp]
+
+### Ports by their official name
+For filling in a firewall request. "Any" = the whole Internet.
+
+**Incoming - from the Internet to IceWarp server(s)**
+
+| Item | Port | From | Needed when |
+|---|---|---|---|
+| Web | 80, 443 tcp | any | always (80: certificate check and redirect) |
+| IceWarp admin console / control http | 32000 tcp | admin addresses only | rarely, second door beside 80 |
+| IceWarp admin console / control https | 32001 tcp | admin addresses only | rarely, second door beside 443 |
+| SMTP | 25 tcp | any | receiving mail |
+| SMTP (SSL/TLS) | 465 tcp | any | mail programs |
+| SMTP (STARTTLS) | 587 tcp | any | mail programs |
+| IMAP (SSL/TLS) | 993 tcp | any | mail programs |
+| POP3 (SSL/TLS) | 995 tcp | any | only if POP3 is used |
+| IMAP (unencrypted not recommended) | 143 tcp | any | leave closed if 993 works for everyone |
+| POP3 (unencrypted not recommended) | 110 tcp | any | leave closed |
+| XMPP (unencrypted) | 5222 tcp | chat programs | other chat programs, listed up to 14.2 |
+| XMPP (encrypted) | 5223 tcp | chat programs | same |
+| XMPP (server-to-server connection) | 5269 tcp | the other chat server | chat with other servers |
+
+**Outgoing - from IceWarp server(s) to the Internet**
+
+| Item | Port | To | If blocked |
+|---|---|---|---|
+| Webdocs | 443 | address shown in GroupWare > WebClient > WebDocuments | documents do not open for editing |
+| Videoconferences | 443 | `jwt-global.icewarp.com` or the regional `jwt.*` name; an older article says `jwt.conference.icewarp.com` | black conference window |
+| Certificates and their automated provisioning | 443 | the certificate authority, e.g. Let's Encrypt | no renewal |
+| OS package updates (dnf) | 443, some mirrors 80 | mirrors or your own proxy | no system patches |
+| Antispam Live!, IP reputation | 80 | `resolverN` and `iprepN` at `icew.ctmail.com` (N = 1 to 5) | `ctasd` / `ctipd` cannot connect, more spam |
+| Smartlink tracking | 9001 | `icw.li` | short links and link statistics fail |
+
+**Outgoing - from clients** (the user's own network, often forgotten in offices)
+
+| Item | Port | To |
+|---|---|---|
+| Dashboard microservice, Notes microservice | 443 (80 if deep inspection breaks 443) | `login.icewarp.com`, `webui.icewarp.com`, `api.icewarp.com` |
+| Videoconference webclient | 10000 udp | any; bridge addresses change, support gives the list. Optional but calls are poor without it |
+
+- `api.icewarp.com` answers from five regions (Czechia, USA, India, Singapore, South Africa). The guide lists their IPs; allow by name, or take the current IPs from the article, because they can change.
+- The guide's Dashboard rows under "incoming" really mean the user's browser going out to IceWarp's cloud. In the other direction the cloud API also calls your server on 443.
+[src: https://support.icewarp.com/hc/en-us/articles/6808711405585-Network-ports-guide-in-IceWarp , https://support.icewarp.com/hc/en-us/articles/6808467126289]
 
 ## DB engine
 - EPOS needs foreign keys: MySQL/MariaDB engine must be InnoDB (MyISAM breaks table creation). Check `show create table <t>`; migrate with built-in DB migration tool. [src: https://support.icewarp.com/hc/en-us/articles/19130085128337]
@@ -213,7 +304,7 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - Signature image: use public link (IceWarp Files / group docs), not paste. [src: https://support.icewarp.com/hc/en-us/articles/39322603170961]
 - Cloud backup: 30-day history, restore via support; cancel: Settings > Subscription (instance deleted 14 days after). [src: https://support.icewarp.com/hc/en-us/articles/25515538446097 , https://support.icewarp.com/hc/en-us/articles/48221527628817]
 - Read receipts: WebClient asks user before sending MDN; Outlook Sync uses IceWarp handler. [src: https://support.icewarp.com/hc/en-us/articles/46883763576465]
-- ChatGPT integration: per user, Marketplace > Integrations, user's OpenAI API key (content goes to third party). [src: https://support.icewarp.com/hc/en-us/articles/50129099160849]
+- ChatGPT: per user, WebClient > Marketplace > Integrations > ChatGPT > Enable, paste an OpenAI API key, accept the data agreement. The article asks for a paid ChatGPT account, but use is billed on the API account, separately from any subscription. Then icon at the top right: free chat; on a received mail: Suggest reply, Make a quick overview, Translate, Read aloud; on selected text in a new mail: overview, Translate, Fix grammar, Change tone, Improve styling, Make bullet points, Make it shorter, Make it longer; in TeamChat: Suggest reply, overview. Off, or change the key: Marketplace > Integrations > ChatGPT Settings > Deactivate. The text of the mail goes to OpenAI: decide first whether your rules allow it. [src: https://support.icewarp.com/hc/en-us/articles/50129099160849]
 
 ## tool.sh / tool.exe (in install dir)
 - Commands: `create|delete|modify(set)|display|export <account|domain|system> ...`, `import`, `file userstatistics <yyyy/mm/dd> <yyyy/mm/dd> <filter> <out>`, `batch <file>` (no "tool" prefix per line), `check account *@* passpolicy`, `search`, `tutorial`. Property names: `<install>/API/Delphi/APIconst.pas`. No multi-line values. Big batches may restart services: run at low load.
@@ -233,6 +324,8 @@ Contents: Supported systems and sizing | Install Linux | Install Windows | Prein
 - Appendix F firewall list is "any -> any" incl. 3306, 161, 389, 53: do not copy; restrict these.
 - Backend reference: MySQL primary+2 replicas (GTID, `read_only=1` default) + Orchestrator + ProxySQL pair VIP (read_only selects writer); KeyDB 2-node multi-master + VIP; ZFS replication + NFS active/passive (RPO = snapshot interval).
 [src: https://support.icewarp.com/hc/en-us/articles/12958387661073-IceWarp-High-Availability-HA-and-Load-Balancing-Clustering-Options]
+
+- Firewall marks in hex for all balanced ports: 25 `0x19`, 80 `0x50`, 110 `0x6e`, 143 `0x8f`, 443 `0x1bb`, 465 `0x1d1`, 587 `0x24b` (SMTP submission), 993 `0x3e1`, 995 `0x3e3`, 5222 `0x1466`, 5223 `0x1467`.
 
 ### HA build order and tests
 - What must be shared by all nodes: config, mail and archive folders at the same path, the SQL databases, the session store. What must stay local: `license.key`, `path.dat`, usually the outgoing queue.
@@ -280,6 +373,18 @@ SQLite `calendar/groupware.db` (ok <400 users). GroupWare > General > DB Setting
 - M365: accepted domain "InternalRelay" (`Set-AcceptedDomain -Identity example.com -DomainType InternalRelay`), connectors both ways to SmartDiscover hostname; SPF `v=spf1 include:spf.protection.outlook.com include:mail.example.com -all`; add O365 IPs to Trusted IP (RC only) and untick "Reject if originator's domain is local and not authorized" (note: weakens anti-spoofing). GAL only via external LDAP. Calendar invites limited.
 - M365 password-only migration: disable M365 security defaults (MFA), System > Tools > Server Migration, users log in to WebClient twice (first captures password). [src: https://support.icewarp.com/hc/en-us/articles/38980835690769 , https://support.icewarp.com/hc/en-us/articles/9752645141265 , https://support.icewarp.com/hc/en-us/articles/12103636172305]
 
+### Hybrid: order and limits
+1. IceWarp first: it must send and receive, with DNS and a valid certificate. Microsoft proves the connector with a test mail to an IceWarp user.
+2. Create each person on one side only; if someone exists on both, give a different alias.
+3. DNS at Microsoft: first "Verification by DNS" with a TXT record `MS=ms<number>` on `@`; then MX `<domain-with-dashes>.mail.protection.outlook.com`, CNAME `autodiscover` to `autodiscover.outlook.com`, and one SPF record that names both sides. Can take up to 48 hours.
+4. Exchange admin center > Mail flow > Accepted domains: InternalRelay. "Failed to update the accepted domain": do it in PowerShell: `Install-Module ExchangeOnlineManagement`, `Import-Module ExchangeOnlineManagement`, `Connect-ExchangeOnline -UserPrincipalName <admin>`, then the `Set-AcceptedDomain` line above.
+5. Mail flow > Connectors, two of them: from "Your organization's email server" to Microsoft 365, and back to the IceWarp host name (System > Services > Smart Discover > Hostname).
+6. IceWarp domain type: Backup, not Distributed, for the cloud services: Google and Microsoft answer "user exists" for every address, so the Distributed check proves nothing. Exchange on your own server can use Distributed.
+- Google: Admin center > Apps > Google Workspace > Gmail > Hosts (name, host, 587, "Test SSL connection"), then Default routing to that host.
+- With MX and autodiscover at Microsoft, IceWarp users' programs do not find their server by themselves: enter it by hand.
+- Limits: mail only. An invitation from IceWarp arrives at Microsoft, the acceptance does not come back; from Microsoft it cannot be sent at all. Shared address list only through an external LDAP: domain > Groups > group > "Populate GAL from an external source (Directory Service)".
+[src: https://support.icewarp.com/hc/en-us/articles/9752645141265 , https://support.icewarp.com/hc/en-us/articles/38980835690769]
+
 ## Licensing
 - Order ID: Help > License (Linux: `/opt/icewarp/wizard.sh` > License operations (2) > Display license information (1); Cloud: avatar > Subscription).
 - Revalidate: Help > License > Activate License; "Revalidation failure": rename `config/license.key`, reactivate; `licenseprocessor.icewarp.com:80` must be reachable.
@@ -302,6 +407,14 @@ SQLite `calendar/groupware.db` (ok <400 users). GroupWare > General > DB Setting
 | SLA Bronze plan | 5 business hours | 48 h |
 | No SLA, own server | paid emergency support, 2 business hours | 40 business hours |
 
+| Support type (accessing customer's data) | Request type |
+|---|---|
+| SLA (priority on-premises support) | technical requests / remote sessions, monitoring, upgrades |
+| CLOUD (priority cloud support), ON-PREMISES (standard on-premises support) | technical requests / remote sessions |
+| SERVICES (paid options) | consultancy, installations (OS, server, DB, HA, certificate), upgrades, migrations, health checks |
+
+They may see logs, mails, database, screenshots, system and network settings, stated as only for debugging. For your own rules: agree on it in writing, watch the session, change passwords that were shown. [src: https://support.icewarp.com/hc/en-us/articles/10435570992273]
+
 Time to the first answer, not to the solution. The page merges severity 1 with 2 and 3 with 4; that is how this table reads it. [src: https://support.icewarp.com/hc/en-us/articles/6037393041041]
 
 ## Lifecycle and client-side basics
@@ -311,6 +424,8 @@ Time to the first answer, not to the solution. The page merges severity 1 with 2
 - Auto-responder (WebClient) accepts variables `%%From_Email%% %%To_Email%% %%Sender_Email%% %%Recipient_Email%% %%Subject%% %%Message-ID%% %%Date%% %%Time%% %%Size%% %%IP%% %%Header%% %%Body%%` (each address also as `_Alias`, `_Domain`, From/To also `_Name`; one header: `%%Header HeaderItem%%`) and commands `$$SetSubject ...$$`, `$$SetSender ...$$`, `$$SetRecipient ...$$`, `$$SetActualFrom ...$$`, `$$SetActualTo ...$$`, `$$SetReplyTo ...$$`, `$$SetMessageID ...$$`, `$$SetHeader ...$$`. [src: https://support.icewarp.com/hc/en-us/articles/115001316987]
 - Sharing: right-click folder > Share Folder > address + rights; recipient subscribes, item appears under "Shared". [src: https://support.icewarp.com/hc/en-us/articles/25700965772817]
 - Holidays: avatar > Options > Calendar > Holidays, or import `.ics`. [src: https://support.icewarp.com/hc/en-us/articles/25860729804561]
+- What leaves your server for IceWarp's cloud (matters for privacy rules): Dashboard and Notes: the API service in the cloud fetches the data, converts it and hands it to the browser; only background images are stored on your server by the Dashboard itself. Documents: opening is local, but on editing the file goes to the cloud encrypted, is opened there and sent back. Conferences: the interface runs in the cloud, schedule, contacts and history stay on the server. Recordings: stored in the cloud, 30 days to download them. [src: https://support.icewarp.com/hc/en-us/articles/35818993145617]
+
 - Which way to connect: Outlook on Windows with calendar, tasks, notes, shared folders = Outlook Sync; mail only = IMAP + SMTP; macOS = IMAP + CalDAV + CardDAV; phones = ActiveSync; everything in one program = Desktop Client. Desktop programs cannot use ActiveSync. [src: https://support.icewarp.com/hc/en-us/articles/46410555968145]
 - "Upload" folder in Files: where files from drag and drop, TeamChat, SmartAttach and Direct Attach land. No path setting for it; from 14.1.0.1 a shared account can have its own Draft and Upload folder. Emptying it can break links already sent. [src: https://support.icewarp.com/hc/en-us/articles/43590740738705]
 - Desktop: Windows = Desktop Client + office suite; macOS = client only. [src: https://support.icewarp.com/hc/en-us/articles/25699931813649]

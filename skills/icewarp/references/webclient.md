@@ -143,7 +143,7 @@ CONFLICT: the calendar how-to defines Author as read + write + delete of folder 
 - Mobile Devices: lists every ActiveSync device; Properties > Folders, Synchronization, Device (rename, reset, Remote wipe; wipe runs when the device next contacts the server). [src: https://docs.icewarp.com/Content/WebClient Topics/Options/Mobile Devices/Device options dialog.htm]
 
 ## 13. Keyboard shortcuts (message list must have focus)
-Enter open; Ctrl+Enter new window; Ctrl+A all; Shift/Ctrl(Cmd)+click select; Home/End; `+`/`-` flag on/off; keypad 0-5 color flag; r reply; R reply all; f forward; F forward as attachment; e read; u unread; c copy; m move; n new; Delete; Esc close. macOS delete: fn+Delete. [src: https://docs.icewarp.com/Content/WebClient Topics/WebClient/Keyboard Shortcuts.htm]
+Enter open; Ctrl+Enter new window; Ctrl+A all; hold Shift+left click select series in list; hold Ctrl(Cmd)+left click (un)select multiple messages; Home/End; `+`/`-` flag on/off; keypad 0-5 color flag; r reply; R reply all; f forward; F forward as attachment; e read; u unread; c copy; m move; n new; Delete; Esc close. macOS delete: fn+Delete. [src: https://docs.icewarp.com/Content/WebClient Topics/WebClient/Keyboard Shortcuts.htm]
 
 ## 14. Names and steps in the user's own words
 Labels exactly as WebClient or its guide writes them, for "where is ...?" questions.
