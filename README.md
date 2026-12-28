@@ -8,7 +8,7 @@
 
 **Unofficial community project, not made or supported by IceWarp.**
 
-![Version](https://img.shields.io/badge/version-1.12.0-blue)
+![Version](https://img.shields.io/badge/version-1.13.0-blue)
 ![IceWarp](https://img.shields.io/badge/IceWarp-14.x-orange)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-purple)
 ![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen)

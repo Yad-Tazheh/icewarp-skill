@@ -1,6 +1,6 @@
 # Administration Console and Remote Console
 
-Src base: `https://docs.icewarp.com/Content/IceWarp-Server/Administration-Console/`. Node tree from the shipped `xml\menu.xml` and menu captions from `xml\lang\en\data.xml` of a 14.3.0.16 Windows install (marked [shipped]); docs screenshots are older. UNCLEAR: bracketed tab names are inferred from a flat caption list in data.xml, not from a layout file; confirm in the live console.
+Src base: `https://docs.icewarp.com/Content/IceWarp-Server/Administration-Console/`. Node tree from the shipped `xml\menu.xml` and menu captions from `xml\lang\en\data.xml` of a 14.3.0.16 Windows install (marked [shipped]); docs screenshots are older. Bracketed tab names come from a flat caption list; for the exact tab of an option trust `console-map.md`, which is made from the program's own forms.
 
 ## What it is
 - Full-rights admins only; has advanced settings that WebAdmin lacks. IceWarp recommends WebAdmin for daily work. [src: What is Administration Console.htm]
@@ -51,7 +51,7 @@ Primary domain: defines system postmaster (admin/postmaster/abuse aliases); its 
 | Anti-Spam | General; Action; Quarantine; SpamAssassin; Anti-Spam Live; Black & White List; Greylisting; Learning Rules; Miscellaneous |
 | Status | Message Queue; Spam Queues; Traffic Charts; Logs; Statistics; Sessions; Account Statistics; Volume |
 
-Basic mode (status bar toggle) shows only: Domains & Accounts, System, Mail, Instant Messaging, VoIP, SMS, Web, FTP, GroupWare, Anti-Virus, Anti-Spam (General, Action, SpamAssassin, Anti-Spam Live), Status (Message Queue, Spam Queues, Traffic Charts, Statistics, Account Statistics). Instant Messaging and LDAP are not separate nodes in the Advanced tree of `menu.xml` (tabs exist in data.xml: LDAP); UNCLEAR: where they appear in Advanced mode; use Node tree search. [shipped, Miscellaneous.htm]
+Basic mode (status bar toggle) shows only: Domains & Accounts, System, Mail, Instant Messaging, VoIP, SMS, Web, FTP, GroupWare, Anti-Virus, Anti-Spam (General, Action, SpamAssassin, Anti-Spam Live), Status (Message Queue, Spam Queues, Traffic Charts, Statistics, Account Statistics). Instant Messaging and LDAP are not separate nodes in the Advanced tree of `menu.xml` (tabs exist in data.xml: LDAP); in Advanced mode their services are under System > Services; use Node tree search for the rest. [shipped, Miscellaneous.htm]
 
 ## Console-only / console-specific functions
 | Function | Where / notes | src |

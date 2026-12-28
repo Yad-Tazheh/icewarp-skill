@@ -17,7 +17,7 @@ More: `mail-service.md` section 8. Click the underlined word in Description to s
 | Where Message charset matches some words | character set name |
 | Where Message priority is value; Where Message is Spam; Where message is size | priority header; already marked as spam; greater or less than |
 | Where Sender/Recipient is local/remote | pick Sender or Recipient, Local or Remote, then Ignore, Account exists, Account does not exist or Member of |
-| Where Sender's hostname matches some words; Where Sender's IP address matches some words; Where rDNS (PTR) matches some words | about the connecting server; the page's text for hostname talks about sender and recipient: UNCLEAR |
+| Where Sender's hostname matches some words; Where Sender's IP address matches some words; Where rDNS (PTR) matches some words | about the connecting server; the page's text for hostname (sender and recipient) does not fit the label |
 | Where Sender's IP address is trusted; Where session is trusted; Where SMTP AUTH | in the trusted list; trusted session; logged in |
 | Where Spam score is Value; Where Bayes score is percentage | greater or lower than |
 | Where message violates RFC2822 | choose from five violations known to hang mail clients |
@@ -221,7 +221,7 @@ Same on Linux with `sudo -u icewarp /opt/icewarp/tool.sh`. The patterns with `*`
 | Delete: delete an object | system, domain, account, remoteaccount, tables |
 | Search: search the API for a string | none, only the text |
 
-All but Search and Upgrade take `-r` (remote server), `-p`, `-f`, `-q`. UNCLEAR: the official examples for showing comments print an extra word `domain` before `u_comment`; the command list has no such place for it, so it is left out here (not tested).
+All but Search and Upgrade take `-r` (remote server), `-p`, `-f`, `-q`. The official examples for showing comments print an extra word `domain` before `u_comment`: leave it out. Tested on 14.3.0.16: `domain` is taken as a property name and reported as not found for every account; the rest still works.
 [src: https://docs.icewarp.com/Content/IceWarp-Server/IceWarp Server API/Tool.exe/Examples.htm , https://docs.icewarp.com/Content/IceWarp-Server/IceWarp Server API/Tool.exe/Full List of Commands and Options.htm]
 
 ### Regular expressions in one table

@@ -45,12 +45,12 @@ No local TCP connections between processes were open at sampling time.
 | 80 / 443 | 0.0.0.0 | tcp | control | yes | webmail, WebAdmin, ActiveSync, WebDAV, autodiscover |
 | 32000 / 32001 | 0.0.0.0 | tcp | control | no | admin / remote console HTTP / HTTPS (`servicebind.dat`) |
 | 32002 | 0.0.0.0 | udp | control | no | push server (`c_pushserver_port`) |
-| 42147 (random) | 0.0.0.0 | udp | control | no | UNCLEAR: ephemeral client socket |
+| 42147 (random) | 0.0.0.0 | udp | control | no | random client socket, a different number after each restart; not a service port |
 | 8080 | 0.0.0.0 | tcp | ctipd | no | Cyren IP reputation, local HTTP |
 | 8088 | 0.0.0.0 | tcp | ctasd (ctasd.conf) | no | Cyren anti-spam, inbound |
 | 8089 | 0.0.0.0 | tcp | ctasd (ctasd-out.conf) | no | Cyren outbound spam |
 | 4010 | 127.0.0.1 | tcp | savdid (SSSP) | no | antivirus (`c_av_sophos_server_port`) |
-| 34695 (random) | 127.0.0.1 | tcp | im | no | UNCLEAR: internal |
+| 34695 (random) | 127.0.0.1 | tcp | im | no | internal, only on 127.0.0.1, a different number after each restart |
 | 323 | 127.0.0.1, ::1 | udp | chronyd | no | time |
 
 IceWarp listens on IPv4 only here (only sshd on IPv6). The IM daemon runs but does **not** listen on 5222/5223/5269 although those ports are configured: XMPP belongs to the separate `xmppbridge` service, installed but disabled here (see `verified-answers.md`). Not listening either: GW 5229, LDAP 389/636, FTP 21/990, SIP 5060/5061, SOCKS 1080, minger 4069/4070.

@@ -3,7 +3,7 @@
 Contents: Index | 1. path.dat (positional: the line number is the meaning; blank line = default) | 2. Network and access lists | 3. filter.dat (rules; normally edited in the Rules dialog) | 4. spam.dat (anti-spam keys, `Key=value`; vendor says change only if you know why; most are in the Anti-Spam dialog) | 5. Mail routing and policy | 6. Domains, accounts, lists | 7. Texts, variables, IM | 8. Other
 
 All sections: source = `<console folder>\examples\<name>` (the file named in the heading). The samples are syntax references and partly old (legacy products and dead services inside).
-UNCLEAR: the samples do not state where each live file sits. By name they are files of the server config directory (`ConfigPath`, see `path.dat`); only `smartattach` says "/config" explicitly. Verify on the server before editing. Most are normally edited through WebAdmin / Remote Console dialogs; hand edit only deliberately, back up first.
+The samples do not say where the live files sit: it is the config directory (`ConfigPath`, `/opt/icewarp/config` by default). Optional files such as the `*bypass.dat` ones are missing on a fresh server until you create them (seen on 14.3.0.16). Verify on the server before editing. Most are normally edited through WebAdmin / Remote Console dialogs; hand edit only deliberately, back up first.
 General: one item per line unless stated; "mask" = `*` wildcard. `examples1.css` is only the stylesheet of the samples.
 
 ## Index

@@ -33,7 +33,7 @@ API variables: `c_as_spammaxtextbyte (NOT in 14.3.0.16)` (4096 B; regex buffer, 
 ## 3. General / Other (Antispam > General)
 
 - General: DB Settings (SQLite default; MS Access slows >10K records, legacy), Updates Schedule of the reference base (Enable, time, days, Update now), info: last update date/size/version, indexed words/messages, SpamAssassin version.
-- Outgoing messages: Process with full AS and refuse / with full AS (mark and send) / with LIVE only / do not process. (Mailing lists as outbound: `tool --filter="(u_type='1')" set account @ m_deliverexternally 1` - UNCLEAR: the bare `@` is probably `*@*` mangled by conversion; verify before running.)
+- Outgoing messages: Process with full AS and refuse / with full AS (mark and send) / with LIVE only / do not process. (Mailing lists as outbound: `tool --filter="(u_type='1')" set account @ m_deliverexternally 1`; seen on 14.3.0.16: `display account @` lists the same accounts as `*@*`, so `@` means every account on the server. The `set` itself was not run.)
 - Process unknown accounts (e.g. forwarded by rules).
 - Antispam mode (whitelist level): User (ISP) / Domain / System (company). Changing it changes which entries apply.
 - Local users mode: don't quarantine/whitelist/blacklist local users / all local users / local users from other domains.
@@ -113,7 +113,7 @@ Report FP (only Confirmed/Bulk, Virus/High) to `aslive-genuine@icewarp.<lang>`, 
 
 - Flow: non-whitelisted sender -> pending; sender solves captcha page -> delivered and approved. `MAIL FROM:<>` is never challenged.
 - CONFLICT: "Processing for Incoming Messages" says all non-whitelisted senders are held; "How It Works" says usually only messages already marked spam (plus the quarantine score threshold).
-- Manage: WebClient, WebAdmin (users: queues, white/blacklists; domain admins: whole domain), console Spam Queues. Actions: Authorize (deliver + whitelist), Deliver, Delete/Blacklist. CONFLICT: Quarantine page says "Blacklist" only deletes the pending message; Quarantine Report page says "Black list" adds the sender to the blacklist.
+- Manage: WebClient, WebAdmin (users: queues, white/blacklists; domain admins: whole domain), console Spam Queues. Actions: Authorize (deliver + whitelist), Deliver, Delete/Blacklist. Blacklist does both: in the 14.3.0.16 code (`html/reports`, WebClient) it sets the sender to spam for that recipient; the report page also removes the message. The Quarantine page mentions only the deletion.
 
 [src: https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/Antispam/Quarantine/Challenge Response – How It Works.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/Antispam/Quarantine/Processing for Incoming Messages.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/Antispam/Quarantine/Processing for Pending Queue.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/Antispam/Quarantine/Quarantine Report.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/Antispam/Quarantine/Quarantine.htm]
 
@@ -204,7 +204,7 @@ Reason codes: C content filter, I conn/min, M oversize, R RSET, D DNSBL, A tarpi
 | GroupWare | Enabled, extension filters, archives, external |
 
 ### Advanced tab
-- Reject password protected files (zip/rar/encrypted docx/xlsx; otherwise delivered unscanned). CONFLICT: observed on 14.3.0.16, the option was on and password-protected zips were still delivered; see `antivirus-attachments.md`.
+- Reject password protected files (zip/rar/encrypted docx/xlsx; otherwise delivered unscanned). Do not rely on it: observed on 14.3.0.16, the option was on and password-protected zips were still delivered; see `antivirus-attachments.md`.
 - Disable internal engine; Thread pooling; Max message size to scan (larger skip AV - risk); AV bypass file (addresses, domains, IP ranges).
 - Stream (SOCKS/Proxy): bypass extensions (`.jpg;...`), memory/large-file threshold, percentage sent while scanning.
 - Quarantine infected message to email/directory (whole or attachments only). Separate from AS quarantine.

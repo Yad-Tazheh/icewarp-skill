@@ -2,7 +2,7 @@
 
 Contents: 1. Ports (TCP unless noted) | 2. Services (System > Services > General) | 3. Connection (System > Connection) | 4. Storage (System > Storage) | 5. Database tools | 6. Backup (System > Tools > System Backup; also File > Backup Settings / Restore Settings) | 7. Monitoring and automation (System > Tools) | 8. Server migration (System > Tools) | 9. Certificates (System > Certificates) | 10. Logging (System > Logging) | 11. Advanced (System > Advanced)
 
-Menu paths are Admin console / WebAdmin "System > ...". `<install>` = IceWarp install directory. Source pages often show Windows paths; on Linux use the same relative layout (UNCLEAR: the pages do not give Linux paths).
+Menu paths are Admin console / WebAdmin "System > ...". `<install>` = IceWarp install directory. Source pages often show Windows paths; on Linux use the same relative layout: `<install>` = `/opt/icewarp`, seen on 14.3.0.16 with `config/`, `spam/`, `mail/`, `calendar/`, `logs/`, `archive/` under it.
 
 ## 1. Ports (TCP unless noted)
 
@@ -60,7 +60,7 @@ Menu paths are Admin console / WebAdmin "System > ...". `<install>` = IceWarp in
 
 ### SmartDiscover (autodiscover), System > Services > SmartDiscover
 - Client GETs `https://autodiscover.<domain>/autodiscover/autodiscover.xml`, then `https://<domain>/autodiscover/autodiscover.xml`, then (IceWarp clients only) the MX hosts. HTTP auth with email+password; success = 200 `text/xml`.
-- DNS, CONFLICT: System Node page says "both of these DNS records exist" (`autodiscover.<domain>` and `<domain>`) but then that one of the A records must exist for ActiveSync; GroupWare SmartDiscover page says "either"; ActiveSync page says any SRV or A record. [src: https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/System Node/Services/SmartDiscover.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/GroupWare/Sharing Concepts/SmartDiscover.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/GroupWare/Reference/ActiveSync/ActiveSync - Main.htm]
+- DNS: publish `autodiscover.<domain>` and the SRV record; one working name is enough, clients try them in turn. The pages differ in wording: System Node page says "both of these DNS records exist" (`autodiscover.<domain>` and `<domain>`) but then that one of the A records must exist for ActiveSync; GroupWare SmartDiscover page says "either"; ActiveSync page says any SRV or A record. [src: https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/System Node/Services/SmartDiscover.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/GroupWare/Sharing Concepts/SmartDiscover.htm ; https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/GroupWare/Reference/ActiveSync/ActiveSync - Main.htm]
 - CA-issued non-expired certificate needed for iPhone.
 - Fields: Public Hostname (never blank; used in SMTP greeting/auth; same value as Mail > General > Delivery > Public Hostname; give it a PTR), per-protocol hostnames SMTP/POP3/IMAP/XMPP/SIP, "Standard / TLS/SSL (for all services)", URLs for MobileSync (ActiveSync; folder name cannot be changed), SyncML, WebDAV & SmartAttach, WebClient, WebAdmin, Free/Busy, Internet Calendar, SMS, Antispam Records, Install, TeamChat API URL, Collaboration API URL. Button "Set New Hostname For All". Some URLs are used internally (e.g. webmail "forgot password").
 

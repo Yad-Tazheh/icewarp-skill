@@ -97,6 +97,7 @@ The user wants to see it: open `assets/icewarp-internals.html` (how the componen
 
 - `seen on 14.3.0.16`, `observed` or `CONFIRMED` = checked on a real server. This outranks the docs.
 - `[src: url]` = from the official pages only. Defaults and Windows paths there can be older than your server: confirm with `tool.sh get` or `ls`.
+- `Not documented` = the official pages say nothing; do not guess.
 - `CONFLICT` / `UNCLEAR` = the official sources disagree or are incomplete. Check on the target server and say so in your answer.
 - `legacy` = V9-V12 era.
 - HA, clustering, load balancing and container parts (Docker OnlyOffice, conferencing) were not on the studied server, so they are docs only.

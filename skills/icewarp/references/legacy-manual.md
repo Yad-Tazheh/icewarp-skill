@@ -18,7 +18,7 @@ Source for every section: pages of `manual.chm` from `<console folder>\doc\`, bu
 - Since 11.3 the manual recommends `adminperm.dat` for admin rights (§12).
 - Locations: `<install>/config/domain.dat` = all domain admins; `<install>/mail/<domain>/<user>/domain.dat` = that admin only.
 - `OPTION=name:0|1`; names from `<install>/html/admin/xml/accounts/domain.xml`; useful: `domain_type`, `domain_domatypevalue`, `domain_value`, `domain_all`, `user_password`; `OPTION=ALL:0` then enable single ones. All enabled by default.
-- Let domain admins create domain admins: in `html/admin/xml/accounts/user.xml` change `user_permissions` `disable="admin|domainadmin"` to `disable="admin"` (file is likely overwritten by upgrades: UNCLEAR).
+- Let domain admins create domain admins: in `html/admin/xml/accounts/user.xml` change `user_permissions` `disable="admin|domainadmin"` to `disable="admin"` (a program file, so expect an upgrade to replace it; keep a copy of the change).
 - Domain admins cannot read users' mailboxes but can access spam queues. "Restricted privileges" = may only change passwords.
 - WebAdmin tooltip text: `tooltip*` attributes in `user.xml`, strings in `html\admin\lang\<code>\alang.html`.
 [src: chm 1029, 1023_1]

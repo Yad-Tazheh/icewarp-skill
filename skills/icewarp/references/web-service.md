@@ -47,7 +47,7 @@ Dependency: WebDAV must be running with a correct URL for SmartAttach and docume
   - `^/comprar -> /purchase [R]`
   - vhost condition: `^(www\.example\.com)?$ - [V=HTTP_HOST,C]`
   - V variables: HTTP_HOST, HTTP_REFERER, HTTP_USER_AGENT, THE_REQUEST, REMOTE_IP, CERT_SUBJECT/ISSUER/FLAGS, CERT_SERVER_SUBJECT/ISSUER/FLAGS.
-- Reverse proxy, as printed on the page: source `$/proxy/.*^` (UNCLEAR: looks like a typo of `^/proxy/(.*)$`), destination `http://server/uri/$1 [L,P,RP=/proxy/=http://server/uri/\]` (RP rewrites links in the returned HTML).
+- Reverse proxy, as printed on the page: source `$/proxy/.*^` (misprint: `^` starts and `$` ends a regex, and `$1` in the destination needs a group; write `^/proxy/(.*)$`; not tested), destination `http://server/uri/$1 [L,P,RP=/proxy/=http://server/uri/\]` (RP rewrites links in the returned HTML).
 - **Gotcha:** a blanket HTTP->HTTPS rewrite can break WebClient file upload; disable Flash uploader / "HTTP Flash Upload in SSL Session" (legacy).
 - Directory Aliases: no pattern matching; only the leading part of the URI is replaced. Absolute (`/data/ -> /www/mydata/`) or relative (no leading `/` in destination: `/mail/ -> webmail/`).
 
@@ -55,7 +55,7 @@ Dependency: WebDAV must be running with a correct URL for SmartAttach and docume
 
 ## 4. PHP / FastCGI
 
-- FastCGI is default since v10 (dropdown in Web Service settings switches modes; finer edits in `<install>/config/webserver.dat`). CONFLICT: Scripting page still calls ISAPI the default (older text).
+- FastCGI is default since v10 (dropdown in Web Service settings switches modes; finer edits in `<install>/config/webserver.dat`). Seen on 14.3.0.16: `.php` and `.html` use `(fastcgi)var/php.socket;scripts/phpd.sh`. The Scripting page still calls ISAPI the default (older text).
 - `webserver.dat` extension module:
 
 | Platform | `<MODULE>` for `.php` |

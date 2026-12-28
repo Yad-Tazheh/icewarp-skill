@@ -39,7 +39,7 @@ Usable "at certain places" (autoresponders, content filter messages, reports); n
 | Server / external | `%%InstallPath%%` `%%Include FileName%%` (file may contain variables; example at end of `<install>/examples/variables.dat`) `%%Include_Base64 FileName%%` `%%Exec CommandPath%%` (replaced by the program's output: **runs a program**, review any rule or template that contains it) |
 
 - In content filter "copy incoming/outgoing mail" with "apply content filter", `%%BCC_Recipient%%` uses the original recipients.
-- The page announces "Server Functions" and command tables, but only the examples below survive in the fetched text. UNCLEAR: full function list.
+- The page's tables are missing online; the shipped `examples/variables.dat.html` (14.3.0.16) has them. Functions: `%%StrReplace Variable Old New CaseSensitive%%`, `%%CharEscape Variable EscapeChar Chars%%`, `%%Copy Item Pos Len%%`, `%%Delete Item Pos Len%%`, `%%FormatDateTime Format%%`, `%%Include File%%`, `%%Include_Base64 File%%`, `%%Exec Path%%`. Commands, only in autoresponders and content filter messages: `$$SetSender`, `$$SetRecipient`, `$$SetActualTo`, `$$SetActualFrom`, `$$SetSubject`, `$$SetReplyTo`, `$$SetMessageID`, `$$SetPartBoundary`, `$$SetContentType`, `$$SetHeader`, `$$Exec Path` (not in autoresponders), each closed with `$$`.
 
 ### Message commands `$$...$$`
 Seen: `$$SetSubject <text>$$`, `$$SetHeader <Header: value>$$`, `$$SetPartBoundary --BoundaryXX$$`. For autoresponders and content filter message actions; MIME (attachment / inline image) examples work only in Content Filters "Send message" or "Reply with message", not normal autoresponders (security).

@@ -47,7 +47,7 @@ Options here affect all accounts/domains and gate which domain/account options a
 
 ### 1.3 Domain Clusters (Global Settings)
 One master + slave domains (all existing, **standard** type); Add/Edit/Delete; Main domain, Slave Domains (`;`). Behaviour:
-- Aliases unique across the cluster; users log in/appear as `alias@master` (page: only alias + master domain authenticates, `alias@slave` is not authenticated. CONFLICT: another bullet on the same page describes a user logging in as `alias@slave` and being presented as `alias@master`). WebClient uses the master address as sender.
+- Aliases unique across the cluster; users log in/appear as `alias@master` (page: only alias + master domain authenticates, `alias@slave` is not authenticated. another bullet on the same page shows a WebClient login as `alias@slave`; not testable here, so tell users to log in as `alias@master`, which both bullets allow). WebClient uses the master address as sender.
 - Unknown alias in master is looked up in slaves, else master settings; unknown alias at a slave domain: no search of other slaves, slave settings.
 - Rules: true domain's rules; DKIM: **master** domain's; IP binding: real domain; domain admin rights: own real domain only (master admin cannot administer slaves).
 - Domain-type change is disabled for cluster members.
@@ -144,7 +144,7 @@ Synced users get `u_authmode` = LDAP/AD automatically (authenticate against dire
 - Name/card of an existing local user is overwritten by an AD user with the same e-mail.
 - Full name (U_Name): given+sur if DisplayNameFromADGivenName; else FN (`displayName`/`fn`, later one in LDIF wins); else `name`; else given/sn combination. Comma in givenName is truncated (default map, when N has < 4 semicolons).
 - Disabled AD accounts are **not** disabled in IceWarp; filter them: `(&(objectCategory=person)(!userAccountControl:1.2.840.113556.1.4.803:=2))` (some Linux libs reject the matching rule).
-- Multi-domain filters: `(&(objectClass=inetOrgPerson)(mail=*@example.com))`. The page's two-domain example ANDs the two mail clauses `(&(objectClass=Person)((mail=*@example.com)(mail=*@example.net)))`: UNCLEAR/likely wrong syntax; use `(|(mail=..)(mail=..))` only after testing (not stated in source).
+- Multi-domain filters: `(&(objectClass=inetOrgPerson)(mail=*@example.com))`. The page's two-domain example ANDs the two mail clauses `(&(objectClass=Person)((mail=*@example.com)(mail=*@example.net)))`. That is not a valid LDAP filter (RFC 4515: every list needs its own operator, and one address cannot be in both domains). Correct: `(&(objectClass=Person)(|(mail=*@example.com)(mail=*@example.net)))`. A wrong filter can delete accounts: set `c_system_adsyncmaxdeletethreshold` to 1 first.
 - Same object into several IceWarp domains: configure each domain.
 - Paged sync 500 per page (fixed; needs windows.dll on Windows; not on RHEL5/CentOS5). Tested with 22,000 accounts.
 - Passwords: IceWarp caches the plain password after first successful LDAP login (permanent; authentication still goes to LDAP). Hashed auth (CRAM-MD5 etc.; VoIP) fails until a plain login. Block export: `c_accounts_policies_pass_denyexport (NOT in 14.3.0.16)` = true.

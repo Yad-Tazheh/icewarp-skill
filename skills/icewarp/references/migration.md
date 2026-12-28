@@ -4,7 +4,7 @@ Base URL for sources: https://docs.icewarp.com/Content/ (paths below are relativ
 
 ## Common facts (all three migrators)
 - Delta/incremental runs are supported; users keep working on the source during migration.
-- Migrators create new passwords on the target (Exchange, M365): reset passwords afterwards. Kerio pages do not say what happens to passwords (UNCLEAR).
+- Migrators create new passwords on the target (Exchange, M365): reset passwords afterwards. Not documented: what happens to passwords with Kerio; plan a reset there too.
 - Cut-over order: migrate -> reset passwords -> compare data -> run again -> switch DNS -> final sync. [src: Exchange_Migrator/New_Post-Migration.htm; M365_Migrator/Post-migration.htm]
 
 ## Kerio Connect -> IceWarp (tool: KerioMigrator.exe)
@@ -17,7 +17,7 @@ Base URL for sources: https://docs.icewarp.com/Content/ (paths below are relativ
 |---|---|---|
 | Source Machine > Kerio Connect | Host | IP/hostname |
 | " > Administration | Username / Password | Kerio admin (doc row text says "password" for both); Trust Certificate enabled; **Test Connection** |
-| " > IMAP | Port | `443 or 993` (Use TLS enabled with 993). UNCLEAR: 443 as an IMAP port looks wrong (likely 143) |
+| " > IMAP | Port | `443 or 993` (Use TLS enabled with 993). 443 is a web port, not an IMAP port; the registered ones are 143 without and 993 with TLS. Use 993 with TLS, and the page's Test connection button |
 | " > IMAP | Master Authentication Password | Kerio Admin > Configuration > Other options > Master verification |
 | Target Machine | Server Host | page says "Icewarp cloud address" (server address) |
 | " | HTTP port | 443 + Use TLS |
@@ -40,7 +40,7 @@ Review options: Migrate from / Migrate to (date range), Migrator Core Count (mat
 | Passwords, aliases, groups, mailing lists, domain settings, quotas, filtering rules, OOO, signatures | yes | depends | no |
 | Files/Documents | yes | depends | Google, M365 depends; Exchange no |
 
-UNCLEAR: the table is "All we can migrate" with targets as columns; it does not state which source each column assumes. Public folders are set to Disabled in the documented procedure. Not all Inbox rules may be supported. [src: Exchange_Migrator/New_Introduction.htm; New_The Migration.htm]
+Not documented: the source each column assumes. The table is "All we can migrate" with targets as columns. Public folders are set to Disabled in the documented procedure. Not all Inbox rules may be supported. [src: Exchange_Migrator/New_Introduction.htm; New_The Migration.htm]
 
 ### Exchange preparation (PowerShell on Exchange, 2016 examples)
 Relaxed throttling for the service account (parameters also relevant: EWSFindCountLimit, RCAMaxConcurrency, PowerShellMaxConcurrency, MessageRateLimit):

@@ -73,7 +73,7 @@ Headings without a KB symptom article say so instead of guessing.
 - Admin access to a user's mailbox for debugging: user creates one-time link in WebClient Options > Accounts > Troubleshooting (passwords are never visible). [src: https://support.icewarp.com/hc/en-us/articles/26073310450449]
 
 ### Desktop Client autodiscover wrong (domain previously on another server) — windows/mac
-- String value named after domain, data = autodiscover URL, in `HKCU\Software\IceWarp Desktop Client\Autodiscover` (article's removal step says `HKCU\Software\eM Client\Autodiscover`: CONFLICT). macOS: `plutil -insert ... ~/Library/Preferences/com.emclient.mail.client.plist`. [src: https://support.icewarp.com/hc/en-us/articles/43789106793233]
+- String value named after domain, data = autodiscover URL, in `HKCU\Software\IceWarp Desktop Client\Autodiscover` (the article's removal step names `HKCU\Software\eM Client\Autodiscover`; remove the value from the key where you added it, and look in the other one too). macOS: `plutil -insert ... ~/Library/Preferences/com.emclient.mail.client.plist`. [src: https://support.icewarp.com/hc/en-us/articles/43789106793233]
 - Third-party .ics/WebDAV/FreeBusy URLs: WebClient > Help > Integrations tab. [src: https://support.icewarp.com/hc/en-us/articles/41067984765073]
 
 ### Mobile / macOS
@@ -125,7 +125,7 @@ No official article covers this symptom; the order below is put together from th
 | Large mail shows headers only | Outlook Sync > Settings > Advanced > "Threshold for full download (MB)" bigger than message (+ "Apply threshold to already existing messages"), or Full sync |
 | Folder out of sync | Folders view > right-click folder > Resynchronize (no new profile needed) |
 | `ETnefUnknownMapiType ... Encountered unknown MAPI type: 72` / winmail.dat | disable TNEF (Advanced, on by default); sender: HTML format, "Convert to HTML" for external |
-| Add-in won't load | add the VSTO system env var (screenshot only, UNCLEAR); set `VSTO_SUPPRESSDISPLAYALERTS=0`, then Options > Add-ins > COM Add-ins to see error |
+| Add-in won't load | add the VSTO system env var (not documented in text: its name is only in a screenshot); set `VSTO_SUPPRESSDISPLAYALERTS=0`, then Options > Add-ins > COM Add-ins to see error |
 | `FileNotFoundException ... assembly 'office, Version=14/15'` | copy GAC_MSIL (14 or 15 zip) to `Windows\assembly` |
 | `FileLoadException ... Access is denied` | fix rights on `%windir%\assembly\GAC_MSIL` or run GAC_MSIL_RESET.CMD |
 | Sync problems with ESET | disable mail transport & mailbox protection, Outlook integration, exclusions; server with ESET: exclude 127.0.0.1 |
@@ -220,7 +220,7 @@ No official article covers this symptom; the order below is put together from th
 [src: https://support.icewarp.com/hc/en-us/articles/360006805277-How-to-enable-Groupware-on-IceWarp]
 
 ### Linux connectivity (RedHat/CentOS)
-- Check: `iptables -L`; postfix on 25 (`postconf mail_version`, `yum remove postfix`); `systemctl status firewalld`; nginx; apache on 80 (`lsof -nPi | grep ":80 (LISTEN)"`); SELinux in `/etc/selinux/config`. The article says remove firewalld and disable SELinux: UNCLEAR/unsafe on hardened hosts — prefer opening ports.
+- Check: `iptables -L`; postfix on 25 (`postconf mail_version`, `yum remove postfix`); `systemctl status firewalld`; nginx; apache on 80 (`lsof -nPi | grep ":80 (LISTEN)"`); SELinux in `/etc/selinux/config`. The article says remove firewalld and disable SELinux: **do not**. 14.3.0.16 was seen running with SELinux enforcing and firewalld on; open the ports instead.
 [src: https://support.icewarp.com/hc/en-us/articles/24043204416913-Troubleshooting-IceWarp-communication-on-RedHat-CentOS]
 
 ### Logs (recommended levels)
@@ -240,4 +240,4 @@ No official article covers this symptom; the order below is put together from th
 | AD sync after migration: unknown account floods error log | listed |
 | 14.1.0.17: 2FA setup "Verification error"; attachment issues | fixed in 14.2.0.x |
 
-UNCLEAR: page lists ctasd/7zip both as current and under "resolved". [src: https://support.icewarp.com/hc/en-us/articles/32614131987985-Known-issues-in-Epos-Gen-2]
+The page is about build 14.2.0.8 and lists ctasd/7zip twice: open in that build, and fixed "in version 14.2.0.X". On 14.3 treat a new case as a new problem. [src: https://support.icewarp.com/hc/en-us/articles/32614131987985-Known-issues-in-Epos-Gen-2]

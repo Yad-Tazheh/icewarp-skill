@@ -39,12 +39,12 @@ Path: Mail Service > General > Delivery.
 | Option | Meaning |
 |---|---|
 | Undeliverable after | Value+unit; after it, delivery is aborted. |
-| Warning after | Value+unit; sender warned, delivery continues. UNCLEAR: same field also says the warning is sent after the third unsuccessful attempt. |
+| Warning after | Value+unit; sender warned, delivery continues. It goes by time, not by attempts: `c_mail_smtp_delivery_undelivwarning` is in minutes, and the text in the 14.3.0.16 SMTP program is "message still undelivered after %s minutes". The page's "third unsuccessful attempt" only fits the default retry times (2 + 10 + 38 minutes). |
 | Report alias / Report name | From: header of system reports (undeliverable, disk monitor...). |
 | Bad mail | Recipient(s) (`;`) of NDRs when the original sender can't be determined. |
 | Return truncated message | Attach about 4 KB of the original (headers, maybe part of body). |
 | Send information to administrator | Copy all undeliverables to primary domain administrator. |
-| Bounce back messages | `All Senders`; `Local senders only` (CONFLICT: page describes it as "process bounce back messages for all senders", copy error; the MDA advice treats it as local-only); `Disabled`; `Validated senders only` (SPF and maybe MX checked at the last step; failing sessions get header `DontBounce: 1` in the `_outgoing` file, so no NDR in any mode). Recommended with MDA: Local senders only (backscatter). |
+| Bounce back messages | `All Senders`; `Local senders only` (bounces only for local senders; the page repeats the "all senders" text here by mistake, its own MDA advice and the console label say local); `Disabled`; `Validated senders only` (SPF and maybe MX checked at the last step; failing sessions get header `DontBounce: 1` in the `_outgoing` file, so no NDR in any mode). Recommended with MDA: Local senders only (backscatter). |
 | Retry Intervals | List (Add/Edit/Delete/Up/Down), each interval counted from the previous attempt. Default shown in text: 2 / 10 / 38 min. |
 
 Exclude IPs/domains from bounces: create `icewarp/config/smtpbouncebackbypass.dat` (same syntax as `spambypass.dat`, see Antispam > General > Other).
@@ -101,7 +101,7 @@ Redirects by recipient (or sender) and can send via another host. Table columns 
 | Local sender only / Local recipients only | Restrict. |
 | Skip rules | Don't run rules on routed mail. |
 
-File form for "send a whole domain to another server": `example.com=%%alias%%@%%domain%%;12;relay.example.com` (UNCLEAR: meaning of the `12` field is not explained).
+File form for "send a whole domain to another server": `example.com=%%alias%%@%%domain%%;12;relay.example.com` (the number is a sum of flags, from the shipped `examples/redirect.dat.html`: 1 = recipient must be local, 2 = redirect regardless of filters, 4 = sender must be authenticated, 8 = match the sender instead of the recipient, 16 = sender must be local. So `12` = authenticated senders of that domain, matched by sender).
 Gotcha: with MDA on, a route may relay local mail too; add a rule above it with Source = Destination = the domain, blank server, no options.
 [src: https://docs.icewarp.com/Content/IceWarp-Server/Administration-Nodes/Mail Service/General/Routing.htm]
 
@@ -222,9 +222,9 @@ Rule dialog: Conditions, Actions, Description, Title. Conditions default to AND;
 | Violates RFC2822 | pick from five common violations |
 | Execution of application | gets message file path as argument; output 0 = not met, non-zero = met |
 | Sender IP / rDNS matches | |
-| Sender IP listed on DNSBL | server (else all from AS > SpamAssassin > RBL); regex on the answer (else any answer matches); add "NOT SMTP AUTH". To act on listed mail yourself, disable server DNSBL/RBL. Page example (dnswl whitelist) is inconsistent: text says 127.0.0.1 = high trust, regex `127.0.\d+.3`: UNCLEAR |
+| Sender IP listed on DNSBL | server (else all from AS > SpamAssassin > RBL); regex on the answer (else any answer matches); add "NOT SMTP AUTH". To act on listed mail yourself, disable server DNSBL/RBL. For list.dnswl.org the regex `127.0.\d+.3` of the page is right and its text is wrong: the last number is the trust, 0 none, 1 low, 2 medium, 3 high [src: https://www.dnswl.org/?page_id=15] |
 | Session is trusted / SMTP AUTH | |
-| Spam score >/< | max score 10 (">10" never true; the page's "<10" claim is UNCLEAR) |
+| Spam score >/< | max score 10 (">10" is never true. The page also says "<10" is always false, which is plainly wrong for a normal comparison: most mail scores below 10) |
 | Bayes score % / Scanned by Antivirus (four results; cannot require both virus and no virus) | |
 | Local time meets criteria | date range + weekdays + hours, server time |
 | SQL returns records | DB connection + query; true if any row |
@@ -274,8 +274,8 @@ Messages stored as `.imap` files with Seen flag; SMS archived automatically; the
 
 | Option | Meaning |
 |---|---|
-| Active | Enable. (UNCLEAR: its description duplicates "Archive to directory".) |
-| Archive to directory | Fast local disk or iSCSI/SAN; slow SMB slows SMTP because writing happens during SMTP processing (with UNC, enable MDA so mail is received before archiving). CONFLICT: page says path must be UNC without drive letters, but the same section's examples use `C:\Archive\...` and Linux `/opt/icewarp/archive`. |
+| Active | Turns archiving on (`c_system_tools_autoarchive_enable`, "Enable Auto archive"); the page prints the text of the next field here |
+| Archive to directory | Fast local disk or iSCSI/SAN; slow SMB slows SMTP because writing happens during SMTP processing (with UNC, enable MDA so mail is received before archiving). A local path works: 14.3.0.16 on Linux has `/opt/icewarp/archive/` in `c_system_tools_autoarchive_path`. The page's "UNC, no drive letter" only makes sense for a network share, where the service does not see mapped drives. |
 | Directory trailer path | Directory before inbox/sent; blank or date variables; recommended `yyyy-mm` |
 | Integrate archive with IMAP folder | Show Archive folder (auto in WebClient; subscribe in other clients) |
 | Archive messages | Received+sent to Inbox/Sent; Received to Inbox; Received+sent to root (mailbox root, no subfolders); Received to root; Deleted messages (page says "four options" but lists five) |

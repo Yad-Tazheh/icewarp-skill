@@ -27,11 +27,11 @@ Scope: official end-user pages "WebClient Topics". They give UI paths, not serve
 | Licence keys for Outlook Sync / Desktop Client | Server or domain admin e-mails the activation key | User sees it in Options > Licenses | https://docs.icewarp.com/Content/WebClient Topics/Options/WebClient options/Licenses.htm |
 
 - WebClient Administrator Options opens from an extra icon shown to users with admin rights; the same menu links to `https://<host>/admin/#menu=server_settings`, `#menu=management` (domains), `#menu=domaindetail&domain=<domain>` (users), `#menu=subscription` (billing). [src: https://docs.icewarp.com/Content/WebClient Topics/Dashboard/Admin view.htm]
-- UNCLEAR: these pages do not list the Administrator Options settings themselves, nor the property names behind them; use the admin-side notes.
+- Not documented: these pages do not list the Administrator Options settings themselves, nor the property names behind them; use the admin-side notes.
 
 ## 1b. Delete and recover
 - Del (macOS fn+Delete) or drag to Trash. Trash exists in Mail, Calendar, Contacts, Files & Documents, Tasks. Recover: Mail = right-click > Move to Folder; others = right-click > Recover, or double-click. [src: https://docs.icewarp.com/Content/WebClient Topics/Recovery.htm]
-- Folder deletion: the WebClient of 14.3.0.16 asks "Are you sure you want to delete the folder? (All subfolders will be permanently deleted too)", so treat it as permanent and have a backup. CONFLICT in the docs: the mail context menu says `Delete Folder` permanently deletes the folder (https://docs.icewarp.com/Content/WebClient Topics/Email/Context Menu.htm), while the recovery page lists folders among items that go to Trash (https://docs.icewarp.com/Content/WebClient Topics/Recovery.htm).
+- Folder deletion: the WebClient of 14.3.0.16 asks "Are you sure you want to delete the folder? (All subfolders will be permanently deleted too)", so treat it as permanent and have a backup. For a mail folder the server code deletes the mailbox at once, with no step through Trash. The docs differ: the mail context menu says `Delete Folder` permanently deletes the folder (https://docs.icewarp.com/Content/WebClient Topics/Email/Context Menu.htm), while the recovery page lists folders among items that go to Trash (https://docs.icewarp.com/Content/WebClient Topics/Recovery.htm).
 
 ## 2. Login and session
 - Login page: Username, Password, `Keep me signed in`, language drop-down (per user), `Choose different account`, `Forgot?`, `Create an account`, `Contact administrator`. [src: https://docs.icewarp.com/Content/WebClient Topics/WebClient/Logging into WebClient.htm]
@@ -69,13 +69,13 @@ Scope: official end-user pages "WebClient Topics". They give UI paths, not serve
 - Sends a download link to a file stored in Files & Documents instead of the attachment; up to 2 GB; deleting or moving the file breaks the link; disabling SmartAttach sends direct attachments. Toggle also in Options > Mail > Mail compose. No server-side settings in these pages. [src: https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to send a message with attachment.htm]
 
 - Search: current folder only unless `Search in All Folders` is checked; From/To/Subject or all fields incl. body; `Has attachment`. [src: https://docs.icewarp.com/Content/WebClient Topics/Search/Search.htm]
-- CONFLICT: the reply how-to shows the same shortcut (Shift+R) for Reply and Reply to all (https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to reply to a received email.htm); Keyboard Shortcuts gives `r` / `R` (https://docs.icewarp.com/Content/WebClient Topics/WebClient/Keyboard Shortcuts.htm).
-- CONFLICT (SmartAttach storage): "How to create an email" says the file is stored on your computer (https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to create an email message.htm); the attachment page says in Files & Documents (https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to send a message with attachment.htm).
+- `R` = reply, `Shift+R` = reply to all, `W` / `Shift+W` = the same with a template (14.3.0.16 code). Wrong: the reply how-to shows the same shortcut (Shift+R) for Reply and Reply to all (https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to reply to a received email.htm); Keyboard Shortcuts gives `r` / `R` (https://docs.icewarp.com/Content/WebClient Topics/WebClient/Keyboard Shortcuts.htm).
+- SmartAttach storage: on the server, in the user's Upload folder (14.3.0.16 code), so it counts there and must stay there while the link is needed. The pages differ: "How to create an email" says the file is stored on your computer (https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to create an email message.htm); the attachment page says in Files & Documents (https://docs.icewarp.com/Content/WebClient Topics/Email/Email - How To Guides/How to send a message with attachment.htm).
 
 ## 5. Calendar
 - Views Day/Week/Work week/Month; own, shared and resource calendars (rooms, equipment); print as grid or list; per-user persistent calendar colors. [src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/WebClient Calendar.htm, https://docs.icewarp.com/Content/WebClient Topics/Search/Printing options.htm]
 - Invitations: Accept / Tentative / Decline / Propose new time. [src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/Calendar - How to Guides/How to accept incoming appointment.htm]
-- UNCLEAR: "work week view" is listed as a view on the main page but the how-to says it comes "in future releases", days set in Administrator Settings (default Mon-Fri). [src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/Calendar - How to Guides/How to display multiple calendars.htm]
+- Work week view exists on 14.3.0.16 (`Work Week`, with "Work week starts on" and "ends on"); the how-to that says "in future releases" is old. [src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/Calendar - How to Guides/How to display multiple calendars.htm]
 - Appointment Booking (Calendar > Booking): public link where guests book slots into a chosen calendar. Location = Conference (recording, lobby) or In-person (address, resources). Options: duration, auto-accept, lead time, date range, interval, buffer, weekly hours, time zone, active period, unavailable dates, custom hours, background, share phone/e-mail with anyone holding the link. [src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/Appointment Booking.htm]
 
 ## 6. Contacts, Tasks, Notes
@@ -105,7 +105,7 @@ Folder permissions [src: https://docs.icewarp.com/Content/WebClient Topics/WebCl
 | Custom | own combination |
 | None | shared but no read/edit/delete |
 
-CONFLICT: the calendar how-to defines Author as read + write + delete of folder and items, Write as create/write/edit, Full = read/write/delete, All = read/write/delete/own. [src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/Calendar - How to Guides/How to display multiple calendars.htm] Verify on the server before relying on "Author".
+What the presets really give (14.3.0.16 `frm_sharing.js`, IMAP rights letters): Read `lr`; Author `ilr` = read, add and edit the own items (`i` is "Items - Write" on the server's permission page), **no change or delete of other people's items**; Write `iklrw` = also change and create subfolders; Owner `iklrwx`; All `iklrtwx` = also delete items and folders; Full `aiklrtwx` = also manage the rights. Mail folders have their own set without Author. The calendar how-to defines Author wrongly as read + write + delete. [src: https://docs.icewarp.com/Content/WebClient Topics/Calendar/Calendar - How to Guides/How to display multiple calendars.htm]
 
 - Privacy default: Options > Calendar > Default Options `Private` checkbox; unchecked = details of appointments, contacts, notes, files, tasks are visible to all. [src: https://docs.icewarp.com/Content/WebClient Topics/Options/WebClient options/Calendar.htm]
 
@@ -121,12 +121,12 @@ CONFLICT: the calendar how-to defines Author as read + write + delete of folder 
 - Meet now / Schedule a meeting; options: password, auto recording, lobby. External people join by one-time web access or dial-in number. Upcoming and History tabs (recordings; password also protects the shared recording). [src: https://docs.icewarp.com/Content/WebClient Topics/Conferences/Schedule a Conference.htm, Start a Conference.htm, Conference History.htm]
 - In call: screen share, recording, virtual background, polls, reactions, co-edit documents, chat/private messages; moderator: grant moderator, mute, stop video, pin, kick, block audio/video for all, approve/reject lobby. [src: https://docs.icewarp.com/Content/WebClient Topics/Conferences/Start a Conference.htm]
 - Webinar mode (setting on a meeting): attendees watch; choose Chat+Polls or Q&A (Reply / Live Answer / Won't Answer). [src: https://docs.icewarp.com/Content/WebClient Topics/Conferences/Webinars.htm]
-- UNCLEAR: server-side conference service, recording storage and dial-in setup are not covered here.
+- Not documented: server-side conference service, recording storage and dial-in setup.
 
 ## 11. AI (ChatGPT)
 - Needs Epos 14.1.0.0 or newer. Models named as supported: gpt-4 and dall-e3; model selectable in settings. Used in Email, TeamChat, Chat, Files & Documents, "AI Buddy". [src: https://docs.icewarp.com/Content/WebClient Topics/AI integration/AI Integration.htm]
 - Enabled per user in WebClient: Integrations > Enable ChatGPT > paste the user's own OpenAI secret key (paid account with credit) > agree to share data. Change model / Deactivate: Integrations > ChatGPT Settings. [src: https://docs.icewarp.com/Content/WebClient Topics/AI integration/How to ChatGPT guides/How to enable ChatGPT.htm, https://docs.icewarp.com/Content/WebClient Topics/AI integration/How to ChatGPT guides/How to change a language model.htm, https://docs.icewarp.com/Content/WebClient Topics/AI integration/How to ChatGPT guides/How to deactivate ChatGPT.htm]
-- Data: content goes to OpenAI; on enabling, IceWarp disclaims responsibility for data shared with the third party; chat history is stored "in the IceWarp cloud". Hardening/privacy point. No admin on/off switch is documented in these pages (UNCLEAR). [src: same]
+- Data: content goes to OpenAI; on enabling, IceWarp disclaims responsibility for data shared with the third party; chat history is stored "in the IceWarp cloud". Hardening/privacy point. Not documented: an admin on/off switch. 14.3.0.16 has the properties `d_aiagent` and `u_aiagent` (access mode for AI agents, domain and user); whether they also cover the ChatGPT toolbar was not tested. [src: same]
 
 ## 12. Options dialog (avatar > Options)
 

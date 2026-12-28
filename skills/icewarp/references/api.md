@@ -11,7 +11,7 @@ Src keys: **[D]** = `https://docs.icewarp.com/Content/IceWarp-Server/IceWarp Ser
 | Web app / PHP on the server, any OS | PHP API |
 | Windows program on the server | COM object |
 | Remote admin over HTTPS, no libraries | XML API `/icewarpapi/` (what WebAdmin itself calls) |
-| Legacy remote object calls | XML-RPC `/rpc/` (docs: not recommended for hosting integrations) |
+| Legacy remote object calls | XML-RPC `/rpc/`, old builds only: gone in 14.3.0.16, see below |
 | Act as a chat/GroupWare user on the server | TeamChat API `/teamchatapi/` |
 | Folders/uploads in JSON | Mail API `/mailapi/` |
 | IceWarp Cloud tenants | Cloud API `https://api.icewarp.com/v1|v2` (not for on-prem/isolated) |
@@ -76,7 +76,7 @@ if (!$d->Open('example.com')) { $d->New_('example.com'); $d->SetProperty('D_Admi
 <!-- reply = instance id, e.g. 123456 -->
 <methodCall><methodName>123456->GetProperty</methodName><params><param><value>c_version</value></param></params></methodCall>
 ```
-- Authentication, headers, instance disposal: UNCLEAR (not documented; `api/readme.txt` of 14.3.0.16 lists the classes and methods but says nothing about logging in to RPC). Secure or firewall this endpoint. [src: D RPC.htm]
+- **Gone in current builds:** the folder `html/rpc` is empty on 14.3.0.16, and the Mailstore article says the old RPC API was removed in 14.2.0.12 for security reasons [src: https://support.icewarp.com/hc/en-us/articles/43946002374801]. Use the HTTP API (`/icewarpapi/`) instead. On older builds its login was never documented: firewall the endpoint. [src: D RPC.htm]
 
 ## XML admin API (`/icewarpapi/`), 174 operations
 No prose docs; spec + [probe] + support article.

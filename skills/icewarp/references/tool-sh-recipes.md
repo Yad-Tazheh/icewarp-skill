@@ -32,7 +32,7 @@ tool [options] <command> <object> <params>
 
 Command/object pairing is reconstructed from a merged-cell table; verify with `tool -h` on the server. [src: full, tool]
 
-CONFLICT: [full] writes assignments as `variable=value`; every example on [tool]/[ex]/[rel] and every KB command uses `variable value` (space). Use the space form. [src: full, ex]
+[full] writes assignments as `variable=value`; every example on [tool]/[ex]/[rel] and every KB command uses `variable value` (space). Use the space form. [src: full, ex]
 
 ## Options
 | Option | Meaning |

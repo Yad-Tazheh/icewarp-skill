@@ -17,7 +17,7 @@ Service pages below mostly describe the **Administration Console** (Remote Conso
 | SOCKS (IM file transfer) | 1080 | | System > Services | |
 | SMS | no own port: HTTP API on the web server `/sms/` | | COM port for GSM modem | |
 
-- **CONFLICT:** the Service Ports page says "port 5223 is obsolete and is not to be used"; the API reference and network ports guide still list 5223 as XMPPS. On 14.3.0.16 `xmppbridge.xml` has 5222 and 5269 but no 5223, so do not use 5223.
+- **5223:** the Service Ports page says "port 5223 is obsolete and is not to be used"; the API reference and network ports guide still list 5223 as XMPPS. On 14.3.0.16 `xmppbridge.xml` has 5222 and 5269 but no 5223, so do not use 5223.
 - **UNCLEAR (important):** the ports guide says client XMPP 5222/5223 (user PC rows) are "available up to version 14.2". Another table in the same guide lists XMPP with no version limit. RESOLVED on 14.3.0.16: the `im` daemon does not open these ports itself; they belong to the separate `xmppbridge` service (`:5222,:5269` in `xmppbridge/xmppbridge.xml`), which is installed but was disabled. Check `systemctl status xmppbridge` and `ss -lntp`; enabling it was not tried.
 - **Access mode:** every service (IM, VoIP, SMS, FTP) is enabled/denied per **domain** and per **user** on the Policies tab (console: Domains and Accounts > Management > domain/user > Policies).
 
@@ -41,7 +41,7 @@ Console node: **Instant Messaging** (tabs General, Services, Trusted Hosts, Arch
 
 ### 1.2 Trusted Hosts (when not anonymous)
 Add/Edit/Delete/order/Edit File. Fields: `Domain` (allowed remote domain), `Host` (only if different and not DNS-resolvable). If host differs from domain the remote owner should publish SRV, e.g. `_xmpp-server._tcp.example.com. 86400 IN SRV 0 5 <port> im.example.com`.
-**CONFLICT on the s2s SRV port:** Trusted Hosts page example uses `5060` (that is the SIP port); self-hosted DNS KB says `_xmpp-server._tcp` = 5269; cloud DNS KB sets `_xmpp-server` to 5222. Use 5269 (service port + self-hosted KB) and verify.
+**s2s SRV port: `_xmpp-server._tcp` = 5269**, the registered port (RFC 6120, 14.7), also in the self-hosted DNS KB and in `xmppbridge.xml` of 14.3.0.16. Wrong in the docs: `5060` on the Trusted Hosts page (SIP port) and 5222 in the cloud DNS KB (client port).
 Client SRV: `_xmpp-client._tcp` = 5222.
 [src: .../Instant Messaging/Trusted Hosts.htm] [src: https://support.icewarp.com/hc/en-us/articles/40715602225169] [src: https://support.icewarp.com/hc/en-us/articles/34467748017169] [src: .../Instant Messaging/DNS SRV Records Configuration.htm (just points to manual.chm "DNS Records Configuration")]
 
@@ -127,7 +127,7 @@ Wrong routing fields are "the biggest cause" of SIP problems. [src: .../VoIP Ser
 | Contact: registration expiration (Sec) | client re-register interval |
 | Call Dialer Agent: Alias / Name | name shown when the server rings the caller's phone first |
 
-SRV port: VoIP page examples use `5600` (udp/tcp) and `5601` (tls); service ports and DNS KB use 5060/5061. **CONFLICT** — publish the ports the service actually listens on.
+SRV port: VoIP page examples use `5600` (udp/tcp) and `5601` (tls); service ports and DNS KB use 5060/5061. Use 5060/5061: `c_system_services_sip_port` and `_sslport` on 14.3.0.16; the 56xx numbers are misprints.
 NAT: one proxy port per user talking outside the domain.
 [src: .../VoIP Service/Advanced.htm] [src: .../VoIP Service/Working behind a firewall or router.htm] [src: .../VoIP Service/DNS SRV Records Config.htm] [src: https://support.icewarp.com/hc/en-us/articles/34467748017169]
 

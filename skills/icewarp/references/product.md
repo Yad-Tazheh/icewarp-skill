@@ -60,10 +60,10 @@ Desktop Client is optional on Essential and Business. 30-day free trial (cloud i
 | IceWarp server | 4 | 16 GB | 200 GB | SSD for OS, config, logs only; mail/file data is extra. At least 2 GB storage per user |
 | Database server | 2 | 8 GB | 50 GB | MariaDB 10.5+ or MySQL 8.0+ |
 | Yoda full-text search | 4 | 8 GB | about 20 % of stored data | VMware, Hyper-V, Docker |
-- Table = the page's default figures; the tool offers 100 / 500 / 1000 / 5000 / 10000 / 25000 / 50000 users but only one set is in the page text (UNCLEAR: which tier; larger values not captured).
+- Table = the page's default figures; the tool offers 100 / 500 / 1000 / 5000 / 10000 / 25000 / 50000 users but only one set is in the page text (not documented: which tier these figures belong to; use the live calculator for yours).
 - 1000 users and more: LDAP/directory service recommended; large tiers need multinode. No HA in these figures.
 - OS per sizing tool: Windows Server 2016 or newer; Rocky Linux 8/9, Alma Linux 9, RHEL 9.
-  CONFLICT: 14.3.0.16 release notes list RHEL 8/9, Rocky 8/9, CentOS Stream 9 (no Alma). Downloads offer RHEL 8 and 9 packages. The readme.txt shipped with the build still says Windows 2012/2016/2019 and RedHat 6/7/8 (stale).
+  The release notes decide: for 14.3.0.16 they list RHEL 8/9, Rocky 8/9, CentOS Stream 9 (no Alma). Downloads offer RHEL 8 and 9 packages. The readme.txt shipped with the build still says Windows 2012/2016/2019 and RedHat 6/7/8 (stale).
 - Databases: MySQL/MariaDB recommended, MS SQL Server supported, SQLite limited (default). Vendor download page: **use MariaDB, not the default SQLite, in every production environment**.
 [src: W/product/technical-specification/, W/downloads/download/, <console folder>\doc\readme.txt]
 
@@ -110,14 +110,14 @@ Full procedure: support.icewarp.com article 12958387661073 (HA and Load Balancin
 |---|---|---|
 | Desktop Client | Windows, macOS; Windows needs .NET Framework 3.5.1+; PGP | 14.3.0 `desktop-setup-14.3.0.msi` / `.pkg` |
 | Desktop Office | bundled with Desktop Suite | - |
-| Outlook Sync | Outlook 2016, 2019, 2021, 2024, classic Microsoft 365 Outlook, 64-bit; **new Outlook not supported**; .NET 3.5.1+ | `outlook-sync-14.3.0.16.exe` / `.msi` |
+| Outlook Sync | Outlook 2016 and 2019 (listed, but support ended 2025-10-14), 2021, 2024, classic Microsoft 365 Outlook, 64-bit; **new Outlook not supported**; .NET 3.5.1+ | `outlook-sync-14.3.0.16.exe` / `.msi` |
 | FileSync | Windows 8.1/10/11, macOS Catalina+ | 14.3.0 `IWFSSetup-x64-14.3.0.msi` |
 | IceWarp Mobile | iOS, Android (mail on iOS; Android mail "early 2026") - mail needs server 14.3.0.2+ | app id com.icewarp.serviceshub |
 | Authenticator (2FA) | iOS 9+, Android 5.1+ | - |
 | IceChat | iOS, v13.0.2, 2021 (legacy) | - |
 | TeamChat Mobile | v2.0, 2021, Android 6-10, iOS 11+ (legacy) | - |
 Downloads under https://cdnfiles.icewarp.com/client/.
-CONFLICT: Outlook Sync "up to Outlook 2021" (W/product/epos/, W/microsoft-ecosystem/) vs 2024 and M365 listed (W/apps/outlook-sync/, W/download/apps/).
+Outlook Sync: 2024 and classic Outlook for Microsoft 365 are supported (W/apps/outlook-sync/, W/download/apps/); the two pages that stop at 2021 are older.
 Minimum versions supported by 14.3.0.16: Outlook Sync 14.1, Desktop Client 10.0, FileSync 14.1, mobile app 5.0, Authenticator 1.1.
 [src: W/download/apps/, W/apps/*, W/downloads/download/]
 
@@ -162,7 +162,7 @@ Mail in the mobile app, Webinar mode with Q&A and polls, new Chat (threads, poll
 [src: W/whats-new/]
 
 ### CVE-2025-14500 (CVSS 9.8): unauthenticated remote code execution
-Vendor tells admins of affected versions: full backup, update to a patched build (KB 39702252317713 "IceWarp Security Update"), restart the IceWarp service. Affected servers may redirect users to this advisory with Webmail suspended. UNCLEAR: the page does not list affected or fixed build numbers. Contact: vulnerability@icewarp.com.
+Vendor tells admins of affected versions: full backup, update to a patched build (KB 39702252317713 "IceWarp Security Update"), restart the IceWarp service. Affected servers may redirect users to this advisory with Webmail suspended. Affected: 11.0.0 up to the builds before the fix. Fixed from 14.2.0.9, 14.1.0.19, 14.0.0.18 and 13.0.3.13 on (CVE-2025-14500) [src: https://support.icewarp.com/hc/en-us/articles/39702252317713]. Contact: vulnerability@icewarp.com.
 [src: W/security-patch-needed/]
 
 ### Shipped release notes are old (legacy)

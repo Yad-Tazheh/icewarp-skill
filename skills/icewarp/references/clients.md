@@ -12,7 +12,7 @@ Base URL for sources: https://docs.icewarp.com/Content/ (paths below are relativ
 - Never let the same profile also hold other account types (POP3/IMAP) pointing at the same address. [src: OutlookSync/What_is_OutlookSync/Outlook_Sync_Profile_Scenarios.htm]
 
 ### Requirements / licence
-- Outlook 2016+ (CONFLICT: the newer support article says only classic Outlook 2021/2024 since 2025-10-14, another adds 365; plan for those); Windows 10/11, 32/64-bit (installer aborts below Windows 7 SP1). [src: OutlookSync/Installation_steps/Required_software.htm]
+- Outlook 2016+ (plan for classic Outlook 2021, 2024 or Microsoft 365: support for 2016 and 2019 ended 2025-10-14, although the product page still lists them; the new Outlook is not supported [src: https://www.icewarp.com/download/apps/]); Windows 10/11, 32/64-bit (installer aborts below Windows 7 SP1). [src: OutlookSync/Installation_steps/Required_software.htm]
 - Needs VSTO 4.0 runtime (bitness of Outlook) and Outlook 2010 Primary Interop Assemblies (for 2016+); auto-installed if the installer runs as admin. [src: .../Step3_Required_packages.htm]
 - No separate activation: active server licence + properly configured server activates it. "Open license dialog" is disabled. [src: OutlookSync/Outlook_Settings/License and Updates.htm]
 
@@ -48,7 +48,7 @@ Check ports in System > Services > General (double-click a service).
 | `--noprofman` | no Profile manager (only for permission problems; use with care) |
 | `--desdir='<folder>'` | override install folder (wizard cannot) |
 
-- SSO: `outlook-sync-14.1.0.exe -sso`; `msiexec /i outlook-sync-14.1.0.msi SMARTDISCOVER=sso` (extension since server 12.1.1, GPO compatible). CONFLICT: doc writes `– sso`, `–sso` (typographic dash) and `–desdir`, while other switches use `--`. [src: .../Required_software.htm; Step8_Finishing_the_installation.htm]
+- SSO: `outlook-sync-14.1.0.exe -sso`; `msiexec /i outlook-sync-14.1.0.msi SMARTDISCOVER=sso` (extension since server 12.1.1, GPO compatible). The doc prints long dashes (`– sso`, `–desdir`); type normal hyphens, a long dash is never a switch. [src: .../Required_software.htm; Step8_Finishing_the_installation.htm]
 - Wizard: language > licence > current user (no admin, AppData) or all users (admin, Program Files) > SmartDiscover (email, password, profile name; "Groupware only profile", "Configure manually", "Create profile") > profile > incoming (username = full address or local part per server login mode; host without http://; IMAP 143 Unsecured/Start TLS/SSL 993; **Test settings required** before Next) > outgoing ("Use same as incoming") > POP3 (groupware only; 110/995; SSL or plain only). [src: OutlookSync/Installation_steps/Step1..Step7]
 - First start: if "Initial Synchronization" appears, **Yes deletes all data in the .pst (irreversible)**; **No** keeps it and uploads to server. [src: .../Step9_Starting_Outlook.htm]
 - Uninstall: rerun installer > Uninstall, or Programs and Features. [src: How_to_guides/Uninstallation.htm]
@@ -75,7 +75,7 @@ Without SSO: incoming stays 127.0.0.1, SMTP may go straight to IceWarp and the a
 
 [src: OutlookSync/Outlook_Settings/{Login credentials,Synchronization,Advanced,Appearance,License and Updates,Logs}.htm]
 
-Some settings (folder-structure and priority intervals, Use Outlook Settings) can be locked by the server. UNCLEAR: log directory path is not given (use "Show logs directory").
+Some settings (folder-structure and priority intervals, Use Outlook Settings) can be locked by the server. Not documented: the log directory path; the button "Show logs directory" opens it.
 
 ### Sync behaviour
 - At start: folder structure + priority folders (default Inbox, Contacts; 1 min). Standard (default Calendar, Files, Journal, Notes, Tasks; 60 min). Other folders sync only when opened. Subfolders do not inherit sync type. 100 items checked per folder per iteration. [src: OutlookSync_Controls/Items Synchronization/Items synchronization.htm]
@@ -161,7 +161,7 @@ Rules conditions/actions (same engine as server rules): conditions on headers (F
 ## 4. IceWarp Desktop Client (IWDC)
 
 ### Platform, packaging
-- Mail, calendar, contacts, tasks, notes, XMPP chat, conferences. Doc says "IOS and Windows" (UNCLEAR: probably macOS; UI mentions macOS keys). Part of Desktop Suite (with Desktop Office; wizard also offers FileSync, TeamChat). Download icewarp.com/downloads/apps/. [src: Desktop_Client/IWDC Introduction.htm; Getting Started/Getting Started.htm; IceWarp Desktop Client Wizard/Welcome to IceWarp Desktop Client.htm]
+- Mail, calendar, contacts, tasks, notes, XMPP chat, conferences. For Windows and macOS: the download page has both installers; the doc's "IOS" is a misprint. Part of Desktop Suite (with Desktop Office; wizard also offers FileSync, TeamChat). Download icewarp.com/downloads/apps/. [src: Desktop_Client/IWDC Introduction.htm; Getting Started/Getting Started.htm; IceWarp Desktop Client Wizard/Welcome to IceWarp Desktop Client.htm]
 - Install: run suite wizard > licence > choose components > folder > Configuration Wizard (email + password). No silent/MSI install, system requirements or server port list documented in these pages. [src: Getting Started.htm]
 
 ### Account setup
@@ -178,7 +178,7 @@ Rules conditions/actions (same engine as server rules): conditions on headers (F
 | General > Storage | database, default `C:\Users\{username}\AppData\Roaming\IceWarp Desktop Client`; when moving, copy all data files yourself |
 | General > Backup | folder, periodic backup + retention; Menu > Backup = manual |
 | General > Password Protection | startup password |
-| Advanced (logs) | choose items logged (database, rules, cloud storage, IMAP, SMTP ...) and folder; new log file at each start. Default folder not stated (UNCLEAR) |
+| Advanced (logs) | choose items logged (database, rules, cloud storage, IMAP, SMTP ...) and folder; new log file at each start. Not documented: the default folder; the dialog shows it |
 | Menu > Operations | executed operations, errors, log: first place for send/receive errors |
 | Mail > Privacy | external content: block / safe senders / contacts / depending on tracking / all unsafe; tracking: Always ask (default) / block / allow |
 | Mail > Attachments | cloud storage providers; per-type default action (reset here) |
@@ -224,7 +224,7 @@ Needs FileSync signed in with the same account. IWDC: Menu > Settings > Mail > A
 - Category tabs (Primary, Promotions, Social, Other) only sort the Inbox view; the mail stays in Inbox. Dragging a mail to a tab also makes a rule; Shift = all mail of that contact, Alt (macOS: Control) = this mail only, no rule. Turn off: Settings > Mail > Categories. [src: Wizard page]
 - Red folder number = new mail since the last sync, not all unread: `Show counter for recent messages instead of unread` (Settings > Mail > Read). [src: Wizard page]
 - Send menu: Send as mass mail (one mail per recipient, can use variables), Send later. More button: Read receipt, Delivery receipt, Reply to address, Flag, Tags, Format (HTML / plain). [src: Email/How to - Email/How to create a new email.htm]
-- CONFLICT: that page explains the `Watch for reply` button with the text of the digital signature button. Do not rely on it.
+- That page explains the `Watch for reply` button with the text of the digital signature button. Do not rely on it.
 - Rules: Menu > Rules. Pick Local Rules in the drop-down to see client-side ones. Context menu also has Create a Meeting from Message, Create Task from Message, Export list (CSV, HTML), Download Selected (offline copy with attachments).
 - Editor toolbar and More button: Attachment, Important, Signature, QuickText, Paint Format, Font Style, lists, Align, Emoticons, Check Spelling, Remove Format, Undo / Redo, Outdent / Indent, Insert link / image / table / symbol, Left to right / right to left (text direction). Right-click the toolbar > Customize adds or removes buttons.
 - Mark button: Flag, Mark as read / Mark as unread, Move to Junk (plus and blacklist email, or and blacklist domain), Move to archive, Junk / NotJunk.

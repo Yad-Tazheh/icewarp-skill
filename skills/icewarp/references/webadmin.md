@@ -31,7 +31,7 @@ Contents: 1. What exists (3 admin surfaces + CLI) | 2. Admin roles and rights | 
 - License view: simplified structure (server/client categories) only in the Administration Console; WebAdmin and `tool` show licenses per module. [src: https://docs.icewarp.com/Content/IceWarp-Server/Administration-Console/Licenses.htm]
 - Remote Console connects over the **Web Control port**: default 80 (before/excluding version 10.x default was 32000; legacy). Give `server:port` if not 80; "Use SSL Connection" checkbox; optional proxy. Connections main menu > Connections Manager (bookmarks, QuickID, Ctrl+Shift+QuickID). [src: https://docs.icewarp.com/Content/IceWarp-Server/Administration-Console/Remote Server Administration/Connections Manager.htm]
 - Console F5 "Reload settings" picks up changes made by API/WebAdmin. [src: .../Administration-Console/Main Menu.htm]
-- UNCLEAR: whether the "limitations" page describes the old WebAdmin or the current portal; no page gives a node-by-node comparison.
+- The "limitations" page is old: the same list is in the manual shipped with the server (V9-V12 texts). For the current WebAdmin trust `ui-live.md`, seen on 14.3.0.16.
 
 [src: https://docs.icewarp.com/Content/IceWarp-Server/Administration-Console/WebAdmin.htm] [src: manual.chm/1023_1.htm]
 
@@ -89,7 +89,7 @@ Account settings (own admin account): tabs Info, Card, Email, Limits, Rules, Mob
 | New domain | domain name > Save; domain page opens and DNS validation runs |
 | New resource | name, alias, type Room / Equipment / Car |
 
-UNCLEAR: the portal Plus menu page's intro also mentions resources and domains, but its table lists only user/group/mailing list/static route; separate pages document New domain and New resource.
+New domain and New resource have their own pages; the table of the Plus menu page leaves them out.
 [src: .../WebAdmin portal/Plus menu.htm] [src: https://docs.icewarp.com/Content/WebAdmin Topics/Plus Menu/New User.htm] [src: .../Plus Menu/New Domain.htm] [src: .../Plus Menu/New Group.htm] [src: .../Plus Menu/New Resource.htm]
 
 ### 3.2 Users & Domains
@@ -111,7 +111,7 @@ Domain tabs:
 | Account Statistics | Range / From / To, domain Filter, Max items (non-zero limits), Group by domain; Download |
 
 Statistics columns: Received Messages/Amount (delivered to mailbox); Sent Messages/Amount (submitted to IceWarp; 1 per recipient); Sent Out Messages/Amount (left the server, per recipient, local mail excluded); Last Sent; Last Received; Last Login; Files Count; Files Amount; Created (first login/first mail, may differ from GUI creation); Last IP; Mailbox Quota (%).
-UNCLEAR: "Last IP" = client IP vs "last server used to connect" (two wordings).
+"Last IP" = the address the user logged in from last time; other languages of the 14.3.0.16 WebAdmin say "IP address of the previous login". The page's "last server" wording is wrong.
 CONFLICT: plan names "IceWarp / IceWarp Desktop" (portal page) vs "Lite, Standard, Professional, Standard+" (Domain List page).
 
 [src: .../WebAdmin portal/Users & Domains.htm] [src: .../Users and Domains/Users and Domains.htm] [src: .../Domain List/Domain List.htm] [src: .../Domain List/Users & Domains.htm] [src: .../Users and Domains/Account Statistics.htm] [src: .../Users and Domains/Guest Accounts.htm]
@@ -156,10 +156,10 @@ Left panel: Quarantine, Whitelist, Blacklist. Filters: sender, owner (recipient)
 ### 3.4 API Console
 ☰ > API Console > API Variables List. Search (name or description, Enter). Columns Name, Type (Boolean/Integer/String/Enumeration), Value, Description. Edit Value inline > Save; some need a service restart.
 Groups: Accounts, Account Policies, Advanced, Anti-Spam, Anti-Virus, Collaboration, Conferences, Connection, Domains, FTP, General, Groupware, GUI, Instant Messaging, LDAP, Logging, Mail, Mobile Sync, Protocols, Proxy, SmartDiscover, SMS, SMTP/POP3/IMAP, Storage, System Tools, VoIP.
-CONFLICT: the portal page calls it "Test API commands / review endpoints"; the API Console page describes a variable browser/editor. Tip: KB says WebAdmin uses the same public API: capture its requests in browser dev tools to script them (authenticate differs).
+It is a browser and editor for properties: the 14.3.0.16 texts are Name, Type, Value, Description, Save, sorted by area. It does not run API calls, although the portal page calls it "Test API commands / review endpoints". Tip: KB says WebAdmin uses the same public API: capture its requests in browser dev tools to script them (authenticate differs).
 [src: .../WebAdmin portal/API Console.htm] [src: .../WebAdmin portal/WebAdmin portal.htm] [src: https://support.icewarp.com/hc/en-us/articles/14185280747409-How-to-use-API-in-IceWarp]
 
-### 3.5 Server Settings pages (see CONFLICT above)
+### 3.5 Server Settings pages
 **Policies > Login policy**
 | Option | Effect |
 |---|---|
@@ -173,7 +173,7 @@ CONFLICT: the portal page calls it "Test API commands / review endpoints"; the A
 
 **Policies > Password policy**: Active (off = format fields disabled); password must not contain username/alias; encrypt passwords (`c_accounts_policies_pass_encrypt` is read-only in `tool.sh`, so change it here, not by script); Password format rules; expiration (days, notify before). Expired password → forced change at next WebAdmin/WebClient login.
 
-**Fulltext Search** > "Configure Fulltext Search" wizard: (1) enable; (2) Yoda-scan local or remote + port (page says remote "port should be the same as for the IceWarp server (/mnt/data/mail/)" — UNCLEAR, that is a path); (3) Yoda index local/remote + database service URL; index ≈ 10-20 % of mail storage; (4) Mundi (document conversion) local/remote + URL; (5) Save. Components: Yoda-scan (extract text from IMAP files), Yoda (index DB), Mundi (attachments/files conversion).
+**Fulltext Search** > "Configure Fulltext Search" wizard: (1) enable; (2) Yoda-scan local or remote + port (14.3.0.16 asks for a port when local and a URL when remote; a remote scanner needs at least read access to the mail storage under the same path, which is what the page means by `/mnt/data/mail/`); (3) Yoda index local/remote + database service URL; index ≈ 10-20 % of mail storage; (4) Mundi (document conversion) local/remote + URL; (5) Save. Components: Yoda-scan (extract text from IMAP files), Yoda (index DB), Mundi (attachments/files conversion).
 
 **Certificates**: list; first = shipped Default certificate. Add: Add existing / Request IceWarp certificate / Request authority certificate (CSR) / Free Let's Encrypt (auto-renews; reissue manually if domains change). Reissue: IceWarp, authority, Let's Encrypt, self-signed. Since 11.4.
 
@@ -206,7 +206,7 @@ Cloud-only WebAdmin items: Dashboard > Subscription / account menu > Subscriptio
 ## 5. Administrator Options (classic WebClient dialog) and inheritance
 
 Requires system, web or domain administrator. Smaller option set than WebAdmin. Levels: **server (Administrator Options) → domain (Domains tab > Edit Domain Options) → user (Options)**. "Add" on the Domains tab only lists an existing server domain; it does not create one. Domain Options = same minus system-admin-only sections.
-UNCLEAR: relation between this dialog and the new "WebClient settings" (section names differ: Mail/Instant Messaging/TeamChat/General/Calendar/Domains vs Mail/Chat/General/Calendar).
+Not documented: the relation between this dialog and the new "WebClient settings" (section names differ: Mail/Instant Messaging/TeamChat/General/Calendar/Domains vs Mail/Chat/General/Calendar).
 
 ### 5.1 Inheritance rules
 | Set | Meaning |
@@ -295,7 +295,7 @@ Enable Password Reset; Login logo (Reset to default); Login background; Login co
 | Comms | Disable WebPhone (internal VoIP); Disable Call Forwarding; Disable External VoIP; Disable WebChat; Disable SMS; Disable IM contacts management |
 | Other | Disable Google Maps; Exclude GAL from auto-complete; Disable Remote Wipe; Disable weather settings; Disable selected folder types (Contact, Journal, Task, Calendar, Note, Document, RSS, Quarantine); Disable Dashboard Modules (Apps); Marketplace (no description) |
 
-UNCLEAR: the "Disable Empty Folder… other than Spam and Trash" description says it stops emptying the Trash folder, contradicting the label.
+"Disable Empty Folder… other than Spam and Trash": the label is right, the description is wrong. In the 14.3.0.16 WebClient code Spam and Trash can always be emptied; the option blocks it for all other folders.
 
 ### 5.6 Calendar
 Main: Time zone; Day begins at; Day ends at; Week numbering; Week starts on current day; Week begins on; Work week starts on / ends on; Additional Calendar (Gregorian, Jalaali, Buddha, none).
