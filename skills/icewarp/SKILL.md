@@ -39,7 +39,7 @@ The references are about 1 MB together, so never read a file from the top. Work 
 2. Read only that line range (offset and limit).
 3. Nothing useful: try one shorter word, then pick the file from the table. If Python is missing or blocked: `grep -n -i '<term>' references/*.md | cut -c1-200`.
 
-The user wants to see it: open `assets/icewarp-internals.html` (how the components connect) or `assets/icewarp-config-map.html` (each setting and its component) in a browser. Both are in Persian. Do not read these two files yourself.
+The user wants to see it: open `assets/icewarp-internals.html` (how the components connect), `assets/icewarp-components-flowchart.html` (flowcharts: all components, the path of a mail, and one chart per service; English version: `assets/icewarp-components-flowchart.en.html`) or `assets/icewarp-config-map.html` (each setting and its component) in a browser. Without `.en` they are in Persian. Do not read these files yourself.
 
 | Task | File |
 |---|---|

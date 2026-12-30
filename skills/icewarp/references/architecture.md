@@ -144,7 +144,7 @@ No database server runs on the IceWarp host itself (only the MariaDB client conn
 
 ## Feature daemons
 - AV: Sophos via savdid on localhost (`threadcount 30`, scan time 15 s, virus data `sophos/vdl`, `sophos/ide`). No ClamAV.
-- AS: built-in engine inside the IceWarp processes (`c_as_general_enable=1`); **Cyren daemons are running** and `c_as_live_enable=1`. Sophos anti-spam unit masked.
+- AS: built-in engine inside the IceWarp processes (`c_as_general_enable=1`); **Cyren daemons are running** and `c_as_live_enable=1`. Later on the same server the value was 0 and neither `ctasd` nor `ctipd` ran, nor listened: they follow this setting. Sophos anti-spam unit masked.
 - Groupware: `cal` + `groupwarev2.db`. ActiveSync on (`c_activesync_active=1`), WebDAV on.
 - LDAP: bundled slapd, `c_system_services_ldap_enable=0`, unit inactive. GW LDAP off.
 - IM daemon running; TeamChat flag off; meetings off (`c_meeting_provider=jitsi`, not installed).

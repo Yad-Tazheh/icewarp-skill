@@ -24,6 +24,7 @@ Src base: `https://docs.icewarp.com/Content/IceWarp-Server/Administration-Consol
 | Proxy tab | Use proxy server, Host, Port, Username/Password |
 
 CONFLICT: port 80 here vs `C_System_Services_Control_Port` default 32000 / SSL 32001 in API variables, RPC page and API specs. RESOLVED: the console uses the Web Control ports. Seen live on 14.3.0.16 connected to `<ip>:443`, with 32000/32001 only as extra bindings. [src: Remote Server Administration/Connections Manager.htm, API Variables/System/System-Services/2942.htm]
+- **What it speaks (tested on 14.3.0.16 with a local listener and a made-up login):** on 443 the console opens TLS, then exchanges binary frames, each starting with its own length in 4 bytes (little endian). There is no HTTP request and no readable XML, so it is **not** classic XML-RPC (`/rpc/`) and not a post to `/icewarpapi/` either; the frame contents are scrambled, so what is inside them is not known. The control service accepts this and normal web traffic on the same port. Consequences (inferred): closing 32000/32001 does not lock the console out while 443 is open, and an HTTP-only reverse proxy or WAF in front of 443 would break it.
 - Traffic is compressed; SSL optional. [src: Remote Server Administration.htm]
 - License dialog on a remote console: press the refresh button to count Used Seats (can be slow or time out). [src: Licenses.htm]
 

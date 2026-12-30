@@ -8,7 +8,7 @@
 
 **Unofficial community project, not made or supported by IceWarp.**
 
-![Version](https://img.shields.io/badge/version-1.13.0-blue)
+![Version](https://img.shields.io/badge/version-1.14.0-blue)
 ![IceWarp](https://img.shields.io/badge/IceWarp-14.x-orange)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-purple)
 ![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen)
@@ -101,8 +101,9 @@ flowchart LR
 
 - 📚 **43 reference files** (about 1 MB) with IceWarp facts and procedures.
 - ⚙️ **1816 settings** of IceWarp 14.3.0.16, each with the component it changes.
-- 🗺️ **Two interactive maps** in `assets/`:
+- 🗺️ **Three visual maps** in `assets/`:
   - `icewarp-internals.html`: how the components connect.
+  - `icewarp-components-flowchart.html`: flowcharts of all components, the path of a mail, and one per service. English: `icewarp-components-flowchart.en.html`.
   - `icewarp-config-map.html`: which setting or file changes which component.
 - 🛠️ **Scripts** in `scripts/`:
   - `find.py`: search the references. It knows common everyday words and shows the warnings about a setting next to it.
@@ -119,7 +120,7 @@ File tree (inside `skills/icewarp/`):
 skills/icewarp/
 ├── SKILL.md
 ├── references/        43 reference files
-├── assets/            icewarp-internals.html, icewarp-config-map.html
+├── assets/            icewarp-internals.html, icewarp-config-map.html, icewarp-components-flowchart.html (+ .en.html)
 ├── scripts/           find.py, av-test.py, iw-archive-check.py, console-tree.ps1
 └── runtime/
     └── win-x64/       bundled Python

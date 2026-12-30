@@ -68,6 +68,7 @@ tool --remote="admin@example.com,PASSWORD,mail.example.com:32000" display domain
 ```
 - Append `,"ssl"` for SSL. Docs also write `-r=` and `-remote=`.
 - Port: the docs disagree (options table 32001, examples 32000). Connections Manager says GUI uses port 80 by default from 10.x (Control/web port). Use the server's real Control port (14.3.0.16: 80/443, plus 32000/32001 as extra bindings). [src: rem, full, ex, Administration-Console/Remote Server Administration/Connections Manager.htm]
+- **Trap (tested on 14.3.0.16):** when the `--remote` connection fails, `display` did not report an error: it printed the value of the **local** server with exit code 0. So a remote command with a wrong address or login may act on the machine you are sitting on (`set` not tested). Check first with a value that differs between the two servers. Same binary protocol as the Windows console, see `console.md`.
 - Password on the command line is visible in process list and shell history (inference); prefer running tool.sh over SSH on the server.
 
 ## Recipes
